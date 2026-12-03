@@ -1,6 +1,7 @@
 import { closingMessage, hubOpportunities } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { HomePhoneDemo } from "./home-phone-demo";
+import { AdoptionSection } from "./adoption-section";
 
 export function HubOpportunity() {
   return (
@@ -19,6 +20,7 @@ export function HubOpportunity() {
             </article>
           ))}
         </div>
+        <AdoptionSection />
         <h3 className="hub-heading">Prototipo de la oportunidad 1: la app para hogares</h3>
         <HomePhoneDemo />
         <div className="hub-evidence">
