@@ -31,11 +31,6 @@ export function MacroSection() {
             ); })()
           ))}
         </div>
-        <ul className="macro-links">
-          <li><b>Tasa e incentivos.</b> Con la tasa en 12,25 %, el ahorro de dentro de años vale menos. Por eso pesa más el beneficio que llega al comprar (IVA excluido, aranceles exentos) que la deducción que se cobra en la renta durante años.</li>
-          <li><b>Dólar y aranceles.</b> Los equipos son importados. El arancel en cero y el IVA excluido bajan su precio en pesos y compensan en parte un dólar más caro.</li>
-          <li><b>Tasa y demanda.</b> Un crédito caro frena el panel y el carro eléctrico, pero la demanda de energía sigue creciendo. Esa diferencia empuja la bolsa.</li>
-        </ul>
       </section>
     </div>
   );

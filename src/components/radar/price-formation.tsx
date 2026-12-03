@@ -21,12 +21,6 @@ const years = {
   "2026": { bolsa: 615.5, contratos: 335.6, sub: "Octubre de 2026" },
 } as const;
 
-const concepts = [
-  { tag: "Oferta y demanda", title: "El precio nace en una subasta diaria", body: "La bolsa sale de las ofertas diarias de los generadores y cambia con el agua, los combustibles y el consumo (XM). Con 36,1 % de térmica, octubre costó $615,5/kWh." },
-  { tag: "Cobertura del riesgo", title: "Los contratos amortiguan", body: "Los comercializadores estuvieron expuestos a la bolsa en 14,4 % de su energía, y esa parte costó $640.472 millones. El resto estaba cubierto por contratos." },
-  { tag: "Seguro por disponibilidad", title: "Se paga por estar listo", body: "El Cargo por Confiabilidad remunera a quien se compromete a entregar cuando falta energía. En octubre se activó el 16,6 % de esas obligaciones y trasladó $64,5/kWh a la tarifa." },
-];
-
 export function PriceFormation() {
   const [year, setYear] = useState<keyof typeof years>("2026");
   const y = years[year];
@@ -50,7 +44,7 @@ export function PriceFormation() {
           <ul className="mix-legend">
             {mix.map(({ label, value, tone }) => <li key={label}><i style={{ background: tone }} />{label}<b>{num.format(value)} %</b></li>)}
           </ul>
-          <p className="price-note">La solar aportó 7,7 % de la energía, con 11,7 % de la capacidad: solo produce de día. De noche el sistema depende del agua y las térmicas.</p>
+          <p className="price-note">La solar es 11,7 % de la capacidad pero aporta 7,7 % de la energía.</p>
         </article>
 
         <article className="price-card price-card-dark">
@@ -64,19 +58,9 @@ export function PriceFormation() {
             <li><span>Precio de bolsa</span><i style={{ width: `${(y.bolsa / max) * 100}%` }} /><b>${num.format(y.bolsa)}</b></li>
             <li><span>Contratos, mercado regulado</span><i data-c="true" style={{ width: `${(y.contratos / max) * 100}%` }} /><b>${num.format(y.contratos)}</b></li>
           </ul>
-          <p className="price-note">En un año la bolsa subió {num.format(gap)} % y los contratos {num.format(gapC)} %. Quien compró por contrato casi no sintió el salto.</p>
+          <p className="price-note">En un año: bolsa +{num.format(gap)} %, contratos +{num.format(gapC)} %.</p>
           <SourceNote dark items={[{ name: "XM · octubre de 2026", href: sources.market }, { name: "octubre de 2025", href: sources.marketOct25 }]} />
         </article>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-3 price-concepts">
-        {concepts.map(({ tag, title, body }) => (
-          <article key={tag} className="nudge-card">
-            <p className="concept-tag">{tag}</p>
-            <h4>{title}</h4>
-            <p>{body}</p>
-          </article>
-        ))}
       </div>
 
       <SourceNote items={[{ name: "XM · octubre de 2026 (precios, contratos, confiabilidad)", href: sources.market }]} />

@@ -164,7 +164,7 @@ export const macroDrivers = [
   {
     value: macro.rate,
     title: "Tasa de política monetaria",
-    body: "La Junta del Banco de la República la subió a 12,25 % el 30 de septiembre y la mantuvo el 30 de octubre, con la inflación en 6,30 % frente a una meta de 3 %. Un proyecto solar se paga casi todo al inicio y casi siempre con crédito: la tasa alta sube la cuota del hogar, reduce el valor presente de los ahorros y le exige más rentabilidad a los parques.",
+    body: "Más del doble de la meta de inflación: el crédito del panel sale caro.",
     effect: "Frena la inversión",
     src: [{ name: "BanRep · alza de septiembre", href: sources.rateHike }, { name: "decisión de octubre", href: sources.rateHold }, { name: "DANE · IPC de octubre", href: sources.inflation }],
     bars: [{ label: "Tasa del BanRep", value: 12.25, text: "12,25 %" }, { label: "Inflación anual", value: 6.3, text: "6,30 %" }, { label: "Meta de inflación", value: 3, text: "3 %" }],
@@ -172,7 +172,7 @@ export const macroDrivers = [
   {
     value: macro.exchangeDelta,
     title: "Tipo de cambio",
-    body: `Paneles, inversores y baterías se importan. La TRM promedio de noviembre pasó de ${macro.exchangeBefore} en 2025 a ${macro.exchangeAfter} en 2026: cada USD 1.000 en equipos cuesta cerca de $430.000 menos. Ojo: durante noviembre el dólar subió de $3.236 a $3.498 (+8 %), así que la ventaja se está reduciendo.`,
+    body: "Los equipos se importan: un dólar más barato abarata el panel, aunque en noviembre ya subió 8 %.",
     effect: "Hoy ayuda, pero menos",
     src: [{ name: "Datos Abiertos · TRM histórica", href: sources.exchange }],
     bars: [{ label: "TRM promedio nov. 2025", value: 3786.18, text: "$3.786" }, { label: "TRM promedio nov. 2026", value: 3355.76, text: "$3.356" }],
