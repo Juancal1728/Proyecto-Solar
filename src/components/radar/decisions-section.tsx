@@ -10,7 +10,7 @@ export function DecisionsSection() {
     <div className="investment-band">
       <section className="shell section chapter" id="inversion" tabIndex={-1}>
         <SectionHeading chapterId="inversion" label="Concepto 1 · Decisiones intertemporales" title="Pagar hoy para ahorrar mañana">
-          Un panel se paga casi todo hoy y el ahorro en la factura llega durante unos 25 años. El hogar compara la inversión con el valor presente de esos ahorros, y ahí la tasa de descuento decide.
+          El panel se paga hoy y el ahorro llega durante 25 años. La tasa de descuento decide si vale la pena.
         </SectionHeading>
         <div className="decision-feature">
           <div className="investment-copy">

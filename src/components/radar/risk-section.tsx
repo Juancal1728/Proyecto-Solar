@@ -6,7 +6,7 @@ export function RiskSection() {
   return (
     <section className="shell section chapter" id="riesgo" tabIndex={-1}>
       <SectionHeading chapterId="riesgo" label="Conceptos 2 y 3 · Información e incertidumbre" title="En quién confiar y qué riesgo asumir">
-        El cliente no puede saber antes de pagar si el equipo y el instalador son buenos. Y tanto hogares como generadores enfrentan precios de energía muy volátiles. Las dos cosas cambian cómo deciden.
+        El cliente no sabe si el instalador es bueno antes de pagar, y el precio de la energía es muy volátil.
       </SectionHeading>
       <div className="grid gap-5 md:grid-cols-2">
         {riskCases.map(({ title, points }) => (

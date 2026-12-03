@@ -11,6 +11,7 @@ import { DemandGrowth } from "@/components/radar/demand-growth";
 import { BackupSection } from "@/components/radar/backup-section";
 import { EconomicMap } from "@/components/radar/economic-map";
 import { PriceFormation } from "@/components/radar/price-formation";
+import { EnergyBasics } from "@/components/radar/energy-basics";
 import { RadarHero } from "@/components/radar/radar-hero";
 import { SectorOverview } from "@/components/radar/sector-overview";
 
@@ -22,6 +23,7 @@ export default function Home() {
       <main id="contenido" tabIndex={-1}>
         <ChapterMotion />
         <RadarHero />
+        <EnergyBasics />
         <SectorOverview />
         <MarketSection />
         <DemandGrowth />

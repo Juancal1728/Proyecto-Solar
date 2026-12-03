@@ -7,7 +7,7 @@ export function MacroSection() {
     <div className="section-tint">
       <section className="shell section chapter" id="macro" tabIndex={-1}>
         <SectionHeading chapterId="macro" label="Entorno macroeconómico" title="La tasa frena, el dólar ayuda">
-          Escogimos las dos variables que más mueven al sector: la tasa de interés define cuánto cuesta financiar un proyecto que se paga al inicio, y el tipo de cambio define cuánto cuestan los equipos importados.
+          Dos variables mueven al sector: la tasa de interés (cuesta financiar) y el dólar (cuestan los equipos).
         </SectionHeading>
         <div className="grid gap-5 md:grid-cols-2">
           {macroDrivers.map(({ value, title, body, effect, bars, src }, idx) => (

@@ -49,7 +49,7 @@ export function DemandGrowth() {
   return (
     <section className="shell section chapter" id="demanda" tabIndex={-1}>
       <SectionHeading chapterId="demanda" label="Demanda que crece" title="Cada año se necesita más energía, y la oferta no corre igual">
-        Más carros eléctricos, más aire acondicionado y más consumo digital empujan la demanda. Cuando la demanda sube más rápido que la energía firme, la bolsa se encarece, y ahí el techo solar entra en la ecuación.
+        Carros eléctricos, aire acondicionado y consumo digital suben la demanda. Si la oferta firme no la alcanza, la bolsa se encarece.
       </SectionHeading>
 
       <ul className="dem-stats">

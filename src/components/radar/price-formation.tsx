@@ -37,7 +37,7 @@ export function PriceFormation() {
   return (
     <section className="shell section chapter" id="precio" tabIndex={-1}>
       <SectionHeading chapterId="precio" label="Cómo se forma el precio" title="La bolsa se disparó, los contratos casi no">
-        La energía se negocia en una subasta diaria, pero casi toda se vende por contrato. Esa diferencia explica quién pierde con un precio volátil y por qué un excedente solar se debe vender a precio de contrato.
+        Casi toda la energía se vende por contrato, no en la bolsa diaria. Por eso el excedente solar debe venderse a precio de contrato.
       </SectionHeading>
 
       <div className="grid gap-5 md:grid-cols-2">

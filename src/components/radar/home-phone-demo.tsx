@@ -35,7 +35,7 @@ const steps = ["Cotizar con un instalador verificado", "Pedir el certificado de 
 type Tab = (typeof tabs)[number]["id"];
 
 export function HomePhoneDemo() {
-  const [tab, setTab] = useState<Tab>("casa");
+  const [tab, setTab] = useState<Tab>("carro");
   const [scenarioId, setScenarioId] = useState<HomeScenario["id"]>("solar");
   const [deviceId, setDeviceId] = useState<HomeDeviceId>("panels");
   const [hour, setHour] = useState(12);

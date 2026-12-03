@@ -8,7 +8,7 @@ export function GridChallenge() {
   return (
     <section className="shell section chapter" id="reto" tabIndex={-1}>
       <SectionHeading chapterId="reto" label="El reto clave" title="Conectar, almacenar y financiar la energía solar">
-        La generación solar crece más rápido que la red de transmisión y el almacenamiento. Por eso la capacidad nueva no siempre se convierte en energía entregada cuando el sistema la necesita.
+        La solar crece más rápido que la red y el almacenamiento, y no toda llega a quien la necesita.
       </SectionHeading>
       <ol className="challenge-steps">
         {challengeSteps.map(({ label, body }, index) => (

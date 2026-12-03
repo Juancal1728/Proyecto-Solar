@@ -8,7 +8,7 @@ export function SectorOverview() {
   return (
     <section className="shell section chapter" id="panorama" tabIndex={-1}>
       <SectionHeading chapterId="panorama" label="Panorama del sector" title="Dos mercados, distintas decisiones">
-        Los parques solares abastecen al sistema eléctrico. La autogeneración cubre parte del consumo propio y la generación distribuida abastece la red cerca de donde se usa la electricidad.
+        Los parques abastecen al sistema. Los techos cubren el consumo propio y entregan el sobrante a la red.
       </SectionHeading>
       <div className="grid gap-5 md:grid-cols-2">
         {marketSegments.map(({ title, image, imageAlt, body }) => (

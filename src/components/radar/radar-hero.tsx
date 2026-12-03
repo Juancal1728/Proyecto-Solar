@@ -10,7 +10,7 @@ export function RadarHero() {
           <div className="hero-copy">
             <p className="hero-label">Radar Económico Sectorial · Diciembre de 2026</p>
             <h1 id="hero-title">Energía solar en Colombia</h1>
-            <p className="hero-summary">Crece más rápido que la red: la capacidad solar aumentó 62,5 % en nueve meses y el reto ahora es conectarla, almacenarla y financiarla.</p>
+            <p className="hero-summary"><b>Tesis:</b> la solar crece más rápido que la red (+62,5 % en nueve meses). El valor está en conectarla, almacenarla y que cada casa venda bien su excedente.</p>
             <a className="button" href="#panorama">Explorar el informe <span aria-hidden="true">↓</span></a>
           </div>
         </div>

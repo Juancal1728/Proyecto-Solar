@@ -918,3 +918,17 @@ html { --header-height: 78px; }
 .phone-stage { background: radial-gradient(60% 55% at 50% 40%, #deeb9340, transparent 72%); }
 @media (max-width: 900px) { .phone { zoom: 1; height: 780px; } }
 @media (max-width: 440px) { .phone { height: 740px; } }
+
+/* Conceptos de energía */
+.basics-grid { margin-top: 22px; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; }
+.basics-grid li { display: grid; gap: 6px; padding: 18px 20px; border-radius: 20px; background: #fffefa; border: 1px solid #1111101f; box-shadow: 0 8px 22px #1111100d; }
+.basics-grid b { font: 780 19px var(--font-display); letter-spacing: -.03em; }
+.basics-grid span { font-size: 15px; line-height: 1.45; color: #111110b3; }
+@media (max-width: 900px) { .basics-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .basics-grid { grid-template-columns: 1fr; } }
+.hero-summary b { color: var(--color-leaf); }
+.closing-figure { margin-top: 36px; display: grid; justify-items: center; gap: 6px; padding: clamp(28px, 5vw, 56px) 20px; text-align: center; border-radius: 32px; background: radial-gradient(80% 90% at 50% 0, #6f9a1c55, transparent 70%), #0d0d0c; border: 1px solid #ffffff1f; color: #fff; }
+.closing-figure small { font: 700 12px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: #ffffffa6; }
+.closing-figure strong { font: 800 clamp(56px, 11vw, 132px)/1 var(--font-display); letter-spacing: -.05em; color: var(--color-leaf); }
+.closing-figure span { font-size: clamp(16px, 2vw, 22px); color: #ffffffd9; }
+.closing-figure em { margin-top: 10px; font-style: normal; font: 700 15px var(--font-display); color: #ffffffb3; }

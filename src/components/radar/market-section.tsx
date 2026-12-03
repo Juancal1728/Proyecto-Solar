@@ -20,7 +20,7 @@ export function MarketSection() {
     <div className="section-tint">
       <section className="shell section chapter" id="mercado" tabIndex={-1}>
         <SectionHeading chapterId="mercado" label="Estructura e indicadores" title="Qué determina la competencia">
-          En gran escala el kWh es homogéneo y se compite por costo y acceso a la red. En los techos el servicio se diferencia y la reputación decide la venta.
+          En parques se compite por costo y acceso a la red. En techos, por reputación.
         </SectionHeading>
         <h3 className="block-title">Cómo compiten los proveedores</h3>
         <div className="versus">
