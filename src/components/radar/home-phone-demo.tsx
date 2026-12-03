@@ -36,7 +36,7 @@ type Tab = (typeof tabs)[number]["id"];
 
 export function HomePhoneDemo() {
   const [tab, setTab] = useState<Tab>("carro");
-  const [scenarioId, setScenarioId] = useState<HomeScenario["id"]>("solar");
+  const [scenarioId, setScenarioId] = useState<HomeScenario["id"]>("battery");
   const [deviceId, setDeviceId] = useState<HomeDeviceId>("panels");
   const [hour, setHour] = useState(12);
   const [cooling, setCooling] = useState<CoolingSchedule>("evening");
@@ -129,6 +129,14 @@ export function HomePhoneDemo() {
                   <p className="app-big">{money.format(Math.max(0, dailyGrid - dailyNet))}</p>
                   <p className="app-sub"><b className="app-pill">{scenario.label}</b> {num.format(flow.generated)} kWh generando a las {hour}:00</p>
                 </section>
+                <div className="g-card app-gridflow" aria-label="Cómo trabajan juntos el techo, la batería y la red interconectada">
+                  <div><span aria-hidden="true">☀</span><b>Techo</b></div>
+                  <i aria-hidden="true">→</i>
+                  <div data-off={!scenario.battery}><span aria-hidden="true">▮</span><b>Batería</b></div>
+                  <i aria-hidden="true">⇄</i>
+                  <div><span aria-hidden="true">⚡</span><b>Red</b></div>
+                  <p>{scenario.battery ? "La batería guarda el sol del día y la red interconectada te respalda cuando falta o recibe lo que sobra. No te desconectas." : "Sin batería, lo que sobra sale a la red. Agrégala para guardarlo y usarlo de noche."}</p>
+                </div>
                 <div className="g-card app-twin" data-night={night}>
                   <Image src="/solar-home-model.webp" alt="Gemelo digital de la vivienda con techo solar" fill sizes="320px" />
                   {homeDevices.map(({ id, label, x, y }, i) => (

@@ -966,3 +966,12 @@ html { --header-height: 78px; }
 @media (max-width: 1000px) { .cc-grid { grid-template-columns: 1fr; } }
 .cc-solo { margin: 24px 0; max-width: 560px; }
 @media (min-width: 900px) { .cc-solo { max-width: none; } .cc-solo .cc-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 28px; align-items: center; } .cc-solo .cc-card > svg { grid-row: 1 / span 5; grid-column: 2; } .cc-solo .cc-card > :not(svg) { grid-column: 1; } }
+
+/* Techo + batería + red interconectada */
+.app-gridflow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 6px; padding: 12px; text-align: center; }
+.app-gridflow div { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 14px; background: #ffffff14; }
+.app-gridflow div[data-off="true"] { opacity: .4; }
+.app-gridflow span { font-size: 18px; color: var(--color-leaf); }
+.app-gridflow b { font-size: 12px; }
+.app-gridflow i { font-style: normal; color: var(--color-leaf); font-weight: 800; }
+.app-gridflow p { grid-column: 1 / -1; margin-top: 4px; font-size: 12px; line-height: 1.4; color: #ffffffc4; }
