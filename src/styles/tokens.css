@@ -1,0 +1,10 @@
+@theme {
+  --color-paper: #f5f4ed;
+  --color-surface: #fffefa;
+  --color-ink: #192b24;
+  --color-muted: #46594e;
+  --color-forest: #172e25;
+  --color-leaf: #deeb93;
+  --color-line: #d0d9cc;
+  --font-display: "Manrope Variable", Arial, sans-serif;
+}

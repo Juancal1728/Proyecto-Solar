@@ -13,14 +13,14 @@ function presentValue(percent: number) {
   return yearlySavings * (1 - (1 + rate) ** -years) / rate;
 }
 
-export function SavingsCalculator({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
+export function SavingsCalculator() {
   const [rate, setRate] = useState<(typeof rates)[number]>(8);
   const value = presentValue(rate);
   const netValue = value - initialCost;
 
   return (
     <div className="calculator">
-      <Heading>Valor presente del ahorro</Heading>
+      <h3>Valor presente del ahorro</h3>
       <p>Escenario ilustrativo con una inversión inicial de $44 millones COP y un ahorro neto anual de $4,8 millones al cierre de cada año durante 25 años.</p>
       <fieldset>
         <legend>Tasa de descuento</legend>

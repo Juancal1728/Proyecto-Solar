@@ -1,14 +1,14 @@
-import { metrics } from "./radar-data";
+import { metrics } from "@/data/radar.data";
 
 const formatValue = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 });
 
-export function MarketCharts({ compact = false }: { compact?: boolean }) {
+export function MarketCharts() {
   return (
-    <div className={compact ? "chart-grid chart-grid-compact" : "chart-grid"}>
+    <div className="chart-grid">
       {metrics.map((metric) => {
         const maxValue = Math.max(...metric.points.map(({ value }) => value));
         return (
-          <figure className="metric-chart" key={metric.chartTitle}>
+          <figure className="metric-chart" id={metric.id} key={metric.id}>
             <figcaption><strong>{metric.chartTitle}</strong><span>{metric.chartUnit}</span></figcaption>
             <ul>
               {metric.points.map(({ label, value }) => (
@@ -18,7 +18,7 @@ export function MarketCharts({ compact = false }: { compact?: boolean }) {
                 </li>
               ))}
             </ul>
-            {!compact && <p>{metric.reading}</p>}
+            <p>{metric.reading}</p>
             <div className="chart-sources">
               {metric.references.map(({ href, name }) => <a className="source-link" href={href} key={name}>{name} <span aria-hidden="true">↗</span></a>)}
             </div>
