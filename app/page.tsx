@@ -1,34 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
+import { MarketCharts } from "./market-charts";
+import { chapters, formatDuration, macro, metrics, sources } from "./radar-data";
 import { SavingsCalculator } from "./savings-calculator";
-
-const sources = {
-  capacity: "https://otralectura.co/ediciones/2026-11-10-radar",
-  rooftops: "https://petro.presidencia.gov.co/prensa/Paginas/Transicion-Energetica-Colombia-ya-supera-los-24000-techos-solares-instalados-para-generacion-de-energias-260513.aspx",
-  rooftopSeries: "https://www.minenergia.gov.co/documents/16120/presentacion-rendicion-cuentas-mme-2026.pdf#page=9",
-  market: "https://www.xm.com.co/noticias/9773-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-octubre-de-2026",
-  enel: "https://www.enelgreenpower.com/es/proyectos/operativos/parque-fotovoltaico-guayepo-1-2",
-  celsia: "https://www.celsia.com/es/granjas-solares/",
-  rates: "https://www.banrep.gov.co/es/noticias/junta-directiva/minutas-banrep-octubre-2026",
-  exchange: "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-Historic/32sa-8pi3",
-  grid: "https://www.superservicios.gov.co/Sala-de-prensa/noticias/superservicios-presenta-informe-sobre-concentracion-riesgos-y-transicion-energetica-en-la-generacion-electrica-del-pais",
-  regulation: "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-113_2026.htm",
-  auction: "https://www.minenergia.gov.co/es/sala-de-prensa/noticias-index/gobierno-cierra-historica-subasta-de-energias-limpias-y-deja-cerca-de-7-gigavatios-listos-para-garantizar-el-abastecimiento-electrico-de-la-proxima-decada/",
-};
-
-const chapters = [
-  { id: "panorama", title: "Panorama", slides: "1–4", duration: "1:30" },
-  { id: "mercado", title: "Mercado", slides: "5–6", duration: "1:45" },
-  { id: "inversion", title: "Decisión de inversión", slides: "7", duration: "1:10" },
-  { id: "riesgo", title: "Calidad y riesgo", slides: "8–9", duration: "1:50" },
-  { id: "macro", title: "Entorno macro", slides: "10", duration: "1:15" },
-  { id: "reto", title: "Reto y oportunidad", slides: "11–12", duration: "2:00" },
-];
-
-const metrics = [
-  { value: "2.590", unit: "MW", title: "Capacidad solar en operación", detail: "De 1.594 MW en dic. 2025 a 2.590 MW en sep. 2026, el 11,7 % de la capacidad efectiva del SIN.", delta: "+62,5 % en nueve meses", href: sources.capacity, source: "Datos de XM citados por Otra Lectura" },
-  { value: "24.447", unit: "", title: "Techos y sistemas registrados", detail: "Más de 15.000 incorporados durante 2024 y 2025.", delta: "Corte de mayo de 2026", href: sources.rooftops, source: "Presidencia / UPME" },
-  { value: "615,5", unit: "COP/kWh", title: "Precio promedio de bolsa", detail: "De 176,3 en oct. 2025 a 615,5 COP/kWh en oct. 2026.", delta: "+249,2 % interanual", href: sources.market, source: "XM" },
-];
 
 function Brand() {
   return <a className="brand" href="#inicio"><Image src="/icon.svg" width={34} height={34} alt="" unoptimized />Radar Solar</a>;
@@ -64,10 +38,13 @@ export default function Home() {
           <section className="hero" aria-labelledby="hero-title">
             <Image src="/solar-farm.jpg" alt="" fill preload sizes="(max-width: 1290px) 95vw, 1250px" className="hero-image" />
             <div className="hero-content">
-              <p className="hero-label"><span /> Radar Económico Sectorial <span className="hero-divider" /> Colombia, 2026</p>
+              <p className="hero-label"><span /> Radar Económico Sectorial <span className="hero-divider" /> Corte: 2 dic. 2026</p>
               <h1 id="hero-title">Energía solar<br />en Colombia<span>.</span></h1>
               <p className="hero-summary">La generación crece. El reto es conectar, almacenar y financiar la energía que llega al sistema.</p>
-              <a href="#panorama" className="button">Explorar el diagnóstico <span aria-hidden="true">↓</span></a>
+              <div className="hero-actions">
+                <Link href="/presentacion/1" className="button">Iniciar presentación <span aria-hidden="true">→</span></Link>
+                <a href="#panorama" className="button button-outline">Ver el diagnóstico <span aria-hidden="true">↓</span></a>
+              </div>
             </div>
             <p className="hero-credit">Fotografía ilustrativa · James Smith</p>
           </section>
@@ -94,13 +71,14 @@ export default function Home() {
               <article className="photo-card">
                 <div className="photo"><Image src="/solar-roof.jpg" alt="Paneles fotovoltaicos sobre el techo de una vivienda" fill sizes="(max-width: 700px) 100vw, 600px" /></div>
                 <div className="photo-body"><h3>Autogeneración y generación distribuida</h3><p>Hogares, comercios e industrias comparan la inversión en paneles con el ahorro en su factura. Los instaladores compiten en precio, calidad del equipo y servicio posventa.</p>
-                <SourceLink href={sources.rooftops}>Registros de autogeneración y generación distribuida</SourceLink></div>
+                <SourceLink href={sources.distributed}>Reglas de conexión y excedentes · CREG 174 y sus modificaciones</SourceLink></div>
               </article>
             </div>
             <dl className="actor-row">
               <div><dt>CREG</dt><dd>Regula el mercado.</dd></div>
               <div><dt>UPME</dt><dd>Planea la expansión energética.</dd></div>
               <div><dt>XM</dt><dd>Opera el SIN y administra el mercado mayorista.</dd></div>
+              <div><dt>Operadores de red</dt><dd>Gestionan la conexión a las redes locales.</dd></div>
             </dl>
           </section>
 
@@ -108,14 +86,22 @@ export default function Home() {
             <SectionHeading number="02" label="Mercado e indicadores" title="Qué determina la competencia">
               La conexión a la red condiciona la entrada de los parques. En los techos, la reputación ayuda a distinguir a los instaladores.
             </SectionHeading>
-            <div className="comparison">
-              <article><h3>Gran escala</h3><p>Menos operadores pueden asumir el capital, los permisos y la conexión. La electricidad es un producto homogéneo. Las generadoras compiten por costos, contratos, financiación y acceso a la red.</p></article>
-              <article><h3>Generación distribuida</h3><p>Las barreras de entrada son menores y hay más instaladores. Las garantías, las referencias y la capacidad de responder por fallas diferencian el servicio.</p></article>
+            <div className="structure">
+              <h3>Cómo compiten los proveedores</h3>
+              <table>
+                <thead><tr><th scope="col">Factor</th><th scope="col">Parques solares</th><th scope="col">Instalaciones en techos</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Oferta</th><td>Desarrolladores con capacidad de movilizar capital y contratar energía, como Enel, Celsia y Atlas.</td><td>Instaladores e integradores locales compiten por cliente y zona de atención.</td></tr>
+                  <tr><th scope="row">Entrada</th><td>Terreno, permisos, conexión y financiación condicionan la viabilidad.</td><td>Una instalación requiere menos capital. La conexión local y la conformidad técnica siguen siendo relevantes.</td></tr>
+                  <tr><th scope="row">Diferenciación</th><td>El kWh es homogéneo. El perfil horario, el precio y las condiciones del PPA cambian su valor.</td><td>Importan el rendimiento previsto, la garantía, el mantenimiento y la reputación.</td></tr>
+                </tbody>
+              </table>
+              <p>Seis agentes poseen el 72 % de la capacidad total del sistema, considerando todas las tecnologías. Para instalaciones, un estudio de la UPME de 2025 cita 148 empresas en un directorio sectorial. Ese listado permite aproximar el tamaño de la oferta cubierta por el directorio. <SourceLink href={sources.grid}>Superservicios · concentración</SourceLink> · <SourceLink href={sources.installers}>UPME · cadena de valor solar</SourceLink></p>
             </div>
             <div className="data-panel">
-              <h3>Evolución de los tres indicadores</h3>
-              {metrics.map((metric) => <div className="data-row" key={metric.title}><strong>{metric.title}</strong><p>{metric.detail}</p><SourceLink href={metric.href}>{metric.source}</SourceLink></div>)}
-              <p className="data-note">La bolsa cayó un 11 % frente a septiembre de 2026 y subió frente a octubre de 2025. XM asocia el precio con la disponibilidad de recursos, los combustibles y el consumo. La tarifa que paga un hogar también depende de otros componentes.</p>
+              <h3>Tres indicadores, tres trayectorias</h3>
+              <MarketCharts />
+              <p className="data-note">La capacidad efectiva mide potencia comercial, los registros miden adopción y el precio de bolsa mide el costo de transar electricidad en el mercado mayorista. Cada serie usa los cortes que publica su fuente.</p>
             </div>
           </section>
         </div>
@@ -123,9 +109,9 @@ export default function Home() {
         <section className="dark-section" id="inversion">
           <div className="shell section">
             <SectionHeading number="03" label="Decisiones intertemporales" title="Pagar hoy para ahorrar mañana">
-              Un sistema solar concentra el desembolso al inicio. El hogar compara el costo instalado con el valor presente de los ahorros futuros.
+              Un sistema solar concentra el desembolso al inicio. La decisión depende de cuánto valen hoy los ahorros futuros y de cuánto cuesta financiar la instalación.
             </SectionHeading>
-            <div className="split"><div className="investment-copy"><h3>¿Cuándo conviene invertir?</h3><p>Si el valor presente de los ahorros supera el costo total de instalación y mantenimiento, el proyecto genera valor bajo los supuestos usados. Al aumentar la tasa de descuento, baja el precio máximo que el hogar estaría dispuesto a pagar.</p></div><SavingsCalculator /></div>
+            <div className="split"><div className="investment-copy"><h3>¿Cuándo conviene invertir?</h3><p>Con una inversión inicial hipotética de $44 millones COP y los ahorros netos del ejemplo, el proyecto crea valor al 8 % y lo pierde al 12,25 %. El hogar puede esperar, reducir el tamaño del sistema o buscar financiación más barata.</p></div><SavingsCalculator /></div>
           </div>
         </section>
 
@@ -136,51 +122,52 @@ export default function Home() {
             </SectionHeading>
             <div className="comparison concepts">
               <article><h3>Información asimétrica</h3><dl>
-                <div><dt>Selección adversa</dt><dd>Si el cliente solo compara el precio, es más difícil distinguir equipos duraderos y buenos instaladores antes de contratar.</dd></div>
-                <div><dt>Riesgo moral</dt><dd>Después de cobrar, el proveedor puede tener menos incentivos para responder por fallas o hacer el mantenimiento pactado.</dd></div>
-                <div><dt>Señalización y reputación</dt><dd>Verificar la conformidad con el RETIE cuando aplique, exigir garantías escritas y revisar proyectos previos ayuda a evaluar la calidad.</dd></div>
+                <div><dt>Selección adversa</dt><dd>Si las ofertas describen equipos y garantías con distinto detalle, el comprador puede elegir un sistema barato y difícil de reparar. Un proveedor de mayor calidad pierde ventas cuando el cliente desconoce esa diferencia.</dd></div>
+                <div><dt>Riesgo moral</dt><dd>Después de cobrar, el proveedor puede postergar visitas difíciles de supervisar. Un plazo de respuesta escrito y una parte del pago contra entrega documentada alinean incentivos.</dd></div>
+                <div><dt>Señalización y reputación</dt><dd>El hogar puede revisar la documentación de conformidad exigible por el RETIE, pedir referencias y comparar quién asume fallas y mantenimiento. Una garantía verificable ayuda a distinguir a los proveedores. <SourceLink href={sources.retie}>RETIE vigente · MinEnergía</SourceLink></dd></div>
               </dl></article>
               <article><h3>Elecciones bajo incertidumbre</h3><dl>
-                <div><dt>Hogares y empresas</dt><dd>Al producir parte de su consumo, reducen su exposición a aumentos de la tarifa en las horas en que generan.</dd></div>
-                <div><dt>Generadoras</dt><dd>Un PPA de largo plazo puede estabilizar parte de los ingresos y facilitar el crédito. La cobertura depende del precio, el volumen y los términos contratados.</dd></div>
+                <div><dt>Hogares y empresas</dt><dd>Una pyme con consumo diurno puede dimensionar sus paneles para desplazar compras a la red. Su exposición a la tarifa baja en las horas de autoconsumo. El consumo nocturno y la variación de la generación siguen afectando la factura.</dd></div>
+                <div><dt>Generadoras</dt><dd>La planta Shangri-La (Tolima) firmó un PPA a 30 años con Isagen. Contratar parte de los ingresos reduce la exposición a la bolsa y facilita evaluar el crédito. La generación y las obligaciones de entrega siguen siendo relevantes. <SourceLink href={sources.atlas}>Atlas · caso Shangri-La</SourceLink></dd></div>
               </dl></article>
             </div>
           </section>
 
           <section className="section" id="macro">
-            <SectionHeading number="05" label="Entorno macro" title="Crédito costoso, equipos más accesibles">
+            <SectionHeading number="05" label="Entorno macro" title="La financiación y el dólar mueven la inversión">
               La tasa de interés afecta el financiamiento. El tipo de cambio incide en el costo local de los equipos importados.
             </SectionHeading>
             <div className="macro-grid">
-              <article><p className="macro-number">12,25 %</p><h3>Tasa de política monetaria</h3><p>El Banco de la República la mantuvo en octubre de 2026. Con una inflación anual de 6,3 % en septiembre frente a la meta de 3 %, el crédito seguía costoso. Eso puede reducir el valor presente del ahorro y elevar el rendimiento exigido a los parques.</p><SourceLink href={sources.rates}>Banco de la República · octubre de 2026</SourceLink></article>
-              <article><p className="macro-number">−11,4 %</p><h3>Tipo de cambio</h3><p>La TRM promedio diaria de noviembre pasó de $3.786,18 por dólar en 2025 a $3.355,76 en 2026. Un peso más fuerte puede reducir el costo en pesos de paneles, inversores y baterías. Cuánto se refleja en el precio final depende del proveedor y del contrato.</p><SourceLink href={sources.exchange}>Superfinanciera · serie histórica de TRM</SourceLink></article>
+              <article><p className="macro-number">{macro.rate}</p><h3>Tasa de política monetaria</h3><p>Vigente desde el 3 de noviembre. El IPC anual fue de 6,30 % en octubre, frente a la meta de 3 %. Si el costo del crédito sube, aumenta la cuota del hogar y el parque necesita un mayor margen o un PPA más atractivo para justificar una inversión intensiva en capital.</p><SourceLink href={sources.rates}>Banco de la República</SourceLink><br /><SourceLink href={sources.inflation}>DANE · IPC</SourceLink></article>
+              <article><p className="macro-number">{macro.exchangeDelta}</p><h3>Tipo de cambio</h3><p>La TRM promedio de los días calendario de noviembre pasó de {macro.exchangeBefore} por dólar en 2025 a {macro.exchangeAfter} en 2026. A precio externo constante, cada USD 1.000 en equipos costaría cerca de $430.000 COP menos antes de impuestos, fletes y coberturas.</p><SourceLink href={sources.exchange}>Superfinanciera · serie histórica de TRM</SourceLink></article>
             </div>
           </section>
 
           <section className="section" id="reto">
-            <SectionHeading number="06" label="Reto y oportunidad" title="La red debe crecer al ritmo de la generación">
+            <SectionHeading number="06" label="Reto y oportunidad" title="Conectar y vender energía cuando hace falta">
               Cuando la producción solar coincide en las mismas horas y regiones, la capacidad de transmisión y almacenamiento determina cuánta energía puede aprovecharse.
             </SectionHeading>
             <div className="challenge">
-              <div><p className="challenge-number">70 %</p><p>de la nueva capacidad solar se concentra en el Caribe, según Superservicios.</p><SourceLink href={sources.grid}>Informe de generación eléctrica 2026</SourceLink></div>
+              <div><p className="challenge-number">70 %</p><p>de la nueva capacidad solar examinada por Superservicios se concentra en el Caribe. El informe incluye proyectos aprobados hasta 2032.</p><SourceLink href={sources.grid}>Informe de generación eléctrica 2026</SourceLink></div>
               <ul>
                 <li><strong>Monopolio natural.</strong> Duplicar redes cuesta mucho. Ampliar la infraestructura compartida requiere coordinar inversión, permisos y obras.</li>
                 <li><strong>Costos hundidos e incertidumbre.</strong> Invertir en baterías exige capital difícil de recuperar y sus ingresos futuros dependen del mercado y la regulación. <SourceLink href={sources.regulation}>Resolución CREG 101 113</SourceLink></li>
-                <li><strong>Efectos sobre la red.</strong> Los nuevos parques comparten capacidad de transporte. Sin ampliaciones, pueden aparecer cuellos de botella al mediodía, mientras cae la producción solar al anochecer.</li>
+                <li><strong>Efectos sobre la red.</strong> Los parques comparten capacidad de transporte. Una restricción puede atrasar la entrada o limitar la entrega en horas solares, lo que reduce el ingreso esperado. Al anochecer, una batería puede desplazar energía previamente almacenada.</li>
               </ul>
             </div>
-            <p className="auction-note">En julio de 2026 se adjudicaron 995 MW de generación solar y cerca de 100 MW de baterías en una subasta de largo plazo. <SourceLink href={sources.auction}>Ministerio de Minas y Energía</SourceLink></p>
+            <p className="auction-note">La UPME publica capacidad indicativa por subestación para conexión temporal en 2026 y 2027. El tablero sirve para preseleccionar sitios. La disponibilidad efectiva depende de la evaluación formal. <SourceLink href={sources.connection}>Tablero de conexión de la UPME</SourceLink></p>
+            <p className="auction-note">En julio de 2026, una subasta de largo plazo adjudicó 995 MW solares y cerca de 100 MW de potencia en baterías. La energía que se puede desplazar también depende de la duración del almacenamiento, medida en horas o MWh de energía disponible. <SourceLink href={sources.auction}>Ministerio de Minas y Energía</SourceLink></p>
             <h3 className="hub-heading">Tres oportunidades para el Hub de Negocios</h3>
             <ol className="opportunities">
-              <li><h4>Evaluar inversiones</h4><p>Asesorar a pymes y hogares con flujos de caja, valor presente y alternativas de crédito verde.</p></li>
-              <li><h4>Verificar instaladores</h4><p>Crear una red con criterios verificables de calidad, garantías y referencias.</p></li>
-              <li><h4>Conectar proyectos con capital</h4><p>Vincular a generadoras, desarrolladores de baterías y financiadores.</p></li>
+              <li><h4>Evaluar inversiones</h4><p>Pilotear una ficha de evaluación para pymes con perfiles de consumo, valor presente y crédito verde. Medir cuántos proyectos superan el umbral de rentabilidad.</p></li>
+              <li><h4>Verificar instaladores</h4><p>Comparar instaladores con documentación técnica, referencias y plazos de garantía auditables. Medir el cumplimiento de visitas y garantías.</p></li>
+              <li><h4>Conectar proyectos con capital</h4><p>Reunir a generadoras, desarrolladores de baterías y banca después de filtrar la conexión y el modelo de ingresos. Medir proyectos que llegan a evaluación crediticia.</p></li>
             </ol>
           </section>
 
           <section className="section guide" id="guion" aria-labelledby="guide-title">
-            <div><h2 id="guide-title">Guía de exposición</h2><p>6 personas · 12 diapositivas de referencia · 9:30 min</p></div>
-            <ol>{chapters.map((chapter, index) => <li key={chapter.id}><a href={`#${chapter.id}`}><span>Persona {index + 1}</span><strong>{chapter.title}</strong><span className="slides">Diap. {chapter.slides}</span><time dateTime={`PT${chapter.duration.replace(":", "M")}S`}>{chapter.duration}</time><span aria-hidden="true">↗</span></a></li>)}</ol>
+            <div><h2 id="guide-title">Guía de exposición</h2><p>6 personas · 12 diapositivas · 9:30 min</p><Link href="/presentacion/1" className="button">Abrir modo exposición <span aria-hidden="true">→</span></Link></div>
+            <ol>{chapters.map((chapter, index) => <li key={chapter.id}><a href={`#${chapter.id}`}><span>Persona {index + 1}</span><strong>{chapter.title}</strong><span className="slides">Diap. {chapter.start === chapter.end ? chapter.start : `${chapter.start}–${chapter.end}`}</span><time dateTime={`PT${chapter.seconds}S`}>{formatDuration(chapter.seconds)}</time><span aria-hidden="true">↗</span></a></li>)}</ol>
           </section>
         </div>
       </main>
@@ -190,9 +177,18 @@ export default function Home() {
         <details><summary>Fuentes y créditos</summary>
           <ul>
             <li><SourceLink href={sources.rooftopSeries}>Serie de techos solares · MinEnergía y UPME</SourceLink></li>
-            <li><SourceLink href={sources.capacity}>Comparación de capacidad solar · Otra Lectura, con datos de XM</SourceLink></li>
+            <li><SourceLink href={sources.capacity2025}>Capacidad efectiva neta · XM, cierre 2025</SourceLink></li>
+            <li><SourceLink href={sources.capacity2026}>Capacidad efectiva neta · XM, septiembre de 2026</SourceLink></li>
             <li><SourceLink href="https://unsplash.com/photos/solar-farm-in-green-agricultural-fields-i_mY2Y62vh0">Parque solar · James Smith / Unsplash</SourceLink></li>
             <li><SourceLink href="https://unsplash.com/photos/a-solar-panel-on-the-roof-of-a-house-U0ys6tX7UMU">Techo solar · Michael Roberts / Unsplash</SourceLink></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Referencias de diseño</summary>
+          <ul>
+            <li><SourceLink href={sources.t1}>T1 Energy · jerarquía de cifras</SourceLink></li>
+            <li><SourceLink href={sources.daylight}>Daylight · fotografía y lenguaje directo</SourceLink></li>
+            <li><SourceLink href={sources.mobbin}>Selección solar en Mobbin</SourceLink></li>
           </ul>
         </details>
       </div></footer>
