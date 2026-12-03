@@ -943,7 +943,6 @@ html { --header-height: 78px; }
 .cc-seg button[aria-pressed="true"] { background: #deeb93; border-color: #58a700; }
 .cc-range { display: grid; gap: 6px; font-size: 14px; }
 .cc-range input { width: 100%; accent-color: #58a700; }
-.cc-card svg { width: 100%; height: auto; background: #f6f5ef; border-radius: 16px; }
 .cc-axis { stroke: #11111080; stroke-width: 1.2; }
 .cc-label { font-size: 9px; fill: #111110a6; }
 .cc-tx { font-size: 9.5px; font-weight: 700; fill: #111110c4; }
@@ -965,7 +964,7 @@ html { --header-height: 78px; }
 .cc-note { margin-top: 14px; font-size: 13px; color: #111110a0; }
 @media (max-width: 1000px) { .cc-grid { grid-template-columns: 1fr; } }
 .cc-solo { margin: 24px 0; max-width: 560px; }
-@media (min-width: 900px) { .cc-solo { max-width: none; } .cc-solo .cc-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 28px; align-items: center; } .cc-solo .cc-card > svg { grid-row: 1 / span 5; grid-column: 2; } .cc-solo .cc-card > :not(svg) { grid-column: 1; } }
+@media (min-width: 900px) { .cc-solo { max-width: none; } .cc-solo .cc-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 28px; align-items: center; } .cc-solo .cc-card > .cc-plot { grid-row: 1 / span 8; grid-column: 2; } .cc-solo .cc-card > :not(.cc-plot) { grid-column: 1; } }
 
 /* Techo + batería + red interconectada */
 .app-gridflow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 6px; padding: 12px; text-align: center; }
@@ -975,3 +974,26 @@ html { --header-height: 78px; }
 .app-gridflow b { font-size: 12px; }
 .app-gridflow i { font-style: normal; color: var(--color-leaf); font-weight: 800; }
 .app-gridflow p { grid-column: 1 / -1; margin-top: 4px; font-size: 12px; line-height: 1.4; color: #ffffffc4; }
+
+/* Gráficas con Recharts */
+.cc-plot { min-width: 0; padding: 8px 4px 0; border-radius: 16px; background: #fff; border: 1px solid #1111101a; }
+.cc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cc-stats div { padding: 10px 12px; border-radius: 12px; background: #f6f5ef; }
+.cc-stats dt { font-size: 11.5px; color: #111110a0; }
+.cc-stats dd { font: 780 16px var(--font-display); letter-spacing: -.02em; }
+.cc-stats dd.is-neg { color: #d64545; } .cc-stats dd.is-pos { color: #3f7f00; }
+.cc-src { font-size: 12px; line-height: 1.4; color: #111110a0; }
+.mc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mc-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px; border-radius: 24px; background: #fffefa; border: 1px solid #1111101f; box-shadow: 0 10px 28px #1111100d; scroll-margin-top: calc(var(--header-height) + 10px); }
+.mc-card figcaption { display: grid; gap: 2px; }
+.mc-card figcaption strong { font: 780 18px/1.2 var(--font-display); letter-spacing: -.02em; }
+.mc-card figcaption span { font-size: 12.5px; color: #111110a0; }
+.mc-value { font: 800 clamp(40px, 4.4vw, 56px)/1 var(--font-display); letter-spacing: -.04em; }
+.mc-value small { margin-left: 6px; font: 700 15px var(--font-display); color: #111110a0; letter-spacing: 0; }
+.mc-change { align-self: flex-start; padding: 5px 12px; border-radius: 100px; background: #deeb93; font: 700 13px var(--font-display); }
+.mb-chart { margin-top: 4px; }
+.mc-says { font-size: 14.5px; line-height: 1.45; color: #111110d0; }
+.mc-more summary { cursor: pointer; font: 700 13px var(--font-display); color: #3f7f00; }
+.mc-more p { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: #111110b3; }
+.mc-card .src-note { margin-top: auto; }
+@media (max-width: 1000px) { .mc-grid { grid-template-columns: 1fr; } .cc-stats { grid-template-columns: 1fr; } }
