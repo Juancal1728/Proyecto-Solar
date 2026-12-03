@@ -29,6 +29,10 @@ const sources = {
   enphase: "https://support.enphase.com/s/article/how-to-monitor-energy-data-in-the-enphase-app",
   teslaEnergy: "https://www.tesla.com/support/energy/powerwall/mobile-app/energy-data",
   residentialDemand: "https://www1.upme.gov.co/DemandayEficiencia/Documents/Informe_de_proyeccion_de_demanda_de_energia_electrica_y_potencia_maxima_Rev_dic2024.pdf#page=6",
+  law2099: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166326",
+  law1715: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57353",
+  taxDecree: "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_0895_2022.htm",
+  upmeCert: "https://docs.upme.gov.co/Normatividad/563_2026.pdf",
   marketOct25: "https://www.xm.com.co/noticias/8442-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-octubre-de-2025",
   marketAug: "https://www.xm.com.co/noticias/9612-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-agosto-de-2026",
   gym: "https://www.aeaweb.org/articles?id=10.1257/aer.96.3.694",
@@ -46,19 +50,19 @@ const sources = {
 
 export const metrics = [
   {
-    id: "capacidad-solar", value: "2.590", unit: "MW", title: "Capacidad solar comercial", delta: "+62,5 % desde dic. 2025 · 11,7 % del SIN",
+    id: "capacidad-solar", value: "2.590", unit: "MW", title: "Capacidad solar en operación", delta: "Crece 62,5 % desde dic. 2025 · es 11,7 % de todo el sistema eléctrico",
     chartTitle: "Potencia solar en operación comercial", chartUnit: "MW de capacidad efectiva neta",
     points: [{ label: "Dic. 2024", value: 1928.02 }, { label: "Dic. 2025", value: 1594.08 }, { label: "Sep. 2026", value: 2590.26 }],
     reading: "Equivale al 11,7 % de la capacidad efectiva del SIN (22.196 MW). XM atribuye la caída de 2025 al retorno de 70 plantas al estado de pruebas, y otros 1.084 MW solares seguían en pruebas en septiembre.",
   },
   {
-    id: "registro-techos", value: "24.447", unit: "", title: "Techos y sistemas registrados", delta: "Acumulado publicado en mayo de 2026",
+    id: "registro-techos", value: "24.447", unit: "", title: "Techos solares registrados", delta: "Casas, comercios e industrias con paneles · dato de mayo de 2026",
     chartTitle: "Registros anuales de techos", chartUnit: "Nuevos registros por año",
     points: [{ label: "2023", value: 3301 }, { label: "2024", value: 5950 }, { label: "2025", value: 9360 }],
     reading: "Los registros de 2025 crecieron 57,3 % frente a 2024. El acumulado de 24.447 incluye techos y sistemas de autogeneración y generación distribuida.",
   },
   {
-    id: "precio-bolsa", value: "615,5", unit: "COP/kWh", title: "Precio promedio de bolsa", delta: "+249,2 % frente a oct. 2025",
+    id: "precio-bolsa", value: "615,5", unit: "COP/kWh", title: "Precio de la energía en bolsa", delta: "Sube 249,2 % en un año · lo que paga el mercado en el día a día",
     chartTitle: "Precio mayorista de electricidad", chartUnit: "COP/kWh · promedio ponderado",
     points: [{ label: "Oct. 2025", value: 176.3 }, { label: "Sep. 2026", value: 691.5 }, { label: "Oct. 2026", value: 615.5 }],
     reading: "La bolsa bajó 11 % frente a septiembre pese al alza interanual. La solar generó 7,7 % de la energía de octubre aunque tiene 11,7 % de la capacidad: solo produce de día, y de noche el sistema depende de agua y térmicas.",
@@ -226,6 +230,16 @@ export const referenceGroups = [
       { href: sources.auction, name: "MinEnergía · subasta de energías limpias" },
       { href: sources.acolgen, name: "Acolgen · informe de tendencias 2026" },
       { href: sources.delays, name: "Portafolio · 10.376 MW de proyectos atrasados" },
+    ],
+  },
+  {
+    title: "Incentivos tributarios",
+    note: "Beneficios para inversiones en energía solar y cómo se tramita el certificado, solo o en comunidad.",
+    items: [
+      { href: sources.law1715, name: "Ley 1715 de 2014 · integración de energías renovables y incentivos" },
+      { href: sources.law2099, name: "Ley 2099 de 2021 · transición energética y ajuste de los incentivos" },
+      { href: sources.taxDecree, name: "DIAN · Decreto 895 de 2022: deducción de 50 % de la inversión hasta en 15 años" },
+      { href: sources.upmeCert, name: "UPME · Resolución 563 de 2026: requisitos, trámite y tarifas del certificado" },
     ],
   },
   {

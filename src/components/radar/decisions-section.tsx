@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SavingsCalculator } from "./savings-calculator";
+import { TaxIncentives } from "./tax-incentives";
 
 export function DecisionsSection() {
   return (
@@ -23,6 +24,7 @@ export function DecisionsSection() {
           </div>
           <SavingsCalculator />
         </div>
+        <TaxIncentives />
       </section>
     </div>
   );
