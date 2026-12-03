@@ -911,3 +911,10 @@ html { --header-height: 78px; }
 .trend-more summary::-webkit-details-marker { display: none; }
 .trend-more p { margin-top: 10px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { .col-track i { transition: none; } }
+
+/* Maqueta del celular más grande y protagonista */
+.phone-demo { grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); }
+.phone { width: min(100%, 410px); height: 820px; zoom: 1.08; box-shadow: 0 0 0 2px #3a3a37, 0 0 90px #deeb9333, 0 40px 90px #000000a0, inset 0 0 0 2px #1d1d1b; }
+.phone-stage { background: radial-gradient(60% 55% at 50% 40%, #deeb9340, transparent 72%); }
+@media (max-width: 900px) { .phone { zoom: 1; height: 780px; } }
+@media (max-width: 440px) { .phone { height: 740px; } }
