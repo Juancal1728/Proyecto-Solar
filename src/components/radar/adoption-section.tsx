@@ -10,23 +10,20 @@ const nudges = [
   {
     concept: "Sesgo hacia el presente",
     case: "El caso del gimnasio",
-    fact: "Quien se inscribe al gimnasio compra la promesa de ir. Con la cuota fija, muchos terminan pagando más que si pagaran cada visita (DellaVigna y Malmendier, 2006).",
-    link: "Con los paneles pasa igual: el costo se paga hoy y el ahorro llega durante años, así que se posterga.",
-    app: "La app convierte el pago en una cuota que baja de la factura, activa la climatización en horas de sol por defecto y muestra una meta mensual.",
+    fact: "Muchos se inscriben con cuota fija y terminan pagando más que si pagaran por visita (DellaVigna y Malmendier, 2006). Con los paneles pasa igual: el costo es hoy y el ahorro llega en años.",
+    app: "Cuota descontada de la factura, aire en horas de sol por defecto y una meta mensual.",
   },
   {
     concept: "Efecto dotación",
     case: "“Lo mío vale más”",
-    fact: "Quien vende suele pedir más de lo que quien compra está dispuesto a pagar; en el experimento clásico de las tazas, cerca del doble (Kahneman, Knetsch y Thaler, 1990).",
-    link: "Un hogar que cree que su kWh vale lo que paga en la factura se frustra cuando le reconocen mucho menos y abandona.",
-    app: "Antes de instalar, la app fija expectativas con una escalera de precios: lo que pagas, lo que vale la energía en bolsa y lo que sí se paga por contrato.",
+    fact: "Quien vende cree que lo suyo vale más; con las tazas, cerca del doble (Kahneman, Knetsch y Thaler, 1990). Un hogar que valora su kWh al precio de la factura se frustra con el pago real.",
+    app: "Una escalera de precios antes de instalar.",
   },
   {
     concept: "Normas sociales",
     case: "Hacer lo que hace el vecino",
-    fact: "Comparar el consumo con el de los vecinos redujo el gasto de energía cerca de 2 % (Allcott, 2011), y en California cada instalación cercana aumentó la probabilidad de que otro vecino instale (Bollinger y Gillingham, 2012).",
-    link: "En el barrio, ver techos solares ya funcionando baja la incertidumbre y el miedo a ser el primero.",
-    app: "La app muestra cuántas familias de la cuadra ya generan y deja visitar proyectos verificados.",
+    fact: "Comparar el consumo con el de los vecinos lo redujo cerca de 2 % (Allcott, 2011), y en California cada instalación cercana subió la probabilidad de que otro instale (Bollinger y Gillingham, 2012).",
+    app: "Familias de la cuadra que ya generan y proyectos verificados para visitar.",
   },
 ];
 
@@ -37,12 +34,7 @@ const ladder = [
   { l: "Tu excedente hoy", v: 330, note: "supuesto del simulador" },
 ] as const;
 
-const flywheel = [
-  { n: "01", t: "Más hogares inscritos", d: "Cada familia que entra vuelve más creíble la promesa de ahorro." },
-  { n: "02", t: "Más excedente en bloque", d: "Muchos excedentes pequeños, sumados, se vuelven una oferta que sí se puede negociar." },
-  { n: "03", t: "Más poder frente al monopolio", d: "El grupo negocia precio y acceso con comercializadores en vez de aceptar lo que ofrece cada uno." },
-  { n: "04", t: "Más ahorro y prueba social", d: "Mejor pago y vecinos que ya lo hacen atraen a los siguientes hogares." },
-];
+const flywheel = ["Más hogares inscritos", "Más excedente en bloque", "Más poder frente al monopolio", "Mejor pago y prueba social"];
 
 export function AdoptionSection() {
   const [homes, setHomes] = useState(500);
@@ -56,15 +48,14 @@ export function AdoptionSection() {
     <div className="adopt">
       <p className="mono-label">Por qué la gente no adopta</p>
       <h3 className="hub-heading adopt-title">Tres sesgos frenan la adopción y un mercado pequeño los empeora</h3>
-      <p className="adopt-lead">Una app que solo calcula ahorros no basta: las familias deciden con sesgos. El Hub puede diseñar la app con esas prácticas de economía del comportamiento.</p>
+      <p className="adopt-lead">Calcular el ahorro no basta: las familias deciden con sesgos. La app los usa a su favor.</p>
 
       <div className="grid gap-4 md:grid-cols-3">
-        {nudges.map(({ concept, case: kase, fact, link, app }) => (
+        {nudges.map(({ concept, case: kase, fact, app }) => (
           <article key={concept} className="nudge-card">
             <p className="concept-tag">{concept}</p>
             <h4>{kase}</h4>
             <p>{fact}</p>
-            <p>{link}</p>
             {concept === "Efecto dotación" && (
               <ul className="ladder" aria-label="Escalera de precios en COP por kWh">
                 {ladder.map(({ l, v, note }) => (
@@ -81,12 +72,10 @@ export function AdoptionSection() {
         <div className="scale-copy">
           <p className="mono-label">Sin masa crítica no hay mercado</p>
           <h4>Un hogar solo no negocia. Mil sí.</h4>
-          <p>Seis agentes concentran el 72 % de la capacidad de generación del país. Un hogar que vende {num.format(r.monthly.exported)} kWh al mes no tiene cómo discutir precio; un grupo organizado, sí. Es un efecto de red: el valor de entrar crece con cada familia que ya está.</p>
-          <p className="scale-bloc"><b>Cómo se propone en bloque.</b> El Hub junta los excedentes y los ofrece como un solo contrato a un comercializador. El precio de referencia es el de los contratos del mercado, cerca de $336/kWh en octubre de 2026 (XM). Así el hogar recibe casi lo mismo que los generadores grandes y queda protegido de la volatilidad de la bolsa, que llegó a $946,6 en agosto.</p>
+          <p>Seis agentes concentran el 72 % de la capacidad de generación. Un hogar con {num.format(r.monthly.exported)} kWh de excedente al mes no discute precio; un grupo, sí. Es un efecto de red: entrar vale más con cada familia que ya está.</p>
+          <p className="scale-bloc"><b>En bloque:</b> el Hub junta los excedentes y los ofrece como un solo contrato a un comercializador, con el precio de contratos como referencia (cerca de $336/kWh en octubre de 2026, XM). El hogar recibe casi lo mismo que un generador grande y se protege de la bolsa, que llegó a $946,6 en agosto.</p>
           <ol className="flywheel">
-            {flywheel.map(({ n, t, d }) => (
-              <li key={n}><i aria-hidden="true">{n}</i><div><b>{t}</b><span>{d}</span></div></li>
-            ))}
+            {flywheel.map((t, i) => (<li key={t}><i aria-hidden="true">{i + 1}</i><b>{t}</b></li>))}
           </ol>
         </div>
         <div className="scale-tool">
@@ -100,7 +89,7 @@ export function AdoptionSection() {
             <div><dt>Excedente conjunto al mes</dt><dd>{num.format(kwh / 1000)} MWh</dd></div>
             <div><dt>Pago conjunto por excedentes</dt><dd>{money.format(credit)}</dd></div>
           </dl>
-          <p>Ilustración con el hogar tipo del simulador (paneles + red, aire de 11 a 16 h) repetido en cada vivienda. Agregar excedentes depende de la regulación vigente; es un escenario por explorar, no una promesa.</p>
+          <p>Ilustración: el hogar tipo del simulador repetido en cada vivienda. Agregar excedentes depende de la regulación vigente.</p>
         </div>
       </div>
     </div>

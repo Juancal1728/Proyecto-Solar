@@ -23,9 +23,15 @@ export function HubOpportunity() {
         <AdoptionSection />
         <h3 className="hub-heading">Prototipo de la oportunidad 1: la app para hogares</h3>
         <HomePhoneDemo />
-        <div className="hub-evidence">
-          <p>MinEnergía reportó <strong>24.447 techos y sistemas registrados</strong> en mayo de 2026. La UPME observó que el consumo eléctrico residencial creció <strong>6,7 %</strong> en el primer semestre de 2024 frente al mismo periodo de 2023, en buena parte por el mayor uso de climatización durante El Niño.</p>
-          <p>Con un piloto en Cali, una familia podría explorar el ahorro con su factura, validar el techo con un instalador verificado y comparar cuánto vale autoconsumir, almacenar o entregar un excedente.</p>
+        <div className="hub-proposal">
+          <p className="mono-label">La propuesta para el Hub</p>
+          <h3>Una app para hogares, un bloque de excedentes y una red de confianza</h3>
+          <ol>
+            <li><b>Qué</b><span>App que muestra la casa, el gasto por aparato y cuánto vale el excedente.</span></li>
+            <li><b>Cómo</b><span>Empujones de comportamiento (cuota en la factura, precios de referencia, vecinos) y venta en bloque a precio de contratos.</span></li>
+            <li><b>Confianza</b><span>Instaladores verificados y validación técnica del techo, para reducir la información asimétrica.</span></li>
+            <li><b>Piloto</b><span>Un barrio de Cali con un grupo de instaladores verificados. Hoy hay {" "}<strong>24.447</strong> techos y sistemas registrados en el país (MinEnergía, mayo de 2026).</span></li>
+          </ol>
         </div>
         <p className="closing-message">{closingMessage}</p>
       </section>

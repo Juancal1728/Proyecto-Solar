@@ -146,9 +146,9 @@ export const macroDrivers = [
 ];
 
 export const hubOpportunities = [
-  { title: "Asesoría financiera a hogares y pymes", concept: "Decisiones intertemporales", body: "Evaluar cada proyecto con valor presente, la tasa real del crédito y opciones como el crédito verde. La app para hogares es el primer paso: convierte la factura en ahorro y tiempo de recuperación, y usa empujones de economía del comportamiento para que la familia sí decida." },
-  { title: "Red de instaladores verificados", concept: "Información asimétrica", body: "Un sello del Hub con certificación RETIE, cotizaciones comparables, garantías por escrito y proyectos que el cliente puede visitar. Así el buen instalador se diferencia y cobra por su calidad." },
-  { title: "Conectar generación, baterías y capital", concept: "Reto de red y financiación", body: "Juntar a generadores, desarrolladores de almacenamiento y financiadores como bancos y multilaterales, para que los proyectos lleguen con conexión, baterías y crédito resueltos." },
+  { title: "Asesoría financiera a hogares y pymes", concept: "Decisiones intertemporales", body: "Valor presente, tasa real del crédito y crédito verde. La app convierte la factura en ahorro y tiempo de recuperación." },
+  { title: "Red de instaladores verificados", concept: "Información asimétrica", body: "Sello del Hub con certificación RETIE, cotizaciones comparables y garantías por escrito. El buen instalador se diferencia y cobra por su calidad." },
+  { title: "Conectar generación, baterías y capital", concept: "Reto de red y financiación", body: "Juntar generadores, almacenamiento y financiadores para que los proyectos lleguen con conexión, baterías y crédito resueltos." },
 ];
 
 export const challengeSteps = [
