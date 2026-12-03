@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { RadialRings } from "@/components/ui/radial-rings";
 import { SourceNote } from "@/components/ui/source-note";
 import { sources } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -80,16 +81,23 @@ export function PriceFormation() {
       <SourceNote items={[{ name: "XM · octubre de 2026 (precios, contratos, confiabilidad)", href: sources.market }]} />
 
       <aside className="auction">
-        <div>
+        <div className="auction-copy">
           <p className="mono-label">Subasta de energía limpia · julio de 2026</p>
           <h3>El país ya compra solar y baterías a largo plazo</h3>
-          <p>Contratos a 15 años que cubren cerca del 3 % de la demanda regulada. Los agentes dijeron que contratarían más de 15.400 MWh/día en baterías: el cuello de botella es almacenar.</p>
+          <p>Contratos a 15 años con solar y baterías. Por cada 10 MW de solar se adjudicó apenas 1 MW de baterías, aunque los agentes dijeron que contratarían más de 15.400 MWh/día. El cuello de botella es almacenar.</p>
+          <p className="auction-chip"><b>15.400</b> MWh/día de interés en baterías</p>
         </div>
-        <dl>
-          <div><dt>Solar adjudicada</dt><dd>995 MW</dd></div>
-          <div><dt>Baterías</dt><dd>~100 MW</dd></div>
-          <div><dt>Interés en baterías</dt><dd>15.400 MWh/día</dd></div>
-        </dl>
+        <div className="auction-rings">
+          <RadialRings stroke={17} gap={4} label="Potencia adjudicada: 995 MW de solar y unos 100 MW de baterías, 10 % de la solar." rings={[{ pct: 100, color: "#deeb93" }, { pct: (100 / 995) * 100, color: "#8fd14f" }]}>
+            <b>10 : 1</b>
+            <small>solar por batería</small>
+          </RadialRings>
+          <ul>
+            <li><i style={{ background: "#deeb93" }} aria-hidden="true" /><span><strong>995 MW</strong> de solar adjudicada</span></li>
+            <li><i style={{ background: "#8fd14f" }} aria-hidden="true" /><span><strong>~100 MW</strong> de baterías, el 10 % de la solar</span></li>
+            <li className="auction-plain"><span>Los contratos cubren cerca del <strong>3 %</strong> de la demanda regulada.</span></li>
+          </ul>
+        </div>
         <SourceNote dark items={[{ name: "MinEnergía · subasta de energías limpias", href: sources.auction }]} />
       </aside>
     </section>
