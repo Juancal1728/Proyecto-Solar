@@ -888,3 +888,26 @@ html { --header-height: 78px; }
 @media (max-width: 860px) { .auction { grid-template-columns: 1fr; } .auction-rings { grid-template-columns: minmax(130px, 180px) minmax(0, 1fr); } }
 @media (max-width: 520px) { .auction-rings { grid-template-columns: 1fr; justify-items: center; } .auction-rings ul { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .ring-arc { transition: none; } }
+
+/* Columnas de tendencia */
+.trend-card { align-items: stretch; }
+.trend-card figcaption { margin-bottom: 4px; }
+.trend-value { margin-top: 6px; text-align: center; font: 800 clamp(44px, 4.6vw, 64px)/1 var(--font-display); letter-spacing: -.06em; color: #fff; }
+.trend-value small { margin-left: 6px; font-size: 15px; letter-spacing: 0; font-weight: 700; color: #ffffff99; }
+.trend-change { align-self: center; margin-top: 10px; padding: 6px 14px; border-radius: 99px; background: #deeb93; color: #111110; font-size: 13.5px; font-weight: 780; }
+.trend-change span { font-size: 10px; margin-right: 2px; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; padding: 16px 8px 0; border-radius: 20px; background: #ffffff0a; }
+.col { display: grid; justify-items: center; gap: 6px; }
+.col b { font: 780 17px var(--font-display); letter-spacing: -.02em; color: #ffffffd9; font-variant-numeric: tabular-nums; }
+.col[data-last="true"] b { color: var(--color-leaf); font-size: 20px; }
+.col-track { display: flex; align-items: flex-end; width: 100%; height: 150px; border-bottom: 2px solid #ffffff2e; }
+.col-track i { display: block; width: 62%; margin-inline: auto; border-radius: 12px 12px 0 0; background: #ffffff38; transition: height 1s cubic-bezier(.2, .8, .2, 1); }
+.col[data-last="true"] .col-track i { background: linear-gradient(180deg, #deeb93, #8fd14f); box-shadow: 0 0 22px #deeb9344; }
+.col > span { padding-bottom: 12px; font-size: 12.5px; font-weight: 700; color: #ffffff99; text-align: center; }
+.col[data-last="true"] > span { color: #fff; }
+.trend-says { margin-top: 14px; text-align: center; font-size: 14px; line-height: 1.5; color: #ffffffd0; }
+.trend-more { margin-top: 10px; font-size: 13px; color: #ffffffb3; }
+.trend-more summary { width: fit-content; margin-inline: auto; padding: 5px 12px; border-radius: 99px; background: #ffffff14; font-weight: 700; cursor: pointer; list-style: none; }
+.trend-more summary::-webkit-details-marker { display: none; }
+.trend-more p { margin-top: 10px; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) { .col-track i { transition: none; } }

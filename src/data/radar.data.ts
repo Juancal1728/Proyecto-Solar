@@ -60,6 +60,7 @@ export const sources = {
 export const metrics = [
   {
     src: [{ name: "XM · capacidad a sept. 2026", href: sources.capacity2026 }, { name: "XM · cierre de 2025", href: sources.capacity2025 }],
+    change: "+62,5 % frente a dic. 2025",
     id: "capacidad-solar", value: "2.590", unit: "MW", title: "Capacidad solar en operación", delta: "Crece 62,5 % desde dic. 2025 · es 11,7 % de todo el sistema eléctrico",
     chartTitle: "Potencia solar en operación comercial", chartUnit: "MW de capacidad efectiva neta",
     points: [{ label: "Dic. 2024", value: 1928.02 }, { label: "Dic. 2025", value: 1594.08 }, { label: "Sep. 2026", value: 2590.26 }],
@@ -67,6 +68,7 @@ export const metrics = [
   },
   {
     src: [{ name: "MinEnergía · techos registrados", href: sources.rooftops }, { name: "registros anuales", href: sources.rooftopSeries }],
+    change: "+57,3 % en 2025 frente a 2024",
     id: "registro-techos", value: "24.447", unit: "", title: "Techos solares registrados", delta: "Casas, comercios e industrias con paneles · dato de mayo de 2026",
     chartTitle: "Registros anuales de techos", chartUnit: "Nuevos registros por año",
     points: [{ label: "2023", value: 3301 }, { label: "2024", value: 5950 }, { label: "2025", value: 9360 }],
@@ -74,6 +76,7 @@ export const metrics = [
   },
   {
     src: [{ name: "XM · variables del mercado, octubre de 2026", href: sources.market }, { name: "octubre de 2025", href: sources.marketOct25 }],
+    change: "+249,2 % frente a oct. 2025",
     id: "precio-bolsa", value: "615,5", unit: "COP/kWh", title: "Precio de la energía en bolsa", delta: "Sube 249,2 % en un año · lo que paga el mercado en el día a día",
     chartTitle: "Precio mayorista de electricidad", chartUnit: "COP/kWh · promedio ponderado",
     points: [{ label: "Oct. 2025", value: 176.3 }, { label: "Sep. 2026", value: 691.5 }, { label: "Oct. 2026", value: 615.5 }],

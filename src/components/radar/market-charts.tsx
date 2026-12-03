@@ -1,36 +1,30 @@
-import { RadialRings } from "@/components/ui/radial-rings";
 import { SourceNote } from "@/components/ui/source-note";
+import { TrendColumns } from "@/components/ui/trend-columns";
 import { metrics } from "@/data/radar.data";
 
-const formatValue = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
-const tones = ["#deeb93", "#8fd14f", "#58a700"]; // de afuera hacia adentro: el dato más reciente va afuera
+const formatValue = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+const formatPrice = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
 
 export function MarketCharts() {
   return (
     <div className="chart-grid">
       {metrics.map((metric) => {
-        const maxValue = Math.max(...metric.points.map(({ value }) => value));
-        const ordered = [...metric.points].reverse();
+        const fmt = metric.id === "precio-bolsa" ? formatPrice : formatValue;
+        const points = metric.points.map(({ label, value }) => ({ label, value, text: fmt.format(value) }));
         return (
-          <figure className="ring-card" id={metric.id} key={metric.id}>
+          <figure className="ring-card trend-card" id={metric.id} key={metric.id}>
             <figcaption>
-              <strong>{metric.chartTitle}</strong>
+              <strong>{metric.title}</strong>
               <span>{metric.chartUnit}</span>
             </figcaption>
-            <RadialRings
-              label={`${metric.chartTitle}: ${metric.points.map(({ label, value }) => `${label} ${formatValue.format(value)}`).join(", ")}`}
-              rings={ordered.map(({ value }, i) => ({ pct: (value / maxValue) * 100, color: tones[i] }))}
-            >
-              <b>{metric.value}</b>
-              {metric.unit && <small>{metric.unit}</small>}
-            </RadialRings>
-            <p className="ring-delta">{metric.delta}</p>
-            <ul className="ring-legend">
-              {ordered.map(({ label, value }, i) => (
-                <li key={label}><i style={{ background: tones[i] }} aria-hidden="true" /><span>{label}</span><strong>{formatValue.format(value)}</strong></li>
-              ))}
-            </ul>
-            <p className="ring-reading">{metric.reading}</p>
+            <p className="trend-value">{metric.value}{metric.unit && <small>{metric.unit}</small>}</p>
+            <p className="trend-change"><span aria-hidden="true">▲</span> {metric.change}</p>
+            <TrendColumns points={points} label={`${metric.chartTitle}: ${points.map((p) => `${p.label} ${p.text}`).join(", ")}`} />
+            <p className="trend-says">{metric.delta}</p>
+            <details className="trend-more">
+              <summary>Ver detalle</summary>
+              <p>{metric.reading}</p>
+            </details>
             <SourceNote dark items={metric.src} />
           </figure>
         );
