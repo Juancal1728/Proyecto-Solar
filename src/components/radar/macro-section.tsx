@@ -1,6 +1,5 @@
 import { macroDrivers } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SourceLink } from "@/components/ui/source-link";
 
 export function MacroSection() {
   return (
@@ -10,14 +9,11 @@ export function MacroSection() {
           La tasa de interés afecta el crédito. El tipo de cambio incide en los precios locales de los equipos importados.
         </SectionHeading>
         <div className="grid gap-5 md:grid-cols-2">
-          {macroDrivers.map(({ value, title, body, references }) => (
+          {macroDrivers.map(({ value, title, body }) => (
             <article key={title} className="macro-card">
               <p className="macro-number">{value}</p>
               <h3>{title}</h3>
               <p>{body}</p>
-              <div className="source-list">
-                {references.map(({ href, name }) => <SourceLink key={name} href={href}>{name}</SourceLink>)}
-              </div>
             </article>
           ))}
         </div>

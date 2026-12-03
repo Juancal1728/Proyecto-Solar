@@ -4,9 +4,8 @@ import { SectionNavigation } from "./section-navigation";
 
 export function Brand() {
   return (
-    <a className="brand inline-flex items-center gap-2.5" href="#inicio">
-      <Image src="/radar-solar.svg" width={38} height={38} alt="" unoptimized />
-      Radar Solar
+    <a className="brand" href="#inicio">
+      <Image src="/radar-solar-wordmark.svg" width={414} height={92} alt="Radar Solar, inicio" unoptimized />
     </a>
   );
 }

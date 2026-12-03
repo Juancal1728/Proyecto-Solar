@@ -1,6 +1,5 @@
-import { marketStructure, sources } from "@/data/radar.data";
+import { marketStructure } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SourceLink } from "@/components/ui/source-link";
 import { MarketCharts } from "./market-charts";
 
 export function MarketSection() {
@@ -21,10 +20,6 @@ export function MarketSection() {
             </tbody>
           </table>
           <p>Seis agentes poseen el 72 % de la capacidad total del sistema, considerando todas las tecnologías. Un estudio de la UPME de 2025 cita 148 instaladoras en un directorio sectorial.</p>
-          <div className="source-list">
-            <SourceLink href={sources.grid}>Superservicios · concentración</SourceLink>
-            <SourceLink href={sources.installers}>UPME · cadena de valor solar</SourceLink>
-          </div>
         </div>
         <div className="data-panel">
           <h3>Tres indicadores, tres trayectorias</h3>

@@ -1,7 +1,6 @@
 import { riskCases } from "@/data/radar.data";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SourceLink } from "@/components/ui/source-link";
 
 export function RiskSection() {
   return (
@@ -13,10 +12,10 @@ export function RiskSection() {
         {riskCases.map(({ title, points }) => (
           <FeatureCard key={title} title={title}>
             <dl className="concepts">
-              {points.map(({ title, body, reference }) => (
+              {points.map(({ title, body }) => (
                 <div key={title}>
                   <dt>{title}</dt>
-                  <dd>{body}{reference && <> <SourceLink href={reference.href}>{reference.name}</SourceLink></>}</dd>
+                  <dd>{body}</dd>
                 </div>
               ))}
             </dl>

@@ -19,9 +19,6 @@ export function MarketCharts() {
               ))}
             </ul>
             <p>{metric.reading}</p>
-            <div className="chart-sources">
-              {metric.references.map(({ href, name }) => <a className="source-link" href={href} key={name}>{name} <span aria-hidden="true">↗</span></a>)}
-            </div>
           </figure>
         );
       })}

@@ -5,14 +5,14 @@ export function RadarHero() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <Image src="/solar-farm.jpg" alt="" fill preload sizes="100vw" className="hero-image" />
+        <Image src="/solar-foothills.webp" alt="" fill preload sizes="100vw" className="hero-image" />
         <div className="shell hero-content">
           <p className="hero-label">Radar Económico Sectorial <span aria-hidden="true" /> Diciembre de 2026</p>
           <h1 id="hero-title">Energía solar<br />en Colombia<span>.</span></h1>
           <p className="hero-summary">La generación crece. El reto es conectarla a la red y financiar su entrega cuando el sistema la necesita.</p>
           <a className="button" href="#panorama">Explorar el informe <span aria-hidden="true">↓</span></a>
         </div>
-        <p className="hero-credit">Fotografía ilustrativa · James Smith</p>
+        <p className="hero-credit">Imagen ilustrativa</p>
       </section>
 
       <section className="snapshot-band" aria-label="Indicadores del sector">

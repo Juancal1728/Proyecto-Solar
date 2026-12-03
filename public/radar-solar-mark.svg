@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 92" role="img" aria-labelledby="title">
+  <title id="title">Radar Solar</title>
+  <g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round">
+    <path d="M13.71 62.43 A31 31 0 1 1 62.67 67.14"/>
+    <path d="M23.04 56.60 A20 20 0 1 1 57.32 56.00"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="40" cy="46" r="5.4"/>
+  </g>
+  <style>svg{color:#16392e}@media (prefers-color-scheme:dark){svg{color:#e8f1c8}}</style>
+</svg>

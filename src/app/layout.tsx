@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Radar Solar | Energía solar en Colombia",
-  icons: { icon: "/radar-solar.svg" },
+  icons: { icon: "/radar-solar-mark.svg" },
   description: "Diagnóstico económico del sector solar colombiano para el Hub de Negocios de la Universidad Icesi.",
 };
 
