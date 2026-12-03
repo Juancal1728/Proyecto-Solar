@@ -104,7 +104,6 @@ export const macro = {
 export const navigation = [
   { id: "panorama", label: "Panorama" },
   { id: "mercado", label: "Mercado" },
-  { id: "demanda", label: "Demanda" },
   { id: "precio", label: "Precio" },
   { id: "inversion", label: "Intertemporal" },
   { id: "riesgo", label: "Riesgo" },

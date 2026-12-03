@@ -2,7 +2,6 @@ import { closingMessage, hubOpportunities, sources } from "@/data/radar.data";
 import { SourceNote } from "@/components/ui/source-note";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { HomePhoneDemo } from "./home-phone-demo";
-import { AdoptionSection } from "./adoption-section";
 import { homeScenarios, simulateHome } from "@/data/home-energy.data";
 
 const cop = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
@@ -25,7 +24,6 @@ export function HubOpportunity() {
             </article>
           ))}
         </div>
-        <AdoptionSection />
         <h3 className="hub-heading">Prototipo de la oportunidad 1: la app para hogares</h3>
         <HomePhoneDemo />
         <div className="hub-proposal">
