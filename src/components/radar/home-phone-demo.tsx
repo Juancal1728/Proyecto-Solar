@@ -180,7 +180,8 @@ export function HomePhoneDemo() {
                 </section>
                 <ul className="app-ticker g-card">
                   <li><span>Compra a la red</span><b>{money.format(homeAssumptions.importPrice)}</b></li>
-                  <li><span>Pago por excedente (supuesto)</span><b className="app-up">{money.format(homeAssumptions.exportValue)}</b></li>
+                  <li><span>Pago por excedente (≈ contratos)</span><b className="app-up">{money.format(homeAssumptions.exportValue)}</b></li>
+                  <li><span>Contratos XM · oct. 2026</span><b>$335,6</b></li>
                   <li><span>Bolsa XM · oct. 2026</span><b>$615,5</b></li>
                 </ul>
                 <p className="app-tip">Al mes: {money.format(r.exportCredit)} por excedentes. {scenarioId === "battery" ? "La batería cubre parte de la noche y vendes menos." : "Guardar energía de día reduce lo que compras de noche."}</p>
@@ -238,7 +239,7 @@ export function HomePhoneDemo() {
         </div>
         <details className="home-assumptions">
           <summary>Supuestos del cálculo</summary>
-          <p>Un perfil horario que se repite durante {days} días. Compra a {money.format(homeAssumptions.importPrice)} COP/kWh y pago ilustrativo por excedentes a {money.format(homeAssumptions.exportValue)} COP/kWh. Paneles de {dec.format(homeAssumptions.solarCapacity)} kWp, batería de {homeAssumptions.batteryCapacity} kWh y eficiencia de {Math.round(homeAssumptions.batteryEfficiency * 100)} %. El precio de bolsa ($615,5/kWh) es el dato publicado por XM para octubre de 2026 y no es lo que recibe un hogar.</p>
+          <p>Un perfil horario que se repite durante {days} días. Compra a {money.format(homeAssumptions.importPrice)} COP/kWh y pago ilustrativo por excedentes a {money.format(homeAssumptions.exportValue)} COP/kWh, cercano al precio promedio de los contratos del mercado regulado en octubre de 2026 (335,6 COP/kWh según XM). Paneles de {dec.format(homeAssumptions.solarCapacity)} kWp, batería de {homeAssumptions.batteryCapacity} kWh y eficiencia de {Math.round(homeAssumptions.batteryEfficiency * 100)} %. El precio de bolsa ($615,5/kWh) es el dato publicado por XM para octubre de 2026 y no es lo que recibe un hogar.</p>
           <p>La liquidación real depende de la tarifa, el comercializador y las reglas de excedentes aplicables. La recuperación simple excluye financiación, mantenimiento y reemplazos. Pantallas ilustrativas: no es una app publicada.</p>
         </details>
       </div>

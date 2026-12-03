@@ -582,3 +582,13 @@ html { --header-height: 78px; }
 .scale-tool dd { font-weight: 760; font-variant-numeric: tabular-nums; }
 .scale-tool > p { font-size: 12px; line-height: 1.5; color: #ffffff8c; }
 @media (max-width: 900px) { .scale-panel { grid-template-columns: 1fr; } }
+
+.ladder { display: grid; gap: 7px; }
+.ladder li { display: grid; grid-template-columns: 1fr 44px; grid-template-areas: "l v" "bar bar"; gap: 3px 8px; font-size: 12px; color: var(--color-muted); }
+.ladder span { grid-area: l; }
+.ladder b { grid-area: v; text-align: right; color: #111110; font-variant-numeric: tabular-nums; }
+.ladder i { grid-area: bar; height: 6px; border-radius: 6px; background: #c9c9bd; }
+.ladder i[data-hl="true"] { background: #58a700; }
+.scale-bloc { margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: #deeb9318; border: 1px solid #deeb9333; }
+.scale-copy > .scale-bloc { color: #e9f2b9; }
+.scale-bloc b { color: var(--color-leaf); }

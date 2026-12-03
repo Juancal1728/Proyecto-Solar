@@ -19,7 +19,7 @@ const nudges = [
     case: "“Lo mío vale más”",
     fact: "Quien vende suele pedir más de lo que quien compra está dispuesto a pagar; en el experimento clásico de las tazas, cerca del doble (Kahneman, Knetsch y Thaler, 1990).",
     link: "Un hogar que cree que su kWh vale lo que paga en la factura se frustra cuando le reconocen mucho menos y abandona.",
-    app: "Antes de instalar, la app fija expectativas: muestra lado a lado el precio de compra, el pago por excedente y el precio de bolsa.",
+    app: "Antes de instalar, la app fija expectativas con una escalera de precios: lo que pagas, lo que vale la energía en bolsa y lo que sí se paga por contrato.",
   },
   {
     concept: "Normas sociales",
@@ -29,6 +29,13 @@ const nudges = [
     app: "La app muestra cuántas familias de la cuadra ya generan y deja visitar proyectos verificados.",
   },
 ];
+
+const ladder = [
+  { l: "Compras a la red", v: 850, note: "supuesto del simulador" },
+  { l: "Bolsa XM, oct. 2026", v: 615.5, note: "volátil" },
+  { l: "Contratos XM, oct. 2026", v: 335.6, note: "lo que pagan los comercializadores" },
+  { l: "Tu excedente hoy", v: 330, note: "supuesto del simulador" },
+] as const;
 
 const flywheel = [
   { n: "01", t: "Más hogares inscritos", d: "Cada familia que entra vuelve más creíble la promesa de ahorro." },
@@ -58,6 +65,13 @@ export function AdoptionSection() {
             <h4>{kase}</h4>
             <p>{fact}</p>
             <p>{link}</p>
+            {concept === "Efecto dotación" && (
+              <ul className="ladder" aria-label="Escalera de precios en COP por kWh">
+                {ladder.map(({ l, v, note }) => (
+                  <li key={l} title={note}><span>{l}</span><i style={{ width: `${(v / 850) * 100}%` }} data-hl={v < 340} /><b>{num.format(v)}</b></li>
+                ))}
+              </ul>
+            )}
             <p className="nudge-app"><b>En la app</b>{app}</p>
           </article>
         ))}
@@ -68,6 +82,7 @@ export function AdoptionSection() {
           <p className="mono-label">Sin masa crítica no hay mercado</p>
           <h4>Un hogar solo no negocia. Mil sí.</h4>
           <p>Seis agentes concentran el 72 % de la capacidad de generación del país. Un hogar que vende {num.format(r.monthly.exported)} kWh al mes no tiene cómo discutir precio; un grupo organizado, sí. Es un efecto de red: el valor de entrar crece con cada familia que ya está.</p>
+          <p className="scale-bloc"><b>Cómo se propone en bloque.</b> El Hub junta los excedentes y los ofrece como un solo contrato a un comercializador. El precio de referencia es el de los contratos del mercado, cerca de $336/kWh en octubre de 2026 (XM). Así el hogar recibe casi lo mismo que los generadores grandes y queda protegido de la volatilidad de la bolsa, que llegó a $946,6 en agosto.</p>
           <ol className="flywheel">
             {flywheel.map(({ n, t, d }) => (
               <li key={n}><i aria-hidden="true">{n}</i><div><b>{t}</b><span>{d}</span></div></li>
