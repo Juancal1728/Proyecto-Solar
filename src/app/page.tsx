@@ -1,5 +1,7 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ChapterMotion } from "@/components/radar/chapter-motion";
+import { RiskSection } from "@/components/radar/risk-section";
 import { DecisionsSection } from "@/components/radar/decisions-section";
 import { GridChallenge } from "@/components/radar/grid-challenge";
 import { MacroSection } from "@/components/radar/macro-section";
@@ -9,18 +11,20 @@ import { SectorOverview } from "@/components/radar/sector-overview";
 
 export default function Home() {
   return (
-    <>
+    <div id="inicio">
       <a className="skip" href="#contenido">Ir al contenido</a>
       <SiteHeader />
-      <main id="contenido">
+      <main id="contenido" tabIndex={-1}>
+        <ChapterMotion />
         <RadarHero />
         <SectorOverview />
         <MarketSection />
         <DecisionsSection />
+        <RiskSection />
         <MacroSection />
         <GridChallenge />
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

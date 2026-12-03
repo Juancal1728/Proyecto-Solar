@@ -6,7 +6,7 @@ import { SourceLink } from "@/components/ui/source-link";
 
 export function SectorOverview() {
   return (
-    <section className="shell section" id="panorama">
+    <section className="shell section chapter" id="panorama" tabIndex={-1}>
       <SectionHeading label="Panorama del sector" title="Dos mercados, distintas decisiones">
         Los parques solares abastecen al sistema eléctrico. La autogeneración cubre parte del consumo propio y la generación distribuida abastece la red cerca de donde se usa la electricidad.
       </SectionHeading>

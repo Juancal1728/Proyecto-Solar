@@ -5,7 +5,7 @@ import { SourceLink } from "@/components/ui/source-link";
 
 export function GridChallenge() {
   return (
-    <section className="shell section" id="reto">
+    <section className="shell section chapter" id="reto" tabIndex={-1}>
       <SectionHeading label="Reto y oportunidad" title="Conectar y vender energía cuando hace falta">
         Cuando la producción solar coincide en las mismas horas y regiones, la capacidad de transmisión y almacenamiento determina cuánta energía puede aprovecharse.
       </SectionHeading>

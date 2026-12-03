@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { navigation } from "@/data/radar.data";
+import { SectionNavigation } from "./section-navigation";
 
 export function Brand() {
   return (
     <a className="brand inline-flex items-center gap-2.5" href="#inicio">
-      <Image src="/icon.svg" width={34} height={34} alt="" unoptimized />
+      <Image src="/radar-solar.svg" width={38} height={38} alt="" unoptimized />
       Radar Solar
     </a>
   );
@@ -12,13 +13,10 @@ export function Brand() {
 
 export function SiteHeader() {
   return (
-    <header className="site-header" id="inicio">
+    <header className="site-header">
       <div className="shell header-inner">
         <Brand />
-        <nav className="site-nav" aria-label="Navegación principal">
-          {navigation.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
-        </nav>
-        <a className="header-action" href="#fuentes">Fuentes <span aria-hidden="true">↓</span></a>
+        <SectionNavigation chapters={navigation} />
       </div>
     </header>
   );

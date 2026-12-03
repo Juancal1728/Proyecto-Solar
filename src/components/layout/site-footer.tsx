@@ -4,7 +4,7 @@ import { Brand } from "./site-header";
 
 export function SiteFooter() {
   return (
-    <footer id="fuentes" className="site-footer">
+    <footer id="fuentes" tabIndex={-1} className="site-footer">
       <div className="shell footer-inner">
         <div>
           <Brand />
@@ -24,6 +24,8 @@ export function SiteFooter() {
           <h2>Referencia visual</h2>
           <ul>
             <li><SourceLink href={sources.t1}>T1 Energy</SourceLink></li>
+            <li><SourceLink href={sources.ochi}>Ochi Design</SourceLink></li>
+            <li><SourceLink href={sources.touchy}>Touchy Coffee</SourceLink></li>
             <li><SourceLink href={sources.mobbin}>Catálogo solar de Mobbin</SourceLink></li>
           </ul>
         </div>

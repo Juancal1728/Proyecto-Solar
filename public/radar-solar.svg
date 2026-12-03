@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Radar Solar</title>
+  <rect width="72" height="72" rx="19" fill="#e4efa0"/>
+  <path d="M15 36a21 21 0 0 1 42 0M23 36a13 13 0 0 1 26 0" fill="none" stroke="#183024" stroke-width="3.1" stroke-linecap="round"/>
+  <circle cx="36" cy="32" r="4" fill="#183024"/>
+  <path d="M22 42h28l7 15H15l7-15Z" fill="#183024" stroke="#183024" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M19 49.5h34M29 43l-3 13M43 43l3 13" fill="none" stroke="#e4efa0" stroke-width="1.5"/>
+</svg>

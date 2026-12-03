@@ -5,7 +5,7 @@ import { SourceLink } from "@/components/ui/source-link";
 export function MacroSection() {
   return (
     <div className="section-tint">
-      <section className="shell section" id="macro">
+      <section className="shell section chapter" id="macro" tabIndex={-1}>
         <SectionHeading label="Entorno macroeconómico" title="La financiación y el dólar mueven la inversión">
           La tasa de interés afecta el crédito. El tipo de cambio incide en los precios locales de los equipos importados.
         </SectionHeading>

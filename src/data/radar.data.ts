@@ -19,6 +19,8 @@ export const sources = {
   auction: "https://www.minenergia.gov.co/es/sala-de-prensa/noticias-index/gobierno-cierra-historica-subasta-de-energias-limpias-y-deja-cerca-de-7-gigavatios-listos-para-garantizar-el-abastecimiento-electrico-de-la-proxima-decada/",
   mobbin: "https://mobbin.com/explore/sites/categories/solar-energy-website-design",
   t1: "https://t1energy.com/",
+  ochi: "https://ochi.design/",
+  touchy: "https://touchycoffee.com/",
 };
 
 export const metrics = [
@@ -53,12 +55,13 @@ export const macro = {
 };
 
 export const navigation = [
-  { id: "panorama", label: "Sector" },
-  { id: "mercado", label: "Datos" },
-  { id: "inversion", label: "Microeconomía" },
+  { id: "panorama", label: "Panorama" },
+  { id: "mercado", label: "Mercado y datos" },
+  { id: "inversion", label: "Inversión" },
+  { id: "riesgo", label: "Calidad y riesgo" },
   { id: "macro", label: "Entorno macro" },
-  { id: "reto", label: "El reto" },
-];
+  { id: "reto", label: "Reto y Hub" },
+] as const;
 
 export const marketSegments = [
   {
