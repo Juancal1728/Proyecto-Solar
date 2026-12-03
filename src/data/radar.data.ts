@@ -96,10 +96,10 @@ export const marketSegments = [
 ];
 
 export const actors = [
-  { name: "Generadoras", examples: "Enel, Celsia, EPM, Atlas", compete: "Contratos, puntos de conexión y financiación.", decide: "Dónde invertir, a qué precio firmar el PPA y cuándo agregar baterías." },
-  { name: "Instaladores", examples: "Integradores y EPC locales", compete: "Precio, calidad del equipo, garantía y reputación.", decide: "Qué equipos ofrecer, qué garantía dar y cómo financiar al cliente." },
-  { name: "Hogares y empresas", examples: "Residencial, comercio, industria", compete: "Son la demanda: comparan factura contra inversión.", decide: "Instalar paneles o seguir comprándole toda la energía a la red." },
-  { name: "Reguladores y operador", examples: "CREG, UPME, XM, operadores de red", compete: "Fijan las reglas del juego.", decide: "Regulan (CREG), planean la expansión (UPME), operan el SIN (XM) y aprueban conexiones locales." },
+  { name: "Generadoras", icon: "bolt", entities: [{ name: "Enel", domain: "enel.com" }, { name: "Celsia", domain: "celsia.com" }, { name: "EPM", domain: "epm.com.co" }, { name: "Atlas", domain: "atlasrenewableenergy.com" }], compete: "Contratos, puntos de conexión y financiación.", decide: "Dónde invertir, a qué precio firmar el PPA y cuándo agregar baterías." },
+  { name: "Instaladores", icon: "tool", entities: [{ name: "Integradores" }, { name: "EPC locales" }], compete: "Precio, calidad del equipo, garantía y reputación.", decide: "Qué equipos ofrecer, qué garantía dar y cómo financiar al cliente." },
+  { name: "Hogares y empresas", icon: "home", entities: [{ name: "Residencial" }, { name: "Comercio" }, { name: "Industria" }], compete: "Son la demanda: comparan factura contra inversión.", decide: "Instalar paneles o seguir comprándole toda la energía a la red." },
+  { name: "Reguladores y operador", icon: "scale", entities: [{ name: "CREG", domain: "creg.gov.co" }, { name: "UPME", domain: "upme.gov.co" }, { name: "XM", domain: "xm.com.co" }, { name: "Superservicios", domain: "superservicios.gov.co" }], compete: "Fijan las reglas del juego.", decide: "Regulan (CREG), planean la expansión (UPME), operan el SIN (XM) y aprueban conexiones locales." },
 ];
 
 export const marketStructure = [
