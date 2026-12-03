@@ -30,13 +30,8 @@ export function GridChallenge() {
         </div>
         <div>
           <h3 className="challenge-concepts">Conceptos de clase que lo explican</h3>
-          <ul>
-            <li><strong>Monopolio natural.</strong> Duplicar redes no tiene sentido económico, así que una sola red se amplía con obras lentas que requieren coordinar inversión, permisos y comunidades.</li>
-            <li><strong>Costos hundidos e incertidumbre.</strong> Una batería o una línea es una inversión irreversible con ingresos inciertos. La Resolución CREG 101 113, publicada el 19 de junio de 2026, apenas abrió la puerta a las baterías en el sistema.</li>
-            <li><strong>Externalidades de red.</strong> Cada parque nuevo usa capacidad de transporte compartida. Una restricción puede atrasar a otros proyectos o limitar su entrega en horas de sol.</li>
-            <li><strong>Demanda que crece.</strong> Con más carros eléctricos y consumo, XM advierte una brecha de energía firme de hasta 7.669 GWh en 2026-2027. Si la oferta no crece al ritmo de la demanda, la bolsa sube.</li>
-            <li><strong>Incentivos como parte de la solución.</strong> La deducción y la exclusión de IVA bajan el costo de financiar, pero solo ayudan a quien tramita el certificado y declara renta.</li>
-            <li><strong>Crédito caro.</strong> Con la tasa en 12,25 %, financiar redes, baterías y parques exige más rentabilidad.</li>
+          <ul className="challenge-chips">
+            {["Monopolio natural", "Costos hundidos", "Externalidades de red", "Demanda que crece", "Incentivos", "Crédito caro"].map((c) => <li key={c}>{c}</li>)}
           </ul>
         </div>
       </div>

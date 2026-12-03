@@ -997,3 +997,24 @@ html { --header-height: 78px; }
 .mc-more p { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: #111110b3; }
 .mc-card .src-note { margin-top: auto; }
 @media (max-width: 1000px) { .mc-grid { grid-template-columns: 1fr; } .cc-stats { grid-template-columns: 1fr; } }
+
+/* Conceptos del reto y propuesta interactiva */
+.challenge-chips { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+.challenge-chips li { padding: 10px 18px; border-radius: 100px; border: 1px solid #deeb9399; background: #deeb9314; color: #fff; font: 700 clamp(15px, 1.6vw, 19px) var(--font-display); letter-spacing: -.02em; }
+.hp-body { margin-top: 22px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 16px; align-items: stretch; }
+.hp-tabs { display: grid; gap: 10px; }
+.hp-tabs button { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 18px; border: 1px solid #11111026; background: #f1f0e7; font: 760 18px var(--font-display); text-align: left; cursor: pointer; transition: background .12s, border-color .12s; }
+.hp-tabs button:hover { background: #e9e8dc; }
+.hp-tabs button i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #111110; color: #deeb93; font: 700 14px ui-monospace, Menlo, monospace; font-style: normal; }
+.hp-tabs button[aria-selected="true"] { background: #deeb93; border-color: #58a700; }
+.hp-panel { display: grid; align-content: center; gap: 14px; padding: clamp(20px, 3vw, 34px); border-radius: 24px; background: #111110; color: #fff; animation: hp-in .15s ease-out; }
+.hp-panel h4 { font: 800 clamp(26px, 3.2vw, 40px)/1.05 var(--font-display); letter-spacing: -.04em; color: #deeb93; }
+.hp-panel ul { display: grid; gap: 10px; list-style: none; padding: 0; }
+.hp-panel li { color: #fff; padding: 12px 16px; border-radius: 14px; background: #ffffff14; font-size: clamp(15px, 1.5vw, 18px); }
+.hp-stat { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.hp-stat b { font: 800 clamp(44px, 6vw, 72px)/1 var(--font-display); letter-spacing: -.04em; }
+.hp-stat span { color: #ffffffb3; }
+@keyframes hp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hp-panel { animation: none; } }
+@media (max-width: 800px) { .hp-body { grid-template-columns: 1fr; } .hp-tabs { grid-template-columns: 1fr 1fr; } }
+.challenge-chips li::before { content: none; display: none; } .challenge-chips li { list-style: none; margin: 0; }
