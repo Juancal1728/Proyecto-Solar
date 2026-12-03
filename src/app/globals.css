@@ -703,3 +703,35 @@ html { --header-height: 78px; }
 .tax-hub b { color: var(--color-leaf); }
 @media (max-width: 1000px) { .tax-incentives { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .tax-incentives { grid-template-columns: 1fr; } }
+
+/* Demanda que crece */
+.dem-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.dem-stats li { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 20px; background: var(--color-surface); border: 1px solid var(--color-line); }
+.dem-stats b { font: 800 28px/1 var(--font-display); letter-spacing: -.05em; color: #3f7f00; }
+.dem-stats strong { margin-top: 6px; font: 760 16px var(--font-display); }
+.dem-stats span { font-size: 13.5px; line-height: 1.45; color: var(--color-muted); }
+.dem-drivers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.dem-drivers article { padding: 18px; border-radius: 20px; background: var(--color-surface); border: 1px solid var(--color-line); }
+.dem-drivers h3 { margin-top: 6px; font: 760 18px/1.2 var(--font-display); letter-spacing: -.02em; }
+.dem-drivers p:last-child { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--color-muted); }
+.dem-eq { margin-top: 12px; padding: clamp(18px, 3vw, 32px); border-radius: 26px; background: radial-gradient(80% 60% at 0 0, #1d2410, #111110 65%); color: #fff; }
+.dem-eq-head h3 { margin-top: 6px; font: 780 clamp(22px, 2.6vw, 30px)/1.1 var(--font-display); letter-spacing: -.04em; }
+.dem-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.dem-controls .app-seg { background: #ffffff14; }
+.dem-controls .is-off { opacity: .45; }
+.dem-bars { display: grid; gap: 10px; margin-top: 20px; max-width: 760px; }
+.dem-bars div { display: grid; grid-template-columns: 170px minmax(0, 1fr) 90px; align-items: center; gap: 12px; font-size: 14px; color: #ffffffcc; }
+.dem-bars i { display: block; height: 12px; border-radius: 99px; background: #ffffff1c; overflow: hidden; }
+.dem-bars u { display: block; height: 100%; border-radius: 99px; transition: width .35s ease; }
+.dem-bars b { text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
+.dem-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; max-width: 760px; }
+.dem-out div { padding: 14px; border-radius: 16px; background: #ffffff12; border: 1px solid #ffffff1a; }
+.dem-out dt { font-size: 12.5px; color: #ffffffb3; }
+.dem-out dd { margin-top: 4px; font: 780 20px var(--font-display); color: var(--color-leaf); font-variant-numeric: tabular-nums; }
+.dem-note { margin-top: 14px; max-width: 70ch; font-size: 13px; line-height: 1.5; color: #ffffff99; }
+.dem-hub { display: grid; gap: 10px; margin-top: 12px; }
+.dem-hub p { padding: 14px 16px; border-radius: 18px; background: var(--color-surface); border: 1px solid var(--color-line); font-size: 14.5px; line-height: 1.55; }
+.dem-hub b { color: #3f7f00; }
+@media (max-width: 1000px) { .dem-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dem-drivers { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .dem-stats { grid-template-columns: 1fr; } .dem-out { grid-template-columns: 1fr; } .dem-bars div { grid-template-columns: 1fr 80px; } .dem-bars i { grid-column: 1 / -1; order: 3; } }
+.dem-eq .mono-label { color: #ffffffa6; }

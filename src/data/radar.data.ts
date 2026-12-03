@@ -33,6 +33,11 @@ const sources = {
   law1715: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57353",
   taxDecree: "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_0895_2022.htm",
   upmeCert: "https://docs.upme.gov.co/Normatividad/563_2026.pdf",
+  xmDemandAug: "https://www.xm.com.co/noticias/9599-en-agosto-la-demanda-de-energia-en-colombia-aumento-675-en-comparacion-con-el-mismo",
+  upmeDemand: "https://www.upme.gov.co/simec/planeacion-energetica/proyeccion-de-demanda-v2/",
+  fenalcoEv: "https://www.fenalco.com.co/blog/gremial-4/informe-vehiculos-electricos-e-hibridos-a-agosto-2026-9110",
+  evSept: "https://forbes.co/economia-y-finanzas/ventas-vehiculos-nuevos-colombia-septiembre-2026-fenalco-andi",
+  firmGap: "https://www.portafolio.co/energia/colombia-podria-enfrentar-un-deficit-de-energia-en-2027-xm-advierte-faltantes-de-hasta-7-669-gwh-504633",
   marketOct25: "https://www.xm.com.co/noticias/8442-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-octubre-de-2025",
   marketAug: "https://www.xm.com.co/noticias/9612-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-agosto-de-2026",
   gym: "https://www.aeaweb.org/articles?id=10.1257/aer.96.3.694",
@@ -87,11 +92,12 @@ export const macro = {
 
 export const navigation = [
   { id: "panorama", label: "Panorama" },
-  { id: "mercado", label: "Mercado y datos" },
-  { id: "precio", label: "Precio de la energía" },
+  { id: "mercado", label: "Mercado" },
+  { id: "demanda", label: "Demanda" },
+  { id: "precio", label: "Precio" },
   { id: "inversion", label: "Intertemporal" },
-  { id: "riesgo", label: "Información y riesgo" },
-  { id: "macro", label: "Entorno macro" },
+  { id: "riesgo", label: "Riesgo" },
+  { id: "macro", label: "Macro" },
   { id: "reto", label: "Red eléctrica" },
   { id: "hub", label: "Oportunidad Hub" },
 ] as const;
@@ -230,6 +236,17 @@ export const referenceGroups = [
       { href: sources.auction, name: "MinEnergía · subasta de energías limpias" },
       { href: sources.acolgen, name: "Acolgen · informe de tendencias 2026" },
       { href: sources.delays, name: "Portafolio · 10.376 MW de proyectos atrasados" },
+    ],
+  },
+  {
+    title: "Demanda, carros eléctricos y energía firme",
+    note: "Cifras de consumo, matrículas de carros eléctricos y brecha de energía firme usadas en la sección de demanda.",
+    items: [
+      { href: sources.xmDemandAug, name: "XM · demanda de energía de agosto de 2026 (+6,75 %)" },
+      { href: sources.upmeDemand, name: "UPME · proyección de demanda 2026-2040, con movilidad eléctrica y grandes consumidores" },
+      { href: sources.fenalcoEv, name: "Fenalco con datos del RUNT · vehículos eléctricos e híbridos a agosto de 2026" },
+      { href: sources.evSept, name: "Forbes Colombia · matrículas de septiembre de 2026 y récord de eléctricos" },
+      { href: sources.firmGap, name: "Portafolio · XM advierte brecha de energía firme de hasta 7.669 GWh" },
     ],
   },
   {
