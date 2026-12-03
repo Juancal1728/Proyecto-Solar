@@ -49,8 +49,7 @@ export function MarketSection() {
         <div className="data-panel">
           <h3 className="block-title">Tres indicadores, tres trayectorias</h3>
           <MarketCharts />
-          <p className="takeaway"><strong>Lectura conjunta.</strong> {indicatorTakeaway}</p>
-          <p className="data-note">La capacidad efectiva mide potencia comercial, los registros miden adopción y el precio de bolsa mide el costo de transar electricidad en el mercado mayorista. Cada serie usa los cortes que publica su fuente.</p>
+          <p className="data-note">{indicatorTakeaway} La capacidad efectiva mide potencia comercial, los registros miden adopción y el precio de bolsa mide el costo de transar electricidad en el mercado mayorista. Cada serie usa los cortes que publica su fuente.</p>
         </div>
       </section>
     </div>
