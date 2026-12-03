@@ -5,14 +5,20 @@ export function RadarHero() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <Image src="/solar-foothills.webp" alt="" fill preload sizes="100vw" className="hero-image" />
-        <div className="shell hero-content">
-          <p className="hero-label">Radar Económico Sectorial <span aria-hidden="true" /> Diciembre de 2026</p>
-          <h1 id="hero-title">Energía solar<br />en Colombia<span>.</span></h1>
-          <p className="hero-summary">La capacidad solar creció 62,5 % en nueve meses. El reto ahora es conectarla, almacenarla y financiarla.</p>
-          <a className="button" href="#panorama">Explorar el informe <span aria-hidden="true">↓</span></a>
+        <Image src="/solar-fondo.jpg" alt="Vista aérea de un parque solar con filas de paneles entre bosques y campos" fill preload sizes="100vw" quality={85} className="hero-image" />
+        <div className="hero-content">
+          <div>
+            <p className="hero-label">Radar Económico Sectorial · Diciembre de 2026</p>
+            <h1 id="hero-title">Energía solar en Colombia</h1>
+            <p className="hero-summary">Crece más rápido que la red: la capacidad solar aumentó 62,5 % en nueve meses y el reto ahora es conectarla, almacenarla y financiarla.</p>
+            <a className="button" href="#panorama">Explorar el informe <span aria-hidden="true">↓</span></a>
+          </div>
+          <a className="hero-card" href="#capacidad-solar">
+            <span className="hero-card-tag">Dato clave · XM, sep. 2026</span>
+            <strong>2.590 MW</strong>
+            <span>de capacidad solar en operación, 11,7 % del sistema eléctrico.</span>
+          </a>
         </div>
-        <p className="hero-credit">Imagen ilustrativa</p>
       </section>
 
       <section className="snapshot-band" aria-label="Indicadores del sector">
