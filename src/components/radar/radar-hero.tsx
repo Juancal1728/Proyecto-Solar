@@ -26,6 +26,7 @@ export function RadarHero() {
             </a>
           ))}
         </div>
+        <p className="shell snapshot-src">Fuentes: XM (capacidad y precio) y MinEnergía (techos). El detalle está bajo cada gráfico y en <a href="/referencias">Referencias</a>.</p>
       </section>
     </>
   );

@@ -1,4 +1,4 @@
-const sources = {
+export const sources = {
   capacity2025: "https://www.xm.com.co/sites/default/files/documents/Informe%20operaci%C3%B3n%20y%20mercado%20XM%202025.pdf#page=37",
   capacity2026: "https://www.xm.com.co/noticias/9715-en-el-tercer-trimestre-del-2026-5-proyectos-de-transmision-y-42-de-generacion",
   rooftops: "https://www.minenergia.gov.co/es/sala-de-prensa/noticias-index/colombia-supera-los-24000-techos-solares-y-acelera-la-democratizacion-de-la-energia-limpia/",
@@ -59,18 +59,21 @@ const sources = {
 
 export const metrics = [
   {
+    src: [{ name: "XM · capacidad a sept. 2026", href: sources.capacity2026 }, { name: "XM · cierre de 2025", href: sources.capacity2025 }],
     id: "capacidad-solar", value: "2.590", unit: "MW", title: "Capacidad solar en operación", delta: "Crece 62,5 % desde dic. 2025 · es 11,7 % de todo el sistema eléctrico",
     chartTitle: "Potencia solar en operación comercial", chartUnit: "MW de capacidad efectiva neta",
     points: [{ label: "Dic. 2024", value: 1928.02 }, { label: "Dic. 2025", value: 1594.08 }, { label: "Sep. 2026", value: 2590.26 }],
     reading: "Equivale al 11,7 % de la capacidad efectiva del SIN (22.196 MW). XM atribuye la caída de 2025 al retorno de 70 plantas al estado de pruebas, y otros 1.084 MW solares seguían en pruebas en septiembre.",
   },
   {
+    src: [{ name: "MinEnergía · techos registrados", href: sources.rooftops }, { name: "registros anuales", href: sources.rooftopSeries }],
     id: "registro-techos", value: "24.447", unit: "", title: "Techos solares registrados", delta: "Casas, comercios e industrias con paneles · dato de mayo de 2026",
     chartTitle: "Registros anuales de techos", chartUnit: "Nuevos registros por año",
     points: [{ label: "2023", value: 3301 }, { label: "2024", value: 5950 }, { label: "2025", value: 9360 }],
     reading: "Los registros de 2025 crecieron 57,3 % frente a 2024. El acumulado de 24.447 incluye techos y sistemas de autogeneración y generación distribuida.",
   },
   {
+    src: [{ name: "XM · variables del mercado, octubre de 2026", href: sources.market }, { name: "octubre de 2025", href: sources.marketOct25 }],
     id: "precio-bolsa", value: "615,5", unit: "COP/kWh", title: "Precio de la energía en bolsa", delta: "Sube 249,2 % en un año · lo que paga el mercado en el día a día",
     chartTitle: "Precio mayorista de electricidad", chartUnit: "COP/kWh · promedio ponderado",
     points: [{ label: "Oct. 2025", value: 176.3 }, { label: "Sep. 2026", value: 691.5 }, { label: "Oct. 2026", value: 615.5 }],
@@ -81,10 +84,11 @@ export const metrics = [
 export const indicatorTakeaway = "Hay más oferta solar, pero el precio mayorista subió. La capacidad nueva no basta si no se puede entregar en las horas en que falta energía, y el precio alto hace más atractivo que hogares y empresas produzcan la suya.";
 
 export const reportRoute = [
-  { id: "panorama", block: "1. Panorama del sector", detail: "Mercados, actores, competencia y tres indicadores" },
-  { id: "inversion", block: "2. Conceptos de micro", detail: "Decisiones intertemporales, información asimétrica e incertidumbre" },
-  { id: "macro", block: "3. Entorno macro", detail: "Tasa de interés y tipo de cambio" },
-  { id: "reto", block: "4. Reto y oportunidad", detail: "Conectar, almacenar y financiar, y qué puede hacer el Hub" },
+  { id: "panorama", block: "1. Panorama del sector", detail: "Mercados, actores y tres indicadores", min: "3 min" },
+  { id: "demanda", block: "2. Conceptos de micro", detail: "Demanda, precio, decisión intertemporal, incentivos e información asimétrica", min: "8 min" },
+  { id: "macro", block: "3. Entorno macro", detail: "Tasa de interés y tipo de cambio", min: "2 min" },
+  { id: "reto", block: "4. Reto y casos extremos", detail: "Red, baterías, financiación y apagones", min: "3 min" },
+  { id: "sintesis", block: "5. Oportunidad para el Hub", detail: "Mapa de conceptos, app y piloto", min: "4 min" },
 ] as const;
 
 export const macro = {
@@ -160,6 +164,7 @@ export const macroDrivers = [
     title: "Tasa de política monetaria",
     body: "La Junta del Banco de la República la subió a 12,25 % el 30 de septiembre y la mantuvo el 30 de octubre, con la inflación en 6,30 % frente a una meta de 3 %. Un proyecto solar se paga casi todo al inicio y casi siempre con crédito: la tasa alta sube la cuota del hogar, reduce el valor presente de los ahorros y le exige más rentabilidad a los parques.",
     effect: "Frena la inversión",
+    src: [{ name: "BanRep · alza de septiembre", href: sources.rateHike }, { name: "decisión de octubre", href: sources.rateHold }, { name: "DANE · IPC de octubre", href: sources.inflation }],
     bars: [{ label: "Tasa del BanRep", value: 12.25, text: "12,25 %" }, { label: "Inflación anual", value: 6.3, text: "6,30 %" }, { label: "Meta de inflación", value: 3, text: "3 %" }],
   },
   {
@@ -167,6 +172,7 @@ export const macroDrivers = [
     title: "Tipo de cambio",
     body: `Paneles, inversores y baterías se importan. La TRM promedio de noviembre pasó de ${macro.exchangeBefore} en 2025 a ${macro.exchangeAfter} en 2026: cada USD 1.000 en equipos cuesta cerca de $430.000 menos. Ojo: durante noviembre el dólar subió de $3.236 a $3.498 (+8 %), así que la ventaja se está reduciendo.`,
     effect: "Hoy ayuda, pero menos",
+    src: [{ name: "Datos Abiertos · TRM histórica", href: sources.exchange }],
     bars: [{ label: "TRM promedio nov. 2025", value: 3786.18, text: "$3.786" }, { label: "TRM promedio nov. 2026", value: 3355.76, text: "$3.356" }],
   },
 ];

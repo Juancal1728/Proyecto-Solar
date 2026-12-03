@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { SourceNote } from "@/components/ui/source-note";
+import { sources } from "@/data/radar.data";
 import { homeAssumptions } from "@/data/home-energy.data";
 
 const usable = homeAssumptions.batteryCapacity * homeAssumptions.batteryEfficiency;
@@ -9,10 +11,10 @@ const hAc = usable / (withAcW / 1000);
 const fmt = (n: number) => n.toFixed(1).replace(".", ",");
 
 const stats = [
-  { n: "266,6 GWh/día", t: "Récord de demanda", d: "En septiembre de 2026 se superó el máximo de agosto (263,3), con anomalías de temperatura de hasta 2 °C en el Caribe (XM)." },
-  { n: "+9,42 %", t: "Hogares y pequeños negocios", d: "El mercado regulado consumió más en agosto, mientras industria y comercio del mercado no regulado bajaron 1,5 % (XM)." },
-  { n: "103 GWh/día", t: "Térmica necesaria", d: "Sin esa generación térmica diaria, XM ve riesgo de abastecimiento en el verano 2026-2027." },
-  { n: "56.793", t: "Conexiones satelitales", d: "Eran 56.793 en 2024, 119,2 % más que un año antes (CRC). Starlink y Claro pasaron la evaluación del sandbox de MinTIC." },
+  { n: "266,6 GWh/día", t: "Récord de demanda", d: "En septiembre de 2026 se superó el máximo de agosto (263,3), con anomalías de temperatura de hasta 2 °C en el Caribe (XM)." , src: [{ name: "Valor&Negocios (XM)", href: sources.heatDemand }] },
+  { n: "+9,42 %", t: "Hogares y pequeños negocios", d: "El mercado regulado consumió más en agosto, mientras industria y comercio del mercado no regulado bajaron 1,5 % (XM)." , src: [{ name: "Valor&Negocios (XM)", href: sources.heatDemand }] },
+  { n: "103 GWh/día", t: "Térmica necesaria", d: "Sin esa generación térmica diaria, XM ve riesgo de abastecimiento en el verano 2026-2027." , src: [{ name: "El Colombiano (XM)", href: sources.thermalRisk }] },
+  { n: "56.793", t: "Conexiones satelitales", d: "Eran 56.793 en 2024, 119,2 % más que un año antes (CRC). Starlink y Claro pasaron la evaluación del sandbox de MinTIC." , src: [{ name: "Intelligent CIO (CRC, MinTIC)", href: sources.satSandbox }] },
 ];
 
 export function BackupSection() {
@@ -23,8 +25,8 @@ export function BackupSection() {
       <p className="syn-lead">El calor récord, El Niño y las obras atrasadas hacen más probables los cortes. Depender de un solo proveedor es un riesgo, y un sistema conectado a la red no lo elimina: se apaga cuando la red cae. Con batería, la familia decide qué sigue encendido.</p>
 
       <ul className="back-stats">
-        {stats.map(({ n, t, d }) => (
-          <li key={t}><b>{n}</b><strong>{t}</strong><span>{d}</span></li>
+        {stats.map(({ n, t, d, src }) => (
+          <li key={t}><b>{n}</b><strong>{t}</strong><span>{d}</span><SourceNote items={src} /></li>
         ))}
       </ul>
 

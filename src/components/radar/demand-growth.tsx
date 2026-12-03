@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { SourceNote } from "@/components/ui/source-note";
+import { sources } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { homeAssumptions, homeScenarios, simulateHome } from "@/data/home-energy.data";
 
@@ -8,16 +10,16 @@ const int = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
 const money = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 
 const stats = [
-  { n: "+6,75 %", t: "Demanda de energía", d: "En agosto de 2026 el país consumió 7.696,8 GWh, más que un año antes (XM)." },
-  { n: "39.784", t: "Carros eléctricos nuevos", d: "Matriculados de enero a septiembre de 2026. En septiembre hubo 5.895, un récord (RUNT)." },
-  { n: "1 de 2", t: "Vehículos nuevos", d: "En agosto, la mitad de los carros nuevos fue híbrido o eléctrico (Fenalco, con datos del RUNT)." },
-  { n: "7.669 GWh", t: "Brecha de energía firme", d: "Lo máximo que podría faltar en el verano 2026-2027 entre energía disponible y demanda (XM)." },
+  { n: "+6,75 %", t: "Demanda de energía", d: "En agosto de 2026 el país consumió 7.696,8 GWh, más que un año antes (XM)." , src: [{ name: "XM · demanda de agosto de 2026", href: sources.xmDemandAug }] },
+  { n: "39.784", t: "Carros eléctricos nuevos", d: "Matriculados de enero a septiembre de 2026. En septiembre hubo 5.895, un récord (RUNT)." , src: [{ name: "Fenalco (RUNT)", href: sources.fenalcoEv }, { name: "Forbes · septiembre", href: sources.evSept }] },
+  { n: "1 de 2", t: "Vehículos nuevos", d: "En agosto, la mitad de los carros nuevos fue híbrido o eléctrico (Fenalco, con datos del RUNT)." , src: [{ name: "Fenalco (RUNT)", href: sources.fenalcoEv }] },
+  { n: "7.669 GWh", t: "Brecha de energía firme", d: "Lo máximo que podría faltar en el verano 2026-2027 entre energía disponible y demanda (XM)." , src: [{ name: "Portafolio · XM", href: sources.firmGap }] },
 ];
 
 const drivers = [
-  { tag: "Movilidad", title: "Carros que se cargan en casa", body: "La UPME ya suma la movilidad eléctrica aparte en su proyección, porque no cabe en el crecimiento histórico de 2,52 % anual." },
-  { tag: "Digital", title: "Datos, nube e internet", body: "Los centros de datos son grandes consumidores nuevos. Las conexiones satelitales llegaron a 56.793 en 2024, 119,2 % más que un año antes (CRC), y cada antena necesita electricidad." },
-  { tag: "Calor y confort", title: "Más aire acondicionado", body: "En agosto, con anomalías de hasta 2 °C en el Caribe, el consumo de hogares y pequeños negocios creció 9,42 % (XM). Es el aparato que más pesa en la casa del simulador y coincide con las horas de sol." },
+  { tag: "Movilidad", title: "Carros que se cargan en casa", body: "La UPME ya suma la movilidad eléctrica aparte en su proyección, porque no cabe en el crecimiento histórico de 2,52 % anual.", src: [{ name: "UPME · proyección de demanda", href: sources.upmeDemand }] },
+  { tag: "Digital", title: "Datos, nube e internet", body: "Los centros de datos son grandes consumidores nuevos. Las conexiones satelitales llegaron a 56.793 en 2024, 119,2 % más que un año antes (CRC), y cada antena necesita electricidad.", src: [{ name: "Intelligent CIO (CRC)", href: sources.satSandbox }, { name: "UPME", href: sources.upmeDemand }] },
+  { tag: "Calor y confort", title: "Más aire acondicionado", body: "En agosto, con anomalías de hasta 2 °C en el Caribe, el consumo de hogares y pequeños negocios creció 9,42 % (XM). Es el aparato que más pesa en la casa del simulador y coincide con las horas de sol.", src: [{ name: "Valor&Negocios (XM)", href: sources.heatDemand }] },
 ];
 
 const CAR_KWH = 150; // supuesto del equipo: ~1.000 km al mes a 15 kWh por 100 km
@@ -51,17 +53,18 @@ export function DemandGrowth() {
       </SectionHeading>
 
       <ul className="dem-stats">
-        {stats.map(({ n, t, d }) => (
-          <li key={t}><b>{n}</b><strong>{t}</strong><span>{d}</span></li>
+        {stats.map(({ n, t, d, src }) => (
+          <li key={t}><b>{n}</b><strong>{t}</strong><span>{d}</span><SourceNote items={src} /></li>
         ))}
       </ul>
 
       <div className="dem-drivers">
-        {drivers.map(({ tag, title, body }) => (
+        {drivers.map(({ tag, title, body, src }) => (
           <article key={title}>
             <p className="mono-label">{tag}</p>
             <h3>{title}</h3>
             <p>{body}</p>
+            <SourceNote items={src} />
           </article>
         ))}
       </div>
@@ -112,6 +115,7 @@ export function DemandGrowth() {
           <p className="mono-label">Macro · Crecimiento y electrificación</p>
           <h4>Más ingreso y más aparatos eléctricos, más energía</h4>
           <p>Cuando la economía crece y se electrifican el transporte y el consumo digital, la demanda total sube. Por eso la UPME proyecta un crecimiento base de 2,52 % anual y suma la movilidad eléctrica aparte.</p>
+          <SourceNote items={[{ name: "UPME · proyección de demanda", href: sources.upmeDemand }]} />
         </article>
       </div>
 

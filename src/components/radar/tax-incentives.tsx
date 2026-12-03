@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { homeScenarios, simulateHome } from "@/data/home-energy.data";
+import { SourceNote } from "@/components/ui/source-note";
+import { sources } from "@/data/radar.data";
 
 const money = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 const dec = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
@@ -48,6 +50,7 @@ export function TaxIncentives() {
           <li key={t}><b>{n}</b><strong>{t}</strong><span>{d}</span></li>
         ))}
       </ul>
+      <SourceNote items={[{ name: "Ley 1715 de 2014", href: sources.law1715 }, { name: "Ley 2099 de 2021", href: sources.law2099 }, { name: "DIAN · Decreto 895 de 2022", href: sources.taxDecree }, { name: "UPME · Resolución 563 de 2026", href: sources.upmeCert }]} />
 
       <div className="tax-panel">
         <div className="app-seg tax-seg" role="group" aria-label="Quién pide el incentivo">
@@ -98,7 +101,8 @@ export function TaxIncentives() {
             <div><dt>Valor neto sin incentivo</dt><dd className="tax-bad">{mm(vp - invest)}</dd></div>
             <div><dt>Valor neto con deducción</dt><dd className="tax-good">{mm(vp - investNet)}</dd></div>
           </dl>
-          <small>Simplificación: la deducción se recibe en varios años, así que su valor real es algo menor.</small>
+          <small>Cálculo del equipo con la tasa del BanRep (12,25 %) y la Ley 2099. Simplificación: la deducción se recibe en varios años, así que su valor real es algo menor.</small>
+          <SourceNote items={[{ name: "BanRep · decisión de octubre", href: sources.rateHold }, { name: "Decreto 895 de 2022", href: sources.taxDecree }]} />
         </article>
         <article>
           <p className="mono-label">Macro · Política fiscal</p>

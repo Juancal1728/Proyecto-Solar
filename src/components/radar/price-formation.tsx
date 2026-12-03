@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { SourceNote } from "@/components/ui/source-note";
+import { sources } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const num = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
@@ -61,6 +63,7 @@ export function PriceFormation() {
             <li><span>Contratos, mercado regulado</span><i data-c="true" style={{ width: `${(y.contratos / max) * 100}%` }} /><b>${num.format(y.contratos)}</b></li>
           </ul>
           <p className="price-note">En un año la bolsa subió {num.format(gap)} % y los contratos {num.format(gapC)} %. Quien compró por contrato casi no sintió el salto.</p>
+          <SourceNote dark items={[{ name: "XM · octubre de 2026", href: sources.market }, { name: "octubre de 2025", href: sources.marketOct25 }]} />
         </article>
       </div>
 
@@ -74,6 +77,8 @@ export function PriceFormation() {
         ))}
       </div>
 
+      <SourceNote items={[{ name: "XM · octubre de 2026 (precios, contratos, confiabilidad)", href: sources.market }]} />
+
       <aside className="auction">
         <div>
           <p className="mono-label">Subasta de energía limpia · julio de 2026</p>
@@ -85,6 +90,7 @@ export function PriceFormation() {
           <div><dt>Baterías</dt><dd>~100 MW</dd></div>
           <div><dt>Interés en baterías</dt><dd>15.400 MWh/día</dd></div>
         </dl>
+        <SourceNote dark items={[{ name: "MinEnergía · subasta de energías limpias", href: sources.auction }]} />
       </aside>
     </section>
   );

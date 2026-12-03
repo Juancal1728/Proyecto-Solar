@@ -1,4 +1,5 @@
 import { macroDrivers } from "@/data/radar.data";
+import { SourceNote } from "@/components/ui/source-note";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function MacroSection() {
@@ -9,7 +10,7 @@ export function MacroSection() {
           Escogimos las dos variables que más mueven al sector: la tasa de interés define cuánto cuesta financiar un proyecto que se paga al inicio, y el tipo de cambio define cuánto cuestan los equipos importados.
         </SectionHeading>
         <div className="grid gap-5 md:grid-cols-2">
-          {macroDrivers.map(({ value, title, body, effect, bars }, idx) => (
+          {macroDrivers.map(({ value, title, body, effect, bars, src }, idx) => (
             (() => { const max = Math.max(...bars.map((b) => b.value)); return (
             <article key={title} className={`macro-card ${idx === 0 ? "macro-dark" : "macro-light"}`}>
               <p className="mono-label">{idx === 0 ? "Variable 1 · Costo del dinero" : "Variable 2 · Costo de los equipos"}</p>
@@ -25,6 +26,7 @@ export function MacroSection() {
                   </li>
                 ))}
               </ul>
+              <SourceNote items={src} dark={idx === 0} />
             </article>
             ); })()
           ))}

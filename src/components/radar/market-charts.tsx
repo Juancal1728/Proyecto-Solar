@@ -1,3 +1,4 @@
+import { SourceNote } from "@/components/ui/source-note";
 import { metrics } from "@/data/radar.data";
 
 const formatValue = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 });
@@ -21,6 +22,7 @@ export function MarketCharts() {
               ))}
             </ul>
             <p>{metric.reading}</p>
+            <SourceNote items={metric.src} />
           </figure>
         );
       })}

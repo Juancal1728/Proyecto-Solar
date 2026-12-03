@@ -1,4 +1,5 @@
-import { closingMessage, hubOpportunities } from "@/data/radar.data";
+import { closingMessage, hubOpportunities, sources } from "@/data/radar.data";
+import { SourceNote } from "@/components/ui/source-note";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { HomePhoneDemo } from "./home-phone-demo";
 import { AdoptionSection } from "./adoption-section";
@@ -32,6 +33,7 @@ export function HubOpportunity() {
             <li><b>Confianza</b><span>Instaladores verificados y validación técnica del techo, para reducir la información asimétrica.</span></li>
             <li><b>Piloto</b><span>Un barrio de Cali con un grupo de instaladores verificados. Hoy hay {" "}<strong>24.447</strong> techos y sistemas registrados en el país (MinEnergía, mayo de 2026).</span></li>
           </ol>
+          <SourceNote dark items={[{ name: "MinEnergía · techos registrados", href: sources.rooftops }]} />
         </div>
         <p className="closing-message">{closingMessage}</p>
       </section>
