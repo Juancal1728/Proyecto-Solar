@@ -37,6 +37,10 @@ const sources = {
   upmeDemand: "https://www.upme.gov.co/simec/planeacion-energetica/proyeccion-de-demanda-v2/",
   fenalcoEv: "https://www.fenalco.com.co/blog/gremial-4/informe-vehiculos-electricos-e-hibridos-a-agosto-2026-9110",
   evSept: "https://forbes.co/economia-y-finanzas/ventas-vehiculos-nuevos-colombia-septiembre-2026-fenalco-andi",
+  heatDemand: "https://valorynegocios.com/demanda-energia-colombia-record-calor-el-nino/",
+  satSandbox: "https://www.intelligentcio.com/latam/2026/12/01/starlink-and-claro-advance-rural-satellite-internet-projects-in-colombia/",
+  starlinkPlans: "https://colombiamove.com/blog/starlink-satellite-internet-colombia-finca-setup-speed/",
+  thermalRisk: "https://m.elcolombiano.com/negocios/xm-alerta-riesgo-deficit-energia-colombia-fenomeno-el-nino-2027-KC44200318",
   firmGap: "https://www.portafolio.co/energia/colombia-podria-enfrentar-un-deficit-de-energia-en-2027-xm-advierte-faltantes-de-hasta-7-669-gwh-504633",
   marketOct25: "https://www.xm.com.co/noticias/8442-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-octubre-de-2025",
   marketAug: "https://www.xm.com.co/noticias/9612-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-agosto-de-2026",
@@ -247,6 +251,16 @@ export const referenceGroups = [
       { href: sources.fenalcoEv, name: "Fenalco con datos del RUNT · vehículos eléctricos e híbridos a agosto de 2026" },
       { href: sources.evSept, name: "Forbes Colombia · matrículas de septiembre de 2026 y récord de eléctricos" },
       { href: sources.firmGap, name: "Portafolio · XM advierte brecha de energía firme de hasta 7.669 GWh" },
+    ],
+  },
+  {
+    title: "Calor, cortes e internet satelital",
+    note: "Récord de demanda por calor, riesgo de abastecimiento y crecimiento del internet satelital.",
+    items: [
+      { href: sources.heatDemand, name: "Valor&Negocios · récord de demanda por calor y consumo de hogares (+9,42 %), con datos de XM" },
+      { href: sources.thermalRisk, name: "El Colombiano · XM alerta riesgo de abastecimiento para el verano 2026-2027" },
+      { href: sources.satSandbox, name: "Intelligent CIO · Starlink y Claro en el sandbox regulatorio de MinTIC; conexiones satelitales (CRC)" },
+      { href: sources.starlinkPlans, name: "Colombia Move · planes de referencia de Starlink y respaldo de energía en zonas rurales (blog)" },
     ],
   },
   {

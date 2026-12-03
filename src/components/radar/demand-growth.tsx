@@ -16,8 +16,8 @@ const stats = [
 
 const drivers = [
   { tag: "Movilidad", title: "Carros que se cargan en casa", body: "La UPME ya suma la movilidad eléctrica aparte en su proyección, porque no cabe en el crecimiento histórico de 2,52 % anual." },
-  { tag: "Digital", title: "Datos, nube e internet", body: "Los centros de datos son grandes consumidores nuevos. En casa, un router consume poco, pero siempre está encendido." },
-  { tag: "Calor y confort", title: "Más aire acondicionado", body: "Es el consumo que más pesa en la casa del simulador. Coincide con las horas de sol, por eso conviene moverlo." },
+  { tag: "Digital", title: "Datos, nube e internet", body: "Los centros de datos son grandes consumidores nuevos. Las conexiones satelitales llegaron a 56.793 en 2024, 119,2 % más que un año antes (CRC), y cada antena necesita electricidad." },
+  { tag: "Calor y confort", title: "Más aire acondicionado", body: "En agosto, con anomalías de hasta 2 °C en el Caribe, el consumo de hogares y pequeños negocios creció 9,42 % (XM). Es el aparato que más pesa en la casa del simulador y coincide con las horas de sol." },
 ];
 
 const CAR_KWH = 150; // supuesto del equipo: ~1.000 km al mes a 15 kWh por 100 km
@@ -117,7 +117,7 @@ export function DemandGrowth() {
 
       <div className="dem-hub">
         <p><b>Para ser honestos:</b> los {int.format(39784)} carros nuevos de este año suman unos {int.format((39784 * CAR_KWH) / 1_000_000)} GWh al mes, cerca de 0,1 % de la demanda nacional (cálculo propio). Hoy pesan poco en el sistema, pero pesan mucho en cada casa y se triplicaron frente a 2025.</p>
-        <p><b>Para el Hub:</b> la app puede programar la carga del carro en las horas de sol y mostrar cuánto se ahorra la familia. No encontramos una cifra verificada de internet satelital en Colombia, por eso no la usamos.</p>
+        <p><b>Para el Hub:</b> la app puede programar la carga del carro en las horas de sol y mostrar cuánto se ahorra la familia. Y si se va la luz, puede mantener encendido lo esencial, incluido el internet.</p>
       </div>
     </section>
   );

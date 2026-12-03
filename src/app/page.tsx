@@ -8,6 +8,7 @@ import { GridChallenge } from "@/components/radar/grid-challenge";
 import { MacroSection } from "@/components/radar/macro-section";
 import { MarketSection } from "@/components/radar/market-section";
 import { DemandGrowth } from "@/components/radar/demand-growth";
+import { BackupSection } from "@/components/radar/backup-section";
 import { EconomicMap } from "@/components/radar/economic-map";
 import { PriceFormation } from "@/components/radar/price-formation";
 import { RadarHero } from "@/components/radar/radar-hero";
@@ -29,6 +30,7 @@ export default function Home() {
         <RiskSection />
         <MacroSection />
         <GridChallenge />
+        <BackupSection />
         <EconomicMap />
         <HubOpportunity />
       </main>

@@ -17,11 +17,20 @@ const tabs = [
   { id: "consumo", label: "Consumo", d: "M4 20V10M10 20V4M16 20v-8M22 20H2" },
   { id: "mercado", label: "Mercado", d: "M3 17l6-6 4 4 8-8M15 7h6v6" },
   { id: "carro", label: "Carro", d: "M4 13l2-5h12l2 5v4H4zM6 17v2M18 17v2M8 14h.01M16 14h.01" },
+  { id: "respaldo", label: "Respaldo", d: "M13 2 4 14h7l-1 8 9-12h-7z" },
   { id: "ayudas", label: "Ayudas", d: "M12 3l8 3v6c0 5-3.5 8-9 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
 ] as const;
 const EV_DAY = 5; // kWh por día (≈150 al mes)
 const EV_KW = 2.5; // potencia de carga en casa
 const RATE = 0.35; // tarifa de renta de ejemplo
+const loads = [
+  { id: "fridge", label: "Nevera", w: 40 },
+  { id: "wifi", label: "Wi-Fi", w: 12 },
+  { id: "sat", label: "Internet satelital", w: 75 },
+  { id: "lights", label: "Luces", w: 100 },
+  { id: "pc", label: "Computador y celulares", w: 60 },
+  { id: "ac", label: "Aire acondicionado", w: 780 },
+] as const;
 const steps = ["Cotizar con un instalador verificado", "Pedir el certificado de la UPME", "Instalar y registrar el sistema", "Declarar la deducción en la renta"];
 type Tab = (typeof tabs)[number]["id"];
 
@@ -42,6 +51,8 @@ export function HomePhoneDemo() {
   const [alertAt, setAlertAt] = useState(700);
   const [homes, setHomes] = useState(50);
   const [joined, setJoined] = useState(false);
+  const [loadsOn, setLoadsOn] = useState<boolean[]>([true, true, true, true, false, false]);
+  const [hoursOut, setHoursOut] = useState(6);
 
   const scenario = homeScenarios.find(({ id }) => id === scenarioId) ?? homeScenarios[1];
   const device = homeDevices.find(({ id }) => id === deviceId) ?? homeDevices[0];
@@ -82,6 +93,20 @@ export function HomePhoneDemo() {
   const stepsDone = done.filter(Boolean).length;
   const goalPct = Math.min(100, Math.max(0, (r.netBill / goal) * 100));
   const bolsa = 615.5;
+  const usable = scenario.battery ? homeAssumptions.batteryCapacity * homeAssumptions.batteryEfficiency : 0;
+  const loadKw = loads.reduce((t, l, i) => t + (loadsOn[i] ? l.w : 0), 0) / 1000;
+  const autonomy = usable > 0 && loadKw > 0 ? usable / loadKw : 0;
+  const needKwh = loadKw * hoursOut;
+  const coverPct = needKwh > 0 ? Math.min(100, (usable / needKwh) * 100) : 100;
+  const optimize = () => {
+    let sum = 0;
+    let open = true;
+    setLoadsOn(loads.map((l) => {
+      if (open && sum + l.w <= (usable / 12) * 1000) { sum += l.w; return true; }
+      open = false;
+      return false;
+    }));
+  };
   let off = 0;
 
   return (
@@ -241,7 +266,8 @@ export function HomePhoneDemo() {
 
             {tab === "carro" && (
               <div className="app-pane">
-                <section className="g-card app-hero">
+                <section className="g-card app-hero app-hero-img">
+                  <Image src="/ev-car.webp" alt="Carro eléctrico" width={150} height={97} className="app-hero-photo" />
                   <p className="app-kicker">Cargar el carro cuesta</p>
                   <p className="app-big">{money.format(evCostDay)}<small> hoy</small></p>
                   <p className="app-sub">{num.format(EV_DAY)} kWh · unos 33 km · {Math.round((evSun / EV_DAY) * 100)} % con sol del techo</p>
@@ -267,6 +293,34 @@ export function HomePhoneDemo() {
                   <div className="g-card"><dt>Si cargas de noche</dt><dd>{money.format(evNightCostDay)}</dd></div>
                 </dl>
                 <p className="app-tip">{evSun > 0 ? "Cargar con sol usa el excedente que de otra forma se vendería barato." : "A esta hora no sobra sol: toda la carga se compra a la red."}</p>
+              </div>
+            )}
+
+            {tab === "respaldo" && (
+              <div className="app-pane">
+                <section className="g-card app-hero">
+                  <p className="app-kicker">Si se va la luz, aguantas</p>
+                  <p className="app-big">{scenario.battery ? `${dec.format(autonomy)} h` : "0 h"}</p>
+                  <p className="app-sub">{scenario.battery ? `Batería de ${homeAssumptions.batteryCapacity} kWh · carga prioritaria de ${num.format(loadKw * 1000)} W` : "Con solo paneles, el inversor se apaga en un corte"}</p>
+                  {!scenario.battery && <p className="app-empty">Los sistemas conectados a la red se apagan por seguridad. <button type="button" className="app-cta" onClick={() => setScenarioId("battery")}>Agregar batería</button></p>}
+                </section>
+                <section className="g-card app-alert">
+                  <div className="app-row"><b>Duración del corte</b><span>{hoursOut} h</span></div>
+                  <input type="range" min={1} max={24} value={hoursOut} onChange={(e) => setHoursOut(Number(e.target.value))} aria-label="Horas sin luz" />
+                  <i className="app-meter" aria-hidden="true"><u data-over={coverPct < 100} style={{ width: `${coverPct}%` }} /></i>
+                  <p>{!scenario.battery ? "Sin batería no hay respaldo." : coverPct >= 100 ? `Cubierto: necesitas ${num.format(needKwh)} kWh y la batería entrega ${num.format(usable)} kWh.` : `Te faltan ${num.format(needKwh - usable)} kWh. Apaga cargas grandes o de día usa los paneles.`}</p>
+                </section>
+                <ul className="app-list app-loads" aria-label="Qué mantener encendido">
+                  {loads.map((l, i) => (
+                    <li key={l.id} className="g-card">
+                      {l.id === "sat" ? <Image src="/starlink-dish.webp" alt="" width={34} height={26} className="app-load-img" /> : <i aria-hidden="true" />}
+                      <span>{l.label}<small>{l.w} W</small></span>
+                      <button type="button" className="app-switch" role="switch" aria-checked={loadsOn[i]} aria-label={l.label} onClick={() => setLoadsOn(loadsOn.map((v, j) => (j === i ? !v : v)))}><i /></button>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className="app-cta app-wide" onClick={optimize} disabled={!scenario.battery}>Priorizar para pasar 12 horas</button>
+                <p className="app-tip">De día los paneles alimentan estas cargas y recargan la batería. El internet satelital necesita electricidad: panel y batería mantienen la conexión.</p>
               </div>
             )}
 
@@ -312,7 +366,7 @@ export function HomePhoneDemo() {
             ))}
           </nav>
         </div>
-        <p className="phone-caption">Maqueta interactiva: mueve la hora, carga el carro, revisa tus ayudas y únete a un bloque.</p>
+        <p className="phone-caption">Maqueta interactiva: mueve la hora, carga el carro, prepara un apagón, revisa tus ayudas y únete a un bloque.</p>
       </div>
 
       <div className="phone-side">
@@ -324,7 +378,8 @@ export function HomePhoneDemo() {
           <li><i aria-hidden="true">03</i><b>Decidir</b><span>Mover el aire a las horas de sol o guardar energía cambia la factura, y la app lo muestra al instante.</span></li>
           <li><i aria-hidden="true">04</i><b>Cargar</b><span>Programa la carga del carro eléctrico en las horas de sol y muestra el ahorro frente a cargar de noche.</span></li>
           <li><i aria-hidden="true">05</i><b>Tramitar</b><span>Dice qué incentivos le tocan a la familia, si va sola o en grupo, y guía el certificado paso a paso.</span></li>
-          <li><i aria-hidden="true">06</i><b>Unirse</b><span>Alertas de precio, meta de factura y venta en bloque con vecinos.</span></li>
+          <li><i aria-hidden="true">06</i><b>Respaldar</b><span>Modo apagón: elige qué sigue encendido (nevera, internet, luces) y ve cuántas horas aguanta la batería.</span></li>
+          <li><i aria-hidden="true">07</i><b>Unirse</b><span>Alertas de precio, meta de factura y venta en bloque con vecinos.</span></li>
         </ul>
 
         <fieldset className="home-scenarios">
