@@ -36,11 +36,12 @@ html { --header-height: 78px; }
 .hero { margin-top: -73px; position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(600px, 88svh, 860px); background: #5f6f78; color: #fff; }
 .hero-image { object-fit: cover; object-position: center 62%; z-index: -1; }
 .hero-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; padding-block: 120px clamp(28px, 4vw, 52px); width: min(100% - 104px, 1264px); margin-inline: auto; }
+.hero-copy { max-width: 640px; padding: clamp(20px, 3vw, 36px); border: 1px solid #ffffff2e; border-radius: 22px; background: #0f1613b3; backdrop-filter: blur(16px) saturate(1.15); -webkit-backdrop-filter: blur(16px) saturate(1.15); }
 .hero-label { display: flex; align-items: center; gap: 10px; font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 8px #0000008c; }
 .hero-label::before { content: ""; width: 8px; height: 8px; background: #fff; }
-.hero h1 { margin-block: 18px 20px; max-width: 11ch; font-size: clamp(46px, 6vw, 88px); font-weight: 520; line-height: 1; letter-spacing: -.05em; text-shadow: 0 2px 6px #0000004d, 0 4px 32px #00000099; }
+.hero h1 { margin-block: 18px 20px; max-width: 11ch; font-size: clamp(46px, 6vw, 88px); font-weight: 520; line-height: 1; letter-spacing: -.05em; text-shadow: none; }
 .hero h1 .hero-dim { display: block; color: #ffffffb3; }
-.hero-summary { max-width: 42ch; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.45; text-shadow: 0 1px 4px #00000080, 0 2px 20px #000000a6; font-weight: 520; }
+.hero-summary { max-width: 42ch; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.45; font-weight: 450; color: #f1f5ef; }
 .hero .button { margin-top: 24px; background: #1a1d1ccc; color: #fff; border: 1px solid #ffffff2e; backdrop-filter: blur(10px); font-weight: 600; }
 .hero .button:hover { background: #000; }
 .hero-card { justify-self: end; display: grid; gap: 4px; width: min(100%, 330px); padding: 16px 18px; border: 1px solid #ffffff38; border-radius: 16px; background: #14181acc; backdrop-filter: blur(14px) saturate(1.2); color: #fff; }

@@ -7,7 +7,7 @@ export function RadarHero() {
       <section className="hero" aria-labelledby="hero-title">
         <Image src="/solar-fondo.jpg" alt="Vista aérea de un parque solar con filas de paneles entre bosques y campos" fill preload sizes="100vw" quality={85} className="hero-image" />
         <div className="hero-content">
-          <div>
+          <div className="hero-copy">
             <p className="hero-label">Radar Económico Sectorial · Diciembre de 2026</p>
             <h1 id="hero-title">Energía solar en Colombia</h1>
             <p className="hero-summary">Crece más rápido que la red: la capacidad solar aumentó 62,5 % en nueve meses y el reto ahora es conectarla, almacenarla y financiarla.</p>
