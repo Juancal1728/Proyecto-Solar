@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { metrics, reportRoute } from "@/data/radar.data";
+import { metrics } from "@/data/radar.data";
 
 export function RadarHero() {
   return (
@@ -13,11 +13,6 @@ export function RadarHero() {
             <p className="hero-summary">Crece más rápido que la red: la capacidad solar aumentó 62,5 % en nueve meses y el reto ahora es conectarla, almacenarla y financiarla.</p>
             <a className="button" href="#panorama">Explorar el informe <span aria-hidden="true">↓</span></a>
           </div>
-          <a className="hero-card" href="#capacidad-solar">
-            <span className="hero-card-tag">Dato clave · XM, sep. 2026</span>
-            <strong>2.590 MW</strong>
-            <span>de capacidad solar en operación, 11,7 % del sistema eléctrico.</span>
-          </a>
         </div>
       </section>
 
@@ -32,15 +27,6 @@ export function RadarHero() {
           ))}
         </div>
       </section>
-
-      <nav className="shell route" aria-label="Ruta del informe">
-        <p className="route-title">Así está organizado el radar</p>
-        <ol>
-          {reportRoute.map(({ id, block, detail }) => (
-            <li key={id}><a href={`#${id}`}><strong>{block}</strong><span>{detail}</span></a></li>
-          ))}
-        </ol>
-      </nav>
     </>
   );
 }

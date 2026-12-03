@@ -507,3 +507,6 @@ html { --header-height: 78px; }
 .phone-side .home-bill dt, .phone-side .home-investment dt { color: #ffffffb3; }
 @media (max-width: 900px) { .phone-demo { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .app-pane { animation: none; } }
+
+.brand img { filter: saturate(2.6) brightness(1.08) contrast(1.05) drop-shadow(0 1px 6px #00000040); }
+.hero-content { grid-template-columns: 1fr; }
