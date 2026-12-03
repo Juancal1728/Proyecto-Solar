@@ -932,3 +932,35 @@ html { --header-height: 78px; }
 .closing-figure strong { font: 800 clamp(56px, 11vw, 132px)/1 var(--font-display); letter-spacing: -.05em; color: var(--color-leaf); }
 .closing-figure span { font-size: clamp(16px, 2vw, 22px); color: #ffffffd9; }
 .closing-figure em { margin-top: 10px; font-style: normal; font: 700 15px var(--font-display); color: #ffffffb3; }
+
+/* Conceptos en gráficas */
+.cc-grid { margin-top: 22px; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cc-card { display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: 24px; background: #fffefa; border: 1px solid #1111101f; box-shadow: 0 10px 28px #1111100d; }
+.cc-tag { font: 600 11px/1.3 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #3f7f00; }
+.cc-card h3 { font: 780 21px/1.15 var(--font-display); letter-spacing: -.03em; }
+.cc-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-seg button { padding: 8px 12px; border-radius: 100px; border: 1px solid #11111026; background: #f6f5ef; font: 700 13px var(--font-display); cursor: pointer; }
+.cc-seg button[aria-pressed="true"] { background: #deeb93; border-color: #58a700; }
+.cc-range { display: grid; gap: 6px; font-size: 14px; }
+.cc-range input { width: 100%; accent-color: #58a700; }
+.cc-card svg { width: 100%; height: auto; background: #f6f5ef; border-radius: 16px; }
+.cc-axis { stroke: #11111080; stroke-width: 1.2; }
+.cc-label { font-size: 9px; fill: #111110a6; }
+.cc-tx { font-size: 9.5px; font-weight: 700; fill: #111110c4; }
+.cc-line { fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.cc-sup { stroke: #111110; }
+.cc-dem { stroke: #8a8a7d; }
+.cc-dem.is-ghost { stroke-dasharray: 4 4; opacity: .6; }
+.cc-dem2 { stroke: #3f7f00; }
+.cc-budget { stroke: #3f7f00; }
+.cc-ghostline { stroke: #8a8a7d; stroke-dasharray: 4 4; stroke-width: 2; }
+.cc-ind { stroke: #111110; stroke-dasharray: 2 4; stroke-width: 2; }
+.cc-npv { stroke: #58a700; }
+.cc-zero { stroke: #11111066; stroke-dasharray: 3 3; }
+.cc-guide { stroke: #11111059; stroke-dasharray: 3 3; }
+.cc-dot { fill: #58a700; stroke: #fff; stroke-width: 2; }
+.cc-dot.is-neg { fill: #d64545; }
+.cc-irr { fill: #fff; stroke: #111110; stroke-width: 2; }
+.cc-read { font-size: 14.5px; line-height: 1.45; color: #111110d0; }
+.cc-note { margin-top: 14px; font-size: 13px; color: #111110a0; }
+@media (max-width: 1000px) { .cc-grid { grid-template-columns: 1fr; } }
