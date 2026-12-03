@@ -1,12 +1,22 @@
 import Image from "next/image";
+import { challengeSteps } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function GridChallenge() {
   return (
     <section className="shell section chapter" id="reto" tabIndex={-1}>
-      <SectionHeading chapterId="reto" label="Reto de la red eléctrica" title="Conectar y vender energía cuando hace falta">
-        Cuando la producción solar coincide en las mismas horas y regiones, la capacidad de transmisión y almacenamiento determina cuánta energía puede aprovecharse.
+      <SectionHeading chapterId="reto" label="El reto clave" title="Conectar, almacenar y financiar la energía solar">
+        La generación solar crece más rápido que la red de transmisión y el almacenamiento. Por eso la capacidad nueva no siempre se convierte en energía entregada cuando el sistema la necesita.
       </SectionHeading>
+      <ol className="challenge-steps">
+        {challengeSteps.map(({ label, body }, index) => (
+          <li key={label}>
+            <span aria-hidden="true">{index + 1}</span>
+            <h3>{label}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
       <div className="challenge">
         <div>
           <p className="challenge-number">70 %</p>
@@ -15,15 +25,18 @@ export function GridChallenge() {
             <Image src="/solar-storage-cutout.webp" alt="Render de bancos de baterías junto a paneles fotovoltaicos" fill sizes="(max-width: 640px) 90vw, 460px" />
           </div>
         </div>
-        <ul>
-          <li><strong>Monopolio natural.</strong> Duplicar redes cuesta mucho. Ampliar la infraestructura compartida requiere coordinar inversión, permisos y obras.</li>
-          <li><strong>Costos hundidos e incertidumbre.</strong> Invertir en baterías exige capital difícil de recuperar y sus ingresos futuros dependen del mercado y la regulación. La Resolución CREG 101 113 de 2026 establece mecanismos para incorporar baterías al sistema.</li>
-          <li><strong>Efectos sobre la red.</strong> Los parques comparten capacidad de transporte. Una restricción puede atrasar la entrada o limitar la entrega en horas solares, lo que reduce el ingreso esperado. Al anochecer, una batería puede desplazar energía previamente almacenada.</li>
-        </ul>
+        <div>
+          <h3 className="challenge-concepts">Conceptos de clase que lo explican</h3>
+          <ul>
+            <li><strong>Monopolio natural.</strong> Duplicar redes no tiene sentido económico, así que una sola red se amplía con obras lentas que requieren coordinar inversión, permisos y comunidades.</li>
+            <li><strong>Costos hundidos e incertidumbre.</strong> Una batería o una línea es una inversión irreversible con ingresos inciertos. La Resolución CREG 101 113, publicada el 19 de junio de 2026, apenas abrió la puerta a las baterías en el sistema.</li>
+            <li><strong>Externalidades de red.</strong> Cada parque nuevo usa capacidad de transporte compartida. Una restricción puede atrasar a otros proyectos o limitar su entrega en horas de sol.</li>
+            <li><strong>Crédito caro.</strong> Con la tasa en 12,25 %, financiar redes, baterías y parques exige más rentabilidad.</li>
+          </ul>
+        </div>
       </div>
-      <p className="auction-note">La UPME publica capacidad indicativa por subestación para conexión temporal en 2026 y 2027. El tablero sirve para preseleccionar sitios. La disponibilidad efectiva depende de la evaluación formal.</p>
-      <p className="auction-note">En julio de 2026, una subasta de largo plazo adjudicó 995 MW solares y cerca de 100 MW de potencia en baterías. La energía que se puede desplazar también depende de la duración del almacenamiento, medida en horas o MWh de energía disponible.</p>
-      <a href="#hub" className="button justify-self-start">Explorar la propuesta para hogares <span aria-hidden="true">↓</span></a>
+      <p className="auction-note">En julio de 2026, una subasta de largo plazo adjudicó 995 MW solares y cerca de 100 MW de potencia en baterías. La UPME publica capacidad indicativa por subestación para conexión en 2026 y 2027, pero la disponibilidad efectiva depende de la evaluación formal.</p>
+      <a href="#hub" className="button justify-self-start">Ver la oportunidad para el Hub <span aria-hidden="true">↓</span></a>
     </section>
   );
 }

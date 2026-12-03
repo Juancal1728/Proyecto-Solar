@@ -36,7 +36,7 @@ export function SavingsCalculator() {
           Valor presente neto: {netValue >= 0 ? "+" : "−"}${format.format(Math.round(Math.abs(netValue) / 100_000) / 10)} millones COP
         </span>
       </output>
-      <p className="calculator-note">El valor presente neto resta la inversión inicial. El 12,25 % sirve para comparar escenarios. El hogar debe estimar su propio costo de oportunidad.</p>
+      <p className="calculator-note">Cifras ilustrativas con supuestos del equipo, no una cotización real. El valor presente neto resta la inversión inicial. El 12,25 % es la tasa de política monetaria; el crédito de un hogar suele costar más.</p>
     </div>
   );
 }

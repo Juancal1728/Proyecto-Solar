@@ -16,6 +16,10 @@ const sources = {
   regulation: "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-113_2026.htm",
   distributed: "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0174_2021.htm",
   retie: "https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/",
+  rateHike: "https://banrep.gov.co/es/noticias/junta-directiva/junta-directiva-septiembre-2026",
+  rateHold: "https://www.portafolio.co/economia/banco-de-la-republica-mantiene-la-tasa-en-12-25-con-voto-dividido-505819",
+  acolgen: "https://acolgen.org.co/wp-content/uploads/2026/08/Informe-de-Tendencias-Acolgen-23Julio_compressed.pdf",
+  delays: "https://www.portafolio.co/energia/atraso-de-10-376-megavatios-pone-presion-a-la-transicion-energetica-y-al-abastecimiento-electrico-nacional-498431",
   auction: "https://www.minenergia.gov.co/es/sala-de-prensa/noticias-index/gobierno-cierra-historica-subasta-de-energias-limpias-y-deja-cerca-de-7-gigavatios-listos-para-garantizar-el-abastecimiento-electrico-de-la-proxima-decada/",
   mobbin: "https://mobbin.com/explore/sites/categories/solar-energy-website-design",
   t1: "https://t1energy.com/",
@@ -31,10 +35,10 @@ const sources = {
 
 export const metrics = [
   {
-    id: "capacidad-solar", value: "2.590", unit: "MW", title: "Capacidad solar comercial", delta: "+62,5 % desde dic. 2025",
+    id: "capacidad-solar", value: "2.590", unit: "MW", title: "Capacidad solar comercial", delta: "+62,5 % desde dic. 2025 · 11,7 % del SIN",
     chartTitle: "Potencia solar en operación comercial", chartUnit: "MW de capacidad efectiva neta",
     points: [{ label: "Dic. 2024", value: 1928.02 }, { label: "Dic. 2025", value: 1594.08 }, { label: "Sep. 2026", value: 2590.26 }],
-    reading: "XM atribuye principalmente la caída de 2025 al retorno de 70 plantas al estado de pruebas. El rebote de 2026 parte de esa base reducida.",
+    reading: "Equivale al 11,7 % de la capacidad efectiva del SIN (22.196 MW). XM atribuye la caída de 2025 al retorno de 70 plantas al estado de pruebas, y otros 1.084 MW solares seguían en pruebas en septiembre.",
   },
   {
     id: "registro-techos", value: "24.447", unit: "", title: "Techos y sistemas registrados", delta: "Acumulado publicado en mayo de 2026",
@@ -46,9 +50,18 @@ export const metrics = [
     id: "precio-bolsa", value: "615,5", unit: "COP/kWh", title: "Precio promedio de bolsa", delta: "+249,2 % frente a oct. 2025",
     chartTitle: "Precio mayorista de electricidad", chartUnit: "COP/kWh · promedio ponderado",
     points: [{ label: "Oct. 2025", value: 176.3 }, { label: "Sep. 2026", value: 691.5 }, { label: "Oct. 2026", value: 615.5 }],
-    reading: "La bolsa bajó 11 % frente a septiembre pese al alza interanual. XM vincula el precio con recursos disponibles, combustibles y demanda. La tarifa final también incorpora otros cargos.",
+    reading: "La bolsa bajó 11 % frente a septiembre pese al alza interanual. La solar generó 7,7 % de la energía de octubre aunque tiene 11,7 % de la capacidad: solo produce de día, y de noche el sistema depende de agua y térmicas.",
   },
 ];
+
+export const indicatorTakeaway = "Hay más oferta solar, pero el precio mayorista subió. La capacidad nueva no basta si no se puede entregar en las horas en que falta energía, y el precio alto hace más atractivo que hogares y empresas produzcan la suya.";
+
+export const reportRoute = [
+  { id: "panorama", block: "1. Panorama del sector", detail: "Mercados, actores, competencia y tres indicadores" },
+  { id: "inversion", block: "2. Conceptos de micro", detail: "Decisiones intertemporales, información asimétrica e incertidumbre" },
+  { id: "macro", block: "3. Entorno macro", detail: "Tasa de interés y tipo de cambio" },
+  { id: "reto", block: "4. Reto y oportunidad", detail: "Conectar, almacenar y financiar, y qué puede hacer el Hub" },
+] as const;
 
 export const macro = {
   rate: "12,25 %",
@@ -60,8 +73,8 @@ export const macro = {
 export const navigation = [
   { id: "panorama", label: "Panorama" },
   { id: "mercado", label: "Mercado y datos" },
-  { id: "inversion", label: "Inversión" },
-  { id: "riesgo", label: "Calidad y riesgo" },
+  { id: "inversion", label: "Intertemporal" },
+  { id: "riesgo", label: "Información y riesgo" },
   { id: "macro", label: "Entorno macro" },
   { id: "reto", label: "Red eléctrica" },
   { id: "hub", label: "Oportunidad Hub" },
@@ -82,16 +95,18 @@ export const marketSegments = [
   },
 ];
 
-export const institutions = [
-  { name: "CREG", role: "Regula el mercado." },
-  { name: "UPME", role: "Planea la expansión energética." },
-  { name: "XM", role: "Opera el SIN y administra el mercado mayorista." },
-  { name: "Operadores de red", role: "Gestionan la conexión a las redes locales." },
+export const actors = [
+  { name: "Generadoras", examples: "Enel, Celsia, EPM, Atlas", compete: "Contratos, puntos de conexión y financiación.", decide: "Dónde invertir, a qué precio firmar el PPA y cuándo agregar baterías." },
+  { name: "Instaladores", examples: "Integradores y EPC locales", compete: "Precio, calidad del equipo, garantía y reputación.", decide: "Qué equipos ofrecer, qué garantía dar y cómo financiar al cliente." },
+  { name: "Hogares y empresas", examples: "Residencial, comercio, industria", compete: "Son la demanda: comparan factura contra inversión.", decide: "Instalar paneles o seguir comprándole toda la energía a la red." },
+  { name: "Reguladores y operador", examples: "CREG, UPME, XM, operadores de red", compete: "Fijan las reglas del juego.", decide: "Regulan (CREG), planean la expansión (UPME), operan el SIN (XM) y aprueban conexiones locales." },
 ];
 
 export const marketStructure = [
+  { factor: "Tipo de mercado", parks: "Oligopolio: pocas firmas grandes y producto homogéneo.", rooftops: "Competencia monopolística: muchas firmas con servicio diferenciado." },
+  { factor: "Número de firmas", parks: "Seis agentes concentran el 72 % de la capacidad de generación del país (todas las tecnologías).", rooftops: "Un estudio de la UPME de 2025 cita 148 instaladoras en un solo directorio sectorial." },
   { factor: "Oferta", parks: "Desarrolladores con capacidad de movilizar capital y contratar energía, como Enel, Celsia y Atlas.", rooftops: "Instaladores e integradores compiten por cliente y zona de atención." },
-  { factor: "Entrada", parks: "Terreno, permisos, conexión y financiación condicionan la viabilidad.", rooftops: "Una instalación requiere menos capital. La conexión local y la conformidad técnica siguen siendo relevantes." },
+  { factor: "Barreras de entrada", parks: "Altas: capital, licencias, terreno y, sobre todo, un punto de conexión a la red.", rooftops: "Bajas: una instalación requiere poco capital. La conexión local y la conformidad técnica siguen siendo relevantes." },
   { factor: "Diferenciación", parks: "El kWh es homogéneo. El perfil horario, el precio y las condiciones del PPA cambian su valor.", rooftops: "Importan el rendimiento previsto, la garantía, el mantenimiento y la reputación." },
 ];
 
@@ -107,8 +122,8 @@ export const riskCases = [
   {
     title: "Elecciones bajo incertidumbre",
     points: [
-      { title: "Hogares y empresas", body: "Una pyme con consumo diurno puede dimensionar sus paneles para reducir compras a la red. El consumo nocturno y la variación de la generación siguen afectando la factura." },
-      { title: "Generadoras", body: "La planta Shangri-La (Tolima) firmó un PPA a 30 años con Isagen. Contratar parte de los ingresos reduce la exposición a la bolsa. El costo de cumplir las obligaciones de entrega sigue dependiendo de la generación." },
+      { title: "Hogares y empresas: el panel como seguro", body: "La tarifa y el precio de bolsa cambian mucho: la bolsa pasó de $176 a $615 por kWh en un año. Un hogar averso al riesgo no decide solo por el valor esperado de su factura. Paga una prima, la inversión en paneles, para fijar parte de su costo de energía." },
+      { title: "Generadoras: el PPA como cobertura", body: "La planta Shangri-La (Tolima) firmó un PPA a 30 años con Isagen. Fijar el precio de buena parte de la energía reduce la varianza del ingreso, y con flujos estables los bancos financian la planta. El riesgo que queda es producir lo que se comprometió." },
     ],
   },
 ];
@@ -117,20 +132,32 @@ export const macroDrivers = [
   {
     value: macro.rate,
     title: "Tasa de política monetaria",
-    body: "Vigente desde el 3 de noviembre. El IPC anual fue de 6,30 % en octubre, frente a la meta de 3 %. Si el costo del crédito sube, aumenta la cuota del hogar y el parque necesita un mayor margen o un PPA más atractivo para justificar una inversión intensiva en capital.",
+    body: "La Junta del Banco de la República la subió a 12,25 % el 30 de septiembre y la mantuvo el 30 de octubre, con la inflación en 6,30 % frente a una meta de 3 %. Un proyecto solar se paga casi todo al inicio y casi siempre con crédito: la tasa alta sube la cuota del hogar, reduce el valor presente de los ahorros y le exige más rentabilidad a los parques.",
+    effect: "Frena la inversión",
+    bars: [{ label: "Tasa del BanRep", value: 12.25, text: "12,25 %" }, { label: "Inflación anual", value: 6.3, text: "6,30 %" }, { label: "Meta de inflación", value: 3, text: "3 %" }],
   },
   {
     value: macro.exchangeDelta,
     title: "Tipo de cambio",
-    body: `La TRM promedio de los días calendario de noviembre pasó de ${macro.exchangeBefore} por dólar en 2025 a ${macro.exchangeAfter} en 2026. A precio externo constante, cada USD 1.000 en equipos costaría cerca de $430.000 COP menos antes de impuestos, fletes y coberturas.`,
+    body: `Paneles, inversores y baterías se importan. La TRM promedio de noviembre pasó de ${macro.exchangeBefore} en 2025 a ${macro.exchangeAfter} en 2026: cada USD 1.000 en equipos cuesta cerca de $430.000 menos. Ojo: durante noviembre el dólar subió de $3.236 a $3.498 (+8 %), así que la ventaja se está reduciendo.`,
+    effect: "Hoy ayuda, pero menos",
+    bars: [{ label: "TRM promedio nov. 2025", value: 3786.18, text: "$3.786" }, { label: "TRM promedio nov. 2026", value: 3355.76, text: "$3.356" }],
   },
 ];
 
 export const hubOpportunities = [
-  { title: "Simular antes de cotizar", body: "Empezar con hogares voluntarios en Cali. Cargar facturas y horarios de uso para comparar red, paneles y batería. Mostrar el ahorro esperado en pesos y cuánto tarda en recuperar la inversión." },
-  { title: "Validar la casa con un instalador", body: "Usar el modelo de la vivienda para revisar ubicación, sombras y equipos. Pedir cotizaciones comparables con instalación, garantías, financiación y requisitos de conexión." },
-  { title: "Medir resultados del piloto", body: "Comparar el ahorro estimado con las primeras facturas y registrar qué hogares piden cotización o financiación. Con mediciones de consumo, el modelo se puede calibrar como gemelo digital." },
+  { title: "Asesoría financiera a hogares y pymes", concept: "Decisiones intertemporales", body: "Evaluar cada proyecto con valor presente, la tasa real del crédito y opciones como el crédito verde. El simulador de arriba es el primer paso: convierte la factura en ahorro y tiempo de recuperación." },
+  { title: "Red de instaladores verificados", concept: "Información asimétrica", body: "Un sello del Hub con certificación RETIE, cotizaciones comparables, garantías por escrito y proyectos que el cliente puede visitar. Así el buen instalador se diferencia y cobra por su calidad." },
+  { title: "Conectar generación, baterías y capital", concept: "Reto de red y financiación", body: "Juntar a generadores, desarrolladores de almacenamiento y financiadores como bancos y multilaterales, para que los proyectos lleguen con conexión, baterías y crédito resueltos." },
 ];
+
+export const challengeSteps = [
+  { label: "De dónde surge", body: "La solar crece más rápido que la transmisión y el almacenamiento. El 70 % de la nueva capacidad solar está en el Caribe y más de 10.000 MW de proyectos planeados van atrasados." },
+  { label: "Cómo afecta al mercado", body: "Sin redes ni baterías sobra energía de día y falta de noche. Eso presiona el precio de bolsa al alza, retrasa la entrada de plantas y reduce su ingreso esperado." },
+  { label: "Por qué es difícil", body: "La transmisión es lenta de construir, las baterías apenas tienen regulación desde junio de 2026 y el crédito cuesta 12,25 %. Acolgen señala la infraestructura de transmisión y la incertidumbre regulatoria como barreras para los proyectos nuevos." },
+];
+
+export const closingMessage = "El sector ya sabe instalar paneles. Lo que falta es conectarlos, almacenarlos y financiarlos.";
 
 export const referenceGroups = [
   {
@@ -158,6 +185,8 @@ export const referenceGroups = [
     title: "Crédito, inflación y dólar",
     items: [
       { href: sources.rates, name: "Banco de la República · tasa de política monetaria" },
+      { href: sources.rateHike, name: "Banco de la República · decisión de septiembre de 2026" },
+      { href: sources.rateHold, name: "Portafolio · minutas de octubre de 2026 (tasa en 12,25 %)" },
       { href: sources.inflation, name: "DANE · IPC de octubre de 2026" },
       { href: sources.exchange, name: "Superfinanciera · serie histórica de TRM" },
     ],
@@ -170,6 +199,8 @@ export const referenceGroups = [
       { href: sources.retie, name: "MinEnergía · Reglamento Técnico de Instalaciones Eléctricas (RETIE)" },
       { href: sources.connection, name: "UPME · capacidad indicativa por subestación" },
       { href: sources.auction, name: "MinEnergía · subasta de energías limpias" },
+      { href: sources.acolgen, name: "Acolgen · informe de tendencias 2026" },
+      { href: sources.delays, name: "Portafolio · 10.376 MW de proyectos atrasados" },
     ],
   },
   {

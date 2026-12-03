@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { institutions, marketSegments } from "@/data/radar.data";
+import { actors, marketSegments } from "@/data/radar.data";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -20,9 +20,19 @@ export function SectorOverview() {
           </FeatureCard>
         ))}
       </div>
-      <dl className="actor-row">
-        {institutions.map(({ name, role }) => <div key={name}><dt>{name}</dt><dd>{role}</dd></div>)}
-      </dl>
+      <h3 className="actors-heading">Quién participa y qué decide</h3>
+      <div className="actor-grid">
+        {actors.map(({ name, examples, compete, decide }) => (
+          <article key={name} className="actor-card">
+            <h4>{name}</h4>
+            <p className="actor-examples">{examples}</p>
+            <dl>
+              <div><dt>Compiten por</dt><dd>{compete}</dd></div>
+              <div><dt>Deciden</dt><dd>{decide}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

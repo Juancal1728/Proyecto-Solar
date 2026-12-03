@@ -32,8 +32,8 @@ export function HomeEnergyDemo() {
       <div className="home-console">
         <div className="home-console-header">
           <div>
-            <h3 id="home-demo-title">Explorá una vivienda solar</h3>
-            <p>Vivienda de ejemplo en Cali. Elegí un punto de la maqueta.</p>
+            <h3 id="home-demo-title">Explora una vivienda solar</h3>
+            <p>Vivienda de ejemplo en Cali. Elige un punto de la maqueta.</p>
           </div>
           <fieldset className="home-period">
             <legend className="sr-only">Hora de la simulación</legend>
@@ -80,7 +80,7 @@ export function HomeEnergyDemo() {
 
       <div className="home-results">
         <fieldset className="home-scenarios">
-          <legend>Compará instalaciones</legend>
+          <legend>Compara instalaciones</legend>
           {homeScenarios.map(({ id, label }) => (
             <label key={id}>
               <input type="radio" name="home-scenario" value={id} checked={scenario.id === id} onChange={() => setScenarioId(id)} />
@@ -93,7 +93,7 @@ export function HomeEnergyDemo() {
           <p className="home-result-label">Ahorro estimado frente a solo red</p>
           <p className="home-savings">{money.format(result.monthlySavings)} <small>COP al mes</small></p>
           <dl className="home-bill">
-            <div><dt>Factura si usás solo red</dt><dd>{money.format(result.withoutSolar)}</dd></div>
+            <div><dt>Factura solo con la red</dt><dd>{money.format(result.withoutSolar)}</dd></div>
             <div><dt>Energía comprada ({decimal.format(result.monthly.bought)} kWh)</dt><dd>{money.format(result.billedImports)}</dd></div>
             <div><dt>Reconocimiento supuesto por excedentes ({decimal.format(result.monthly.exported)} kWh)</dt><dd>{money.format(result.exportCredit)}</dd></div>
             <div className="home-total"><dt>Factura neta modelada</dt><dd>{money.format(result.netBill)}</dd></div>

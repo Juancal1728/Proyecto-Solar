@@ -9,6 +9,8 @@ export function MarketCharts() {
         const maxValue = Math.max(...metric.points.map(({ value }) => value));
         return (
           <figure className="metric-chart" id={metric.id} key={metric.id}>
+            <p className="metric-big">{metric.value}{metric.unit && <small> {metric.unit}</small>}</p>
+            <p className="metric-delta">{metric.delta}</p>
             <figcaption><strong>{metric.chartTitle}</strong><span>{metric.chartUnit}</span></figcaption>
             <ul>
               {metric.points.map(({ label, value }) => (

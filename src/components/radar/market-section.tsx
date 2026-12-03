@@ -1,4 +1,4 @@
-import { marketStructure } from "@/data/radar.data";
+import { indicatorTakeaway, marketStructure } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MarketCharts } from "./market-charts";
 
@@ -6,8 +6,8 @@ export function MarketSection() {
   return (
     <div className="section-tint">
       <section className="shell section chapter" id="mercado" tabIndex={-1}>
-        <SectionHeading chapterId="mercado" label="Competencia y datos" title="Qué determina la competencia">
-          La conexión a la red condiciona la entrada de los parques. En los techos, la reputación ayuda a distinguir a los instaladores.
+        <SectionHeading chapterId="mercado" label="Estructura e indicadores" title="Qué determina la competencia">
+          En gran escala el kWh es homogéneo y se compite por costo y acceso a la red. En los techos el servicio se diferencia y la reputación decide la venta.
         </SectionHeading>
         <div className="structure">
           <h3>Cómo compiten los proveedores</h3>
@@ -19,11 +19,11 @@ export function MarketSection() {
               ))}
             </tbody>
           </table>
-          <p>Seis agentes poseen el 72 % de la capacidad total del sistema, considerando todas las tecnologías. Un estudio de la UPME de 2025 cita 148 instaladoras en un directorio sectorial.</p>
         </div>
         <div className="data-panel">
           <h3>Tres indicadores, tres trayectorias</h3>
           <MarketCharts />
+          <p className="takeaway"><strong>Lectura conjunta.</strong> {indicatorTakeaway}</p>
           <p className="data-note">La capacidad efectiva mide potencia comercial, los registros miden adopción y el precio de bolsa mide el costo de transar electricidad en el mercado mayorista. Cada serie usa los cortes que publica su fuente.</p>
         </div>
       </section>

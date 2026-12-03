@@ -5,16 +5,27 @@ export function MacroSection() {
   return (
     <div className="section-tint">
       <section className="shell section chapter" id="macro" tabIndex={-1}>
-        <SectionHeading chapterId="macro" label="Entorno macroeconómico" title="La financiación y el dólar mueven la inversión">
-          La tasa de interés afecta el crédito. El tipo de cambio incide en los precios locales de los equipos importados.
+        <SectionHeading chapterId="macro" label="Entorno macroeconómico" title="La tasa frena, el dólar ayuda">
+          Escogimos las dos variables que más mueven al sector: la tasa de interés define cuánto cuesta financiar un proyecto que se paga al inicio, y el tipo de cambio define cuánto cuestan los equipos importados.
         </SectionHeading>
         <div className="grid gap-5 md:grid-cols-2">
-          {macroDrivers.map(({ value, title, body }) => (
+          {macroDrivers.map(({ value, title, body, effect, bars }) => (
+            (() => { const max = Math.max(...bars.map((b) => b.value)); return (
             <article key={title} className="macro-card">
               <p className="macro-number">{value}</p>
               <h3>{title}</h3>
+              <p className="macro-effect">{effect}</p>
               <p>{body}</p>
+              <ul className="macro-bars" aria-label={`Comparación: ${title}`}>
+                {bars.map(({ label, value: v, text }) => (
+                  <li key={label}>
+                    <span className="chart-point"><span>{label}</span><strong>{text}</strong></span>
+                    <span className="chart-track" aria-hidden="true"><span style={{ width: `${v / max * 100}%` }} /></span>
+                  </li>
+                ))}
+              </ul>
             </article>
+            ); })()
           ))}
         </div>
       </section>

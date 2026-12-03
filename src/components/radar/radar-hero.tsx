@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { metrics } from "@/data/radar.data";
+import { metrics, reportRoute } from "@/data/radar.data";
 
 export function RadarHero() {
   return (
@@ -9,7 +9,7 @@ export function RadarHero() {
         <div className="shell hero-content">
           <p className="hero-label">Radar Económico Sectorial <span aria-hidden="true" /> Diciembre de 2026</p>
           <h1 id="hero-title">Energía solar<br />en Colombia<span>.</span></h1>
-          <p className="hero-summary">La generación crece. El reto es conectarla a la red y financiar su entrega cuando el sistema la necesita.</p>
+          <p className="hero-summary">La capacidad solar creció 62,5 % en nueve meses. El reto ahora es conectarla, almacenarla y financiarla.</p>
           <a className="button" href="#panorama">Explorar el informe <span aria-hidden="true">↓</span></a>
         </div>
         <p className="hero-credit">Imagen ilustrativa</p>
@@ -26,6 +26,15 @@ export function RadarHero() {
           ))}
         </div>
       </section>
+
+      <nav className="shell route" aria-label="Ruta del informe">
+        <p className="route-title">Así está organizado el radar</p>
+        <ol>
+          {reportRoute.map(({ id, block, detail }) => (
+            <li key={id}><a href={`#${id}`}><strong>{block}</strong><span>{detail}</span></a></li>
+          ))}
+        </ol>
+      </nav>
     </>
   );
 }
