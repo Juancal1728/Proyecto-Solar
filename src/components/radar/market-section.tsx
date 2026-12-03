@@ -6,7 +6,7 @@ export function MarketSection() {
   return (
     <div className="section-tint">
       <section className="shell section chapter" id="mercado" tabIndex={-1}>
-        <SectionHeading label="Competencia y datos" title="Qué determina la competencia">
+        <SectionHeading chapterId="mercado" label="Competencia y datos" title="Qué determina la competencia">
           La conexión a la red condiciona la entrada de los parques. En los techos, la reputación ayuda a distinguir a los instaladores.
         </SectionHeading>
         <div className="structure">

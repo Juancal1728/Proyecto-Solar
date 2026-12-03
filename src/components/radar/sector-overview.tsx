@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export function SectorOverview() {
   return (
     <section className="shell section chapter" id="panorama" tabIndex={-1}>
-      <SectionHeading label="Panorama del sector" title="Dos mercados, distintas decisiones">
+      <SectionHeading chapterId="panorama" label="Panorama del sector" title="Dos mercados, distintas decisiones">
         Los parques solares abastecen al sistema eléctrico. La autogeneración cubre parte del consumo propio y la generación distribuida abastece la red cerca de donde se usa la electricidad.
       </SectionHeading>
       <div className="grid gap-5 md:grid-cols-[1.1fr_1fr]">

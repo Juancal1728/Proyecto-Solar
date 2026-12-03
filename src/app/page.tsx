@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ChapterMotion } from "@/components/radar/chapter-motion";
 import { RiskSection } from "@/components/radar/risk-section";
 import { DecisionsSection } from "@/components/radar/decisions-section";
+import { HubOpportunity } from "@/components/radar/hub-opportunity";
 import { GridChallenge } from "@/components/radar/grid-challenge";
 import { MacroSection } from "@/components/radar/macro-section";
 import { MarketSection } from "@/components/radar/market-section";
@@ -23,6 +24,7 @@ export default function Home() {
         <RiskSection />
         <MacroSection />
         <GridChallenge />
+        <HubOpportunity />
       </main>
       <SiteFooter />
     </div>

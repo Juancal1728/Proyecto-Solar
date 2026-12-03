@@ -5,7 +5,7 @@ export function MacroSection() {
   return (
     <div className="section-tint">
       <section className="shell section chapter" id="macro" tabIndex={-1}>
-        <SectionHeading label="Entorno macroeconómico" title="La financiación y el dólar mueven la inversión">
+        <SectionHeading chapterId="macro" label="Entorno macroeconómico" title="La financiación y el dólar mueven la inversión">
           La tasa de interés afecta el crédito. El tipo de cambio incide en los precios locales de los equipos importados.
         </SectionHeading>
         <div className="grid gap-5 md:grid-cols-2">

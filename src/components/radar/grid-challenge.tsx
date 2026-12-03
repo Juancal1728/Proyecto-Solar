@@ -1,12 +1,10 @@
 import Image from "next/image";
-import { hubOpportunities } from "@/data/radar.data";
-import { FeatureCard } from "@/components/ui/feature-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function GridChallenge() {
   return (
     <section className="shell section chapter" id="reto" tabIndex={-1}>
-      <SectionHeading label="Reto y oportunidad" title="Conectar y vender energía cuando hace falta">
+      <SectionHeading chapterId="reto" label="Reto de la red eléctrica" title="Conectar y vender energía cuando hace falta">
         Cuando la producción solar coincide en las mismas horas y regiones, la capacidad de transmisión y almacenamiento determina cuánta energía puede aprovecharse.
       </SectionHeading>
       <div className="challenge">
@@ -25,10 +23,7 @@ export function GridChallenge() {
       </div>
       <p className="auction-note">La UPME publica capacidad indicativa por subestación para conexión temporal en 2026 y 2027. El tablero sirve para preseleccionar sitios. La disponibilidad efectiva depende de la evaluación formal.</p>
       <p className="auction-note">En julio de 2026, una subasta de largo plazo adjudicó 995 MW solares y cerca de 100 MW de potencia en baterías. La energía que se puede desplazar también depende de la duración del almacenamiento, medida en horas o MWh de energía disponible.</p>
-      <h3 className="hub-heading">Tres oportunidades para el Hub de Negocios</h3>
-      <div className="grid gap-5 md:grid-cols-3">
-        {hubOpportunities.map(({ title, body }) => <FeatureCard key={title} title={title}><p>{body}</p></FeatureCard>)}
-      </div>
+      <a href="#hub" className="button justify-self-start">Explorar la propuesta para hogares <span aria-hidden="true">↓</span></a>
     </section>
   );
 }

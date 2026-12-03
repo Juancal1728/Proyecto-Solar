@@ -21,6 +21,10 @@ const sources = {
   t1: "https://t1energy.com/",
   ochi: "https://ochi.design/",
   touchy: "https://touchycoffee.com/",
+  daylight: "https://godaylight.com/",
+  enphase: "https://support.enphase.com/s/article/how-to-monitor-energy-data-in-the-enphase-app",
+  teslaEnergy: "https://www.tesla.com/support/energy/powerwall/mobile-app/energy-data",
+  residentialDemand: "https://www1.upme.gov.co/DemandayEficiencia/Documents/Informe_de_proyeccion_de_demanda_de_energia_electrica_y_potencia_maxima_Rev_dic2024.pdf#page=6",
   parkPhoto: "https://unsplash.com/photos/solar-farm-in-green-agricultural-fields-i_mY2Y62vh0",
   rooftopPhoto: "https://unsplash.com/photos/a-solar-panel-on-the-roof-of-a-house-U0ys6tX7UMU",
 };
@@ -59,7 +63,8 @@ export const navigation = [
   { id: "inversion", label: "Inversión" },
   { id: "riesgo", label: "Calidad y riesgo" },
   { id: "macro", label: "Entorno macro" },
-  { id: "reto", label: "Reto y Hub" },
+  { id: "reto", label: "Red eléctrica" },
+  { id: "hub", label: "Oportunidad Hub" },
 ] as const;
 
 export const marketSegments = [
@@ -122,9 +127,9 @@ export const macroDrivers = [
 ];
 
 export const hubOpportunities = [
-  { title: "Evaluar inversiones", body: "Pilotear una ficha para pymes con perfiles de consumo, valor presente y crédito verde. Medir cuántos proyectos superan el umbral de rentabilidad." },
-  { title: "Verificar instaladores", body: "Comparar instaladores con documentación técnica, referencias y plazos de garantía auditables. Medir el cumplimiento de visitas y garantías." },
-  { title: "Conectar proyectos con capital", body: "Reunir a generadoras, desarrolladores de baterías y banca después de filtrar la conexión y el modelo de ingresos. Medir proyectos que llegan a evaluación crediticia." },
+  { title: "Simular antes de cotizar", body: "Empezar con hogares voluntarios en Cali. Cargar facturas y horarios de uso para comparar red, paneles y batería. Mostrar el ahorro esperado en pesos y cuánto tarda en recuperar la inversión." },
+  { title: "Validar la casa con un instalador", body: "Usar el modelo de la vivienda para revisar ubicación, sombras y equipos. Pedir cotizaciones comparables con instalación, garantías, financiación y requisitos de conexión." },
+  { title: "Medir resultados del piloto", body: "Comparar el ahorro estimado con las primeras facturas y registrar qué hogares piden cotización o financiación. Con mediciones de consumo, el modelo se puede calibrar como gemelo digital." },
 ];
 
 export const referenceGroups = [
@@ -143,6 +148,7 @@ export const referenceGroups = [
     items: [
       { href: sources.grid, name: "Superservicios · generación eléctrica y concentración" },
       { href: sources.installers, name: "UPME · cadena de valor e instaladores solares" },
+      { href: sources.residentialDemand, name: "UPME · consumo eléctrico residencial" },
       { href: sources.enel, name: "Enel · Guayepo I y II" },
       { href: sources.celsia, name: "Celsia · centrales solares, incluido Yumbo" },
       { href: sources.atlas, name: "Atlas · contrato de la planta Shangri-La" },
@@ -175,6 +181,9 @@ export const referenceGroups = [
       { href: sources.ochi, name: "Ochi Design" },
       { href: sources.touchy, name: "Touchy Coffee" },
       { href: sources.mobbin, name: "Mobbin · catálogo de sitios de energía solar" },
+      { href: sources.daylight, name: "Daylight · explicar energía residencial" },
+      { href: sources.enphase, name: "Enphase · visualización de consumo y generación" },
+      { href: sources.teslaEnergy, name: "Tesla · desglose de flujos de energía" },
     ],
   },
 ];

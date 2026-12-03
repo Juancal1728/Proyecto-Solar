@@ -6,7 +6,7 @@ export function DecisionsSection() {
   return (
     <div className="investment-band">
       <section className="shell section chapter" id="inversion" tabIndex={-1}>
-        <SectionHeading label="Decisiones intertemporales" title="Pagar hoy para ahorrar mañana">
+        <SectionHeading chapterId="inversion" label="Decisiones intertemporales" title="Pagar hoy para ahorrar mañana">
           Los paneles se pagan al inicio. Cuánto conviene invertir depende del valor actual de los ahorros y del costo de financiar la instalación.
         </SectionHeading>
         <div className="decision-feature">
