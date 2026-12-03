@@ -25,7 +25,7 @@ export function SiteFooter() {
             <h2 id="footer-sources">Fuentes y créditos</h2>
             <Link className="footer-refs-card" href="/referencias">
               <strong>{total} referencias</strong>
-              <span>Datos oficiales, estudios y referencias de diseño, en una página aparte.</span>
+              <span>Datos oficiales y estudios, en una página aparte.</span>
               <b>Ver todas las referencias <i aria-hidden="true">→</i></b>
             </Link>
           </section>

@@ -5,7 +5,7 @@ import { referenceGroups } from "@/data/radar.data";
 
 export const metadata: Metadata = {
   title: "Referencias | Radar Solar",
-  description: "Todas las fuentes de datos, estudios y referencias de diseño del Radar Económico Sectorial.",
+  description: "Todas las fuentes de información del Radar Económico Sectorial.",
 };
 
 const host = (href: string) => new URL(href).hostname.replace(/^www\./, "");
@@ -24,7 +24,7 @@ export default function ReferencesPage() {
       <main className="shell refs-main">
         <p className="mono-label">Referencias</p>
         <h1>Todas las fuentes del informe</h1>
-        <p className="refs-lead">{total} referencias en {referenceGroups.length} grupos: datos oficiales, estudios académicos y referencias de diseño. Los enlaces abren la fuente original.</p>
+        <p className="refs-lead">{total} referencias en {referenceGroups.length} grupos: datos oficiales y estudios académicos. Los enlaces abren la fuente original.</p>
         <nav className="refs-index" aria-label="Grupos de referencias">
           {referenceGroups.map(({ title }, i) => <a key={title} href={`#g${i}`}>{title}</a>)}
         </nav>
@@ -51,7 +51,7 @@ export default function ReferencesPage() {
             </section>
           ))}
         </div>
-        <p className="refs-note">Fotografías: Unsplash. Los supuestos del simulador (precios de compra y excedente, costo de los equipos) son del equipo y no vienen de estas fuentes.</p>
+        <p className="refs-note">Los supuestos del simulador (precios de compra y excedente, costo de los equipos) son del equipo y no vienen de estas fuentes.</p>
       </main>
     </div>
   );
