@@ -17,7 +17,7 @@ function Axes({ x, y }: { x: string; y: string }) {
   );
 }
 
-function SupplyDemand() {
+export function SupplyDemand() {
   const [ev, setEv] = useState(false);
   const px = (q: number) => X0 + q * 24.8;
   const py = (p: number) => Y0 - p * 16.8;
@@ -55,7 +55,7 @@ function SupplyDemand() {
   );
 }
 
-function Budget() {
+export function Budget() {
   const states = [
     { id: "hoy", label: "Hoy", xi: 10 },
     { id: "tarifa", label: "Sube la tarifa", xi: 7.1 },
@@ -88,7 +88,7 @@ function Budget() {
   );
 }
 
-function PresentValue() {
+export function PresentValue() {
   const base = simulateHome(homeScenarios[1], "evening");
   const cost = homeScenarios[1].equipmentCost, annual = base.monthlySavings * 12, years = 25;
   const [rate, setRate] = useState(12.25);
@@ -119,20 +119,5 @@ function PresentValue() {
       </svg>
       <p className="cc-read"><b>{Math.abs(v) < 5e4 ? "Con esta tasa el proyecto queda justo en el punto de equilibrio." : `${v >= 0 ? "Con esta tasa el proyecto crea valor" : "Con esta tasa el proyecto destruye valor"}: ${v >= 0 ? "+" : "−"}$${mm.format(Math.abs(v) / 1e6).replace(".", ",")} millones.`}</b> El proyecto deja de convenir por encima de {mm.format(irr).replace(".", ",")} %. Ahorro de ${mm.format(annual / 1e6).replace(".", ",")} millones al año durante {years} años contra una inversión de ${mm.format(cost / 1e6).replace(".", ",")} millones.</p>
     </article>
-  );
-}
-
-export function ConceptCharts() {
-  return (
-    <section className="shell section" id="graficas" aria-labelledby="cc-title">
-      <p className="mono-label">Los conceptos en gráficas</p>
-      <h2 id="cc-title" className="syn-title">Tres ideas de economía que se ven en una curva</h2>
-      <div className="cc-grid">
-        <SupplyDemand />
-        <Budget />
-        <PresentValue />
-      </div>
-      <p className="cc-note">Ilustraciones del equipo: las curvas de oferta, demanda y presupuesto son esquemáticas y exageran el giro para que se vea. El valor presente usa el simulador de la casa (ahorro mensual, inversión de $11 millones y 25 años).</p>
-    </section>
   );
 }

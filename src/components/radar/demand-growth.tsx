@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SupplyDemand } from "./concept-charts";
 import { SourceNote } from "@/components/ui/source-note";
 import { sources } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -104,6 +105,8 @@ export function DemandGrowth() {
           Supuestos del equipo: un carro usa {CAR_KWH} kWh al mes, la energía comprada cuesta ${importPrice} y la que sale se paga a ${exportValue}. Cargar con sol usa el excedente que de otra forma se vendería barato.
         </p>
       </div>
+
+      <div className="cc-solo"><SupplyDemand /></div>
 
       <div className="dem-concepts">
         <article>

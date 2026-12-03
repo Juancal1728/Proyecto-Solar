@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SourceNote } from "@/components/ui/source-note";
 import { sources } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { PresentValue } from "./concept-charts";
 import { SavingsCalculator } from "./savings-calculator";
 import { TaxIncentives } from "./tax-incentives";
 
@@ -12,6 +13,7 @@ export function DecisionsSection() {
         <SectionHeading chapterId="inversion" label="Concepto 1 · Decisiones intertemporales" title="Pagar hoy para ahorrar mañana">
           El panel se paga hoy y el ahorro llega durante 25 años. La tasa de descuento decide si vale la pena.
         </SectionHeading>
+        <div className="cc-solo"><PresentValue /></div>
         <div className="decision-feature">
           <div className="investment-copy">
             <p className="mono-label">Lo que cambia la tasa</p>

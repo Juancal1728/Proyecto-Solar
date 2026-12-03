@@ -4,6 +4,7 @@ import { useState } from "react";
 import { RadialRings } from "@/components/ui/radial-rings";
 import { SourceNote } from "@/components/ui/source-note";
 import { sources } from "@/data/radar.data";
+import { Budget } from "./concept-charts";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const num = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
@@ -39,6 +40,7 @@ export function PriceFormation() {
       <SectionHeading chapterId="precio" label="Cómo se forma el precio" title="La bolsa se disparó, los contratos casi no">
         Casi toda la energía se vende por contrato, no en la bolsa diaria. Por eso el excedente solar debe venderse a precio de contrato.
       </SectionHeading>
+      <div className="cc-solo"><Budget /></div>
 
       <div className="grid gap-5 md:grid-cols-2">
         <article className="price-card">
