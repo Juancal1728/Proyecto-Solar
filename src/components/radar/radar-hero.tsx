@@ -5,7 +5,7 @@ export function RadarHero() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <Image src="/solar-fondo.jpg" alt="Vista aérea de un parque solar con filas de paneles entre bosques y campos" fill preload sizes="100vw" quality={85} className="hero-image" />
+        <Image src="https://images.unsplash.com/photo-1502637098811-fa9526d2b659?auto=format&fit=crop&w=3840&q=85" alt="Parque solar a gran escala con miles de paneles en un valle desértico bajo un cielo azul" fill preload sizes="100vw" quality={85} className="hero-image" />
         <div className="hero-content">
           <div className="hero-copy">
             <p className="hero-label">Radar Económico Sectorial · Diciembre de 2026</p>
