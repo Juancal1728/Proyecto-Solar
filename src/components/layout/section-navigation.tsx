@@ -9,7 +9,7 @@ export function SectionNavigation({ chapters }: { chapters: readonly Chapter[] }
   const [expanded, setExpanded] = useState(false);
   const controls = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const links = [...chapters, { id: "fuentes", label: "Fuentes" }];
+  const links = [...chapters];
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main section.chapter, #fuentes"));
