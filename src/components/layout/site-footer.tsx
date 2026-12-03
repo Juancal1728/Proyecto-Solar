@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { navigation, referenceGroups } from "@/data/radar.data";
-import { SourceLink } from "@/components/ui/source-link";
+import Link from "next/link";
 
 export function SiteFooter() {
+  const total = new Set(referenceGroups.flatMap(({ items }) => items.map(({ href }) => href))).size;
   return (
     <footer id="fuentes" tabIndex={-1} className="site-footer">
       <div className="shell footer-panel">
@@ -22,16 +23,11 @@ export function SiteFooter() {
           </nav>
           <section aria-labelledby="footer-sources">
             <h2 id="footer-sources">Fuentes y créditos</h2>
-            <div className="footer-references">
-              {referenceGroups.map(({ title, items }) => (
-                <details key={title}>
-                  <summary>{title}<span aria-hidden="true" /></summary>
-                  <ul>
-                    {items.map(({ href, name }) => <li key={href}><SourceLink href={href}>{name}</SourceLink></li>)}
-                  </ul>
-                </details>
-              ))}
-            </div>
+            <Link className="footer-refs-card" href="/referencias">
+              <strong>{total} referencias</strong>
+              <span>Datos oficiales, estudios y referencias de diseño, en una página aparte.</span>
+              <b>Ver todas las referencias <i aria-hidden="true">→</i></b>
+            </Link>
           </section>
         </div>
 

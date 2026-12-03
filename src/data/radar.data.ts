@@ -29,6 +29,16 @@ const sources = {
   enphase: "https://support.enphase.com/s/article/how-to-monitor-energy-data-in-the-enphase-app",
   teslaEnergy: "https://www.tesla.com/support/energy/powerwall/mobile-app/energy-data",
   residentialDemand: "https://www1.upme.gov.co/DemandayEficiencia/Documents/Informe_de_proyeccion_de_demanda_de_energia_electrica_y_potencia_maxima_Rev_dic2024.pdf#page=6",
+  marketAug: "https://www.xm.com.co/noticias/9612-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-agosto-de-2026",
+  gym: "https://www.aeaweb.org/articles?id=10.1257/aer.96.3.694",
+  endowment: "https://www.journals.uchicago.edu/doi/10.1086/261737",
+  socialNorms: "https://www.sciencedirect.com/science/article/pii/S0047272711000478",
+  peerSolar: "https://pubsonline.informs.org/doi/10.1287/mksc.1120.0727",
+  octopus: "https://octopus.energy/",
+  rivian: "https://rivian.com/",
+  hue: "https://www.philips-hue.com/",
+  public: "https://public.com/",
+  stake: "https://hellostake.com/",
   parkPhoto: "https://unsplash.com/photos/solar-farm-in-green-agricultural-fields-i_mY2Y62vh0",
   rooftopPhoto: "https://unsplash.com/photos/a-solar-panel-on-the-roof-of-a-house-U0ys6tX7UMU",
 };
@@ -162,6 +172,7 @@ export const closingMessage = "El sector ya sabe instalar paneles. Lo que falta 
 export const referenceGroups = [
   {
     title: "Capacidad, techos y precio",
+    note: "Los tres indicadores del panorama: capacidad solar, techos registrados y precio de bolsa.",
     items: [
       { href: sources.capacity2025, name: "XM · capacidad solar al cierre de 2025" },
       { href: sources.capacity2026, name: "XM · capacidad solar en septiembre de 2026" },
@@ -171,7 +182,16 @@ export const referenceGroups = [
     ],
   },
   {
+    title: "Precios de contratos",
+    note: "El precio de referencia de $336/kWh y la volatilidad de la bolsa que sustentan la propuesta de venta en bloque.",
+    items: [
+      { href: sources.market, name: "XM · informe de octubre de 2026: contratos regulado 335,6 y no regulado 338,7 COP/kWh" },
+      { href: sources.marketAug, name: "XM · informe de agosto de 2026: bolsa de 946,6 y contratos de 331,7 COP/kWh" },
+    ],
+  },
+  {
     title: "Mercado y proyectos",
+    note: "Actores, concentración, instaladores y proyectos solares.",
     items: [
       { href: sources.grid, name: "Superservicios · generación eléctrica y concentración" },
       { href: sources.installers, name: "UPME · cadena de valor e instaladores solares" },
@@ -183,6 +203,7 @@ export const referenceGroups = [
   },
   {
     title: "Crédito, inflación y dólar",
+    note: "Entorno macro: tasa de interés, inflación y tipo de cambio.",
     items: [
       { href: sources.rates, name: "Banco de la República · tasa de política monetaria" },
       { href: sources.rateHike, name: "Banco de la República · decisión de septiembre de 2026" },
@@ -193,6 +214,7 @@ export const referenceGroups = [
   },
   {
     title: "Conexión, almacenamiento y calidad",
+    note: "Regulación, red eléctrica y reto de conectar y almacenar.",
     items: [
       { href: sources.distributed, name: "CREG 174 de 2021 · conexión y excedentes" },
       { href: sources.regulation, name: "CREG 101 113 de 2026 · almacenamiento con baterías" },
@@ -204,8 +226,24 @@ export const referenceGroups = [
     ],
   },
   {
-    title: "Fotografía y diseño",
+    title: "Economía del comportamiento",
+    note: "Evidencia detrás de los sesgos que usa la app: sesgo hacia el presente, efecto dotación y normas sociales.",
     items: [
+      { href: sources.gym, name: "DellaVigna y Malmendier (2006) · Paying Not to Go to the Gym. American Economic Review 96(3)" },
+      { href: sources.endowment, name: "Kahneman, Knetsch y Thaler (1990) · Experimental Tests of the Endowment Effect and the Coase Theorem. Journal of Political Economy 98(6)" },
+      { href: sources.socialNorms, name: "Allcott (2011) · Social norms and energy conservation. Journal of Public Economics 95(9-10)" },
+      { href: sources.peerSolar, name: "Bollinger y Gillingham (2012) · Peer Effects in the Diffusion of Solar Photovoltaic Panels. Marketing Science 31(6)" },
+    ],
+  },
+  {
+    title: "Fotografía y diseño",
+    note: "Fotografías y apps o sitios que inspiraron el diseño de la página y de la maqueta móvil.",
+    items: [
+      { href: sources.octopus, name: "Octopus Energy · app de consumo y tarifas" },
+      { href: sources.rivian, name: "Rivian · app con anillo de uso" },
+      { href: sources.hue, name: "Philips Hue · fichas de cristal por habitación" },
+      { href: sources.public, name: "Public · pantalla de precio con gráfica de área" },
+      { href: sources.stake, name: "Stake · pantalla de precio y periodos" },
       { href: sources.parkPhoto, name: "James Smith · fotografía del parque solar" },
       { href: sources.rooftopPhoto, name: "Michael Roberts · fotografía del techo solar" },
       { href: sources.t1, name: "T1 Energy" },
