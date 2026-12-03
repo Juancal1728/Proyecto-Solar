@@ -96,10 +96,10 @@ export const marketSegments = [
 ];
 
 export const actors = [
-  { name: "Generadoras", icon: "bolt", entities: [{ name: "Enel", domain: "enel.com" }, { name: "Celsia", domain: "celsia.com" }, { name: "EPM", domain: "epm.com.co" }, { name: "Atlas", domain: "atlasrenewableenergy.com" }], compete: "Contratos, puntos de conexión y financiación.", decide: "Dónde invertir, a qué precio firmar el PPA y cuándo agregar baterías." },
-  { name: "Instaladores", icon: "tool", entities: [{ name: "Integradores" }, { name: "EPC locales" }], compete: "Precio, calidad del equipo, garantía y reputación.", decide: "Qué equipos ofrecer, qué garantía dar y cómo financiar al cliente." },
-  { name: "Hogares y empresas", icon: "home", entities: [{ name: "Residencial" }, { name: "Comercio" }, { name: "Industria" }], compete: "Son la demanda: comparan factura contra inversión.", decide: "Instalar paneles o seguir comprándole toda la energía a la red." },
-  { name: "Reguladores y operador", icon: "scale", entities: [{ name: "CREG", domain: "creg.gov.co" }, { name: "UPME", domain: "upme.gov.co" }, { name: "XM", domain: "xm.com.co" }, { name: "Superservicios", domain: "superservicios.gov.co" }], compete: "Fijan las reglas del juego.", decide: "Regulan (CREG), planean la expansión (UPME), operan el SIN (XM) y aprueban conexiones locales." },
+  { name: "Generadoras", icon: "bolt", entities: [{ name: "Enel", logo: "/logos/enel.png" }, { name: "Celsia", logo: "/logos/celsia.png" }, { name: "EPM", logo: "/logos/epm.png" }, { name: "Atlas", logo: "/logos/atlas.png" }], compete: "Contratos, puntos de conexión y financiación.", decide: "Dónde invertir, a qué precio firmar el PPA y cuándo agregar baterías." },
+  { name: "Instaladores", icon: "tool", entities: [{ name: "Integradores", note: "Diseñan e instalan el sistema" }, { name: "EPC locales", note: "Contratistas de ingeniería y obra" }], compete: "Precio, calidad del equipo, garantía y reputación.", decide: "Qué equipos ofrecer, qué garantía dar y cómo financiar al cliente." },
+  { name: "Hogares y empresas", icon: "home", entities: [{ name: "Residencial", note: "Techos y viviendas" }, { name: "Comercio", note: "Locales y centros comerciales" }, { name: "Industria", note: "Plantas y bodegas" }], compete: "Son la demanda: comparan factura contra inversión.", decide: "Instalar paneles o seguir comprándole toda la energía a la red." },
+  { name: "Reguladores y operador", icon: "scale", entities: [{ name: "CREG", logo: "/logos/creg.png" }, { name: "UPME", logo: "/logos/upme.png" }, { name: "XM", logo: "/logos/xm.png" }, { name: "Superservicios", logo: "/logos/superservicios.png" }], compete: "Fijan las reglas del juego.", decide: "Regulan (CREG), planean la expansión (UPME), operan el SIN (XM) y aprueban conexiones locales." },
 ];
 
 export const marketStructure = [
