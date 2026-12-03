@@ -11,9 +11,12 @@ export function DecisionsSection() {
         </SectionHeading>
         <div className="decision-feature">
           <div className="investment-copy">
+            <p className="mono-label">Lo que cambia la tasa</p>
+            <p className="big-stat">−28<small> %</small></p>
+            <p className="big-stat-label">de valor presente al pasar de 8 % a 12,25 %</p>
             <h3>La tasa puede cambiar la decisión</h3>
-            <p>El mismo ahorro de $4,8 millones al año vale $51,2 millones hoy si la tasa es 8 %, y $37 millones si es 12,25 %: <strong>28 % menos</strong>. Con una inversión hipotética de $44 millones, el proyecto crea valor al 8 % y lo destruye al 12,25 %.</p>
-            <p>Por eso un hogar impaciente o con crédito caro pospone una inversión que sería rentable, y la financiación pesa tanto como el precio del panel.</p>
+            <p>El mismo ahorro de $4,8 millones al año vale <strong>$51,2 millones</strong> hoy con una tasa de 8 % y <strong>$37 millones</strong> con 12,25 %. Con una inversión de $44 millones, el proyecto crea valor en el primer caso y lo destruye en el segundo.</p>
+            <p>Por eso un hogar impaciente o con crédito caro pospone una inversión rentable: la financiación pesa tanto como el precio del panel.</p>
             <div className="equipment-visual panel-render">
               <Image src="/photovoltaic-module-cutout.webp" alt="Render de un módulo fotovoltaico visto en diagonal" fill sizes="(max-width: 640px) 90vw, 440px" />
             </div>
