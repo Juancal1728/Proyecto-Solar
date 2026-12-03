@@ -1,6 +1,6 @@
 import { closingMessage, hubOpportunities } from "@/data/radar.data";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { HomeEnergyDemo } from "./home-energy-demo";
+import { HomePhoneDemo } from "./home-phone-demo";
 
 export function HubOpportunity() {
   return (
@@ -19,8 +19,8 @@ export function HubOpportunity() {
             </article>
           ))}
         </div>
-        <h3 className="hub-heading">Prototipo de la oportunidad 1: simulador para hogares</h3>
-        <HomeEnergyDemo />
+        <h3 className="hub-heading">Prototipo de la oportunidad 1: la app para hogares</h3>
+        <HomePhoneDemo />
         <div className="hub-evidence">
           <p>MinEnergía reportó <strong>24.447 techos y sistemas registrados</strong> en mayo de 2026. La UPME observó que el consumo eléctrico residencial creció <strong>6,7 %</strong> en el primer semestre de 2024 frente al mismo periodo de 2023, en buena parte por el mayor uso de climatización durante El Niño.</p>
           <p>Con un piloto en Cali, una familia podría explorar el ahorro con su factura, validar el techo con un instalador verificado y comparar cuánto vale autoconsumir, almacenar o entregar un excedente.</p>
