@@ -31,6 +31,12 @@ export function TaxIncentives() {
   const payNow = base.paybackYears;
   const payNet = base.monthlySavings > 0 ? net / (12 * base.monthlySavings) : null;
 
+  const pv = (a: number, r: number, n: number) => (a * (1 - Math.pow(1 + r, -n))) / r;
+  const vp = pv(4_800_000, 0.1225, 25);
+  const invest = 44_000_000;
+  const investNet = invest * (1 - 0.5 * RATE);
+  const mm = (v: number) => `${v < 0 ? "−" : "+"}$${(Math.abs(v) / 1e6).toFixed(1).replace(".", ",")} M`;
+
   return (
     <div className="tax">
       <p className="mono-label">Incentivos tributarios</p>
@@ -81,6 +87,25 @@ export function TaxIncentives() {
             <p className="tax-hub"><b>Para el Hub:</b> agrupar familias y llevar un solo trámite baja el costo y el esfuerzo de cada una.</p>
           </div>
         )}
+      </div>
+
+      <div className="tax-why">
+        <article>
+          <p className="mono-label">Micro · Incentivo como subsidio</p>
+          <h4>El incentivo baja el precio efectivo y cambia la decisión</h4>
+          <p>Con la tasa en 12,25 %, los ahorros de $4,8 millones al año valen {mm(vp).slice(1)} hoy. Una inversión de $44 millones destruye valor, y con la deducción (ejemplo de 17,5 % menos) cuesta {(investNet / 1e6).toFixed(1).replace(".", ",")} M y empieza a crear valor.</p>
+          <dl>
+            <div><dt>Valor neto sin incentivo</dt><dd className="tax-bad">{mm(vp - invest)}</dd></div>
+            <div><dt>Valor neto con deducción</dt><dd className="tax-good">{mm(vp - investNet)}</dd></div>
+          </dl>
+          <small>Simplificación: la deducción se recibe en varios años, así que su valor real es algo menor.</small>
+        </article>
+        <article>
+          <p className="mono-label">Macro · Política fiscal</p>
+          <h4>El Estado cede recaudo para adelantar la transición</h4>
+          <p>La deducción, la exclusión de IVA y la exención de aranceles son gasto tributario: el Estado recauda menos hoy para que se instale más solar. Con crédito caro, ese beneficio compensa una parte del costo de financiar.</p>
+          <p className="tax-hub"><b>Para el Hub:</b> la app calcula el valor neto de cada hogar con y sin incentivo antes de que decida.</p>
+        </article>
       </div>
     </div>
   );

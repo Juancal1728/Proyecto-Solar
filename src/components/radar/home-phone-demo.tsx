@@ -16,7 +16,13 @@ const tabs = [
   { id: "casa", label: "Mi casa", d: "M3 11 12 3l9 8v10h-6v-6H9v6H3z" },
   { id: "consumo", label: "Consumo", d: "M4 20V10M10 20V4M16 20v-8M22 20H2" },
   { id: "mercado", label: "Mercado", d: "M3 17l6-6 4 4 8-8M15 7h6v6" },
+  { id: "carro", label: "Carro", d: "M4 13l2-5h12l2 5v4H4zM6 17v2M18 17v2M8 14h.01M16 14h.01" },
+  { id: "ayudas", label: "Ayudas", d: "M12 3l8 3v6c0 5-3.5 8-9 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
 ] as const;
+const EV_DAY = 5; // kWh por día (≈150 al mes)
+const EV_KW = 2.5; // potencia de carga en casa
+const RATE = 0.35; // tarifa de renta de ejemplo
+const steps = ["Cotizar con un instalador verificado", "Pedir el certificado de la UPME", "Instalar y registrar el sistema", "Declarar la deducción en la renta"];
 type Tab = (typeof tabs)[number]["id"];
 
 export function HomePhoneDemo() {
@@ -27,6 +33,15 @@ export function HomePhoneDemo() {
   const [cooling, setCooling] = useState<CoolingSchedule>("evening");
   const [unit, setUnit] = useState<"kwh" | "cop">("cop");
   const [period, setPeriod] = useState<(typeof periods)[number]["id"]>("dia");
+  const [evPick, setEvPick] = useState<number | null>(null);
+  const [renta, setRenta] = useState(true);
+  const [grupo, setGrupo] = useState(false);
+  const [done, setDone] = useState<boolean[]>([false, false, false, false]);
+  const [goal, setGoal] = useState(250000);
+  const [alertOn, setAlertOn] = useState(true);
+  const [alertAt, setAlertAt] = useState(700);
+  const [homes, setHomes] = useState(50);
+  const [joined, setJoined] = useState(false);
 
   const scenario = homeScenarios.find(({ id }) => id === scenarioId) ?? homeScenarios[1];
   const device = homeDevices.find(({ id }) => id === deviceId) ?? homeDevices[0];
@@ -54,6 +69,19 @@ export function HomePhoneDemo() {
   const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
   const area = `${line} L240 90 L0 90 Z`;
   const [cx, cy] = pts[hour];
+  const sunFor = (start: number) => [0, 1].reduce((t, k) => t + Math.min(EV_KW, r.hours[start + k].exported), 0);
+  const bestStart = Array.from({ length: 23 }, (_, i) => i).reduce((b, i) => (sunFor(i) > sunFor(b) ? i : b), 0);
+  const evStart = evPick ?? bestStart;
+  const setEvStart = (h: number) => setEvPick(h);
+  const evSun = sunFor(evStart);
+  const evCostDay = (EV_DAY - evSun) * homeAssumptions.importPrice + evSun * homeAssumptions.exportValue;
+  const evNightCostDay = EV_DAY * homeAssumptions.importPrice;
+  const evSaveMonth = (evNightCostDay - evCostDay) * days;
+  const taxBase = scenario.solar ? scenario.equipmentCost : homeScenarios[1].equipmentCost;
+  const taxSaving = renta ? taxBase * 0.5 * RATE : 0;
+  const stepsDone = done.filter(Boolean).length;
+  const goalPct = Math.min(100, Math.max(0, (r.netBill / goal) * 100));
+  const bolsa = 615.5;
   let off = 0;
 
   return (
@@ -150,6 +178,12 @@ export function HomePhoneDemo() {
                     </li>
                   ))}
                 </ul>
+                <section className="g-card app-goal">
+                  <div><b>Meta de factura del mes</b><span>{money.format(goal)}</span></div>
+                  <input type="range" min={100000} max={400000} step={10000} value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Meta de factura mensual" />
+                  <i aria-hidden="true"><u data-over={r.netBill > goal} style={{ width: `${goalPct}%` }} /></i>
+                  <p>{r.netBill > goal ? `Te pasas ${money.format(r.netBill - goal)}. Mueve el aire a las horas de sol.` : `Vas bien: tu factura modelada es ${money.format(r.netBill)}.`}</p>
+                </section>
                 <div className="app-seg" role="group" aria-label="Horario del aire acondicionado">
                   <button type="button" aria-pressed={cooling === "afternoon"} onClick={() => setCooling("afternoon")}>Aire 11–16 h</button>
                   <button type="button" aria-pressed={cooling === "evening"} onClick={() => setCooling("evening")}>Aire 18–23 h</button>
@@ -185,10 +219,87 @@ export function HomePhoneDemo() {
                   <li><span>Bolsa XM · oct. 2026</span><b>$615,5</b></li>
                 </ul>
                 <p className="app-tip">Al mes: {money.format(r.exportCredit)} por excedentes. {scenarioId === "battery" ? "La batería cubre parte de la noche y vendes menos." : "Guardar energía de día reduce lo que compras de noche."}</p>
+                <section className="g-card app-alert">
+                  <div className="app-row"><b>Alerta de precio en bolsa</b>
+                    <button type="button" className="app-switch" role="switch" aria-checked={alertOn} aria-label="Alerta de precio" onClick={() => setAlertOn(!alertOn)}><i /></button>
+                  </div>
+                  <input type="range" min={400} max={900} step={50} value={alertAt} onChange={(e) => setAlertAt(Number(e.target.value))} disabled={!alertOn} aria-label="Umbral de alerta" />
+                  <p>{!alertOn ? "Alerta apagada." : bolsa >= alertAt ? `Alerta activa: la bolsa ($${num.format(bolsa)}) superó $${alertAt}. Buen momento para guardar energía.` : `Te avisamos si la bolsa pasa de $${alertAt}. Hoy está en $${num.format(bolsa)}.`}</p>
+                </section>
+                <section className="g-card app-alert">
+                  <div className="app-row"><b>Vender en bloque con vecinos</b><span>{homes} hogares</span></div>
+                  <input type="range" min={5} max={500} step={5} value={homes} onChange={(e) => setHomes(Number(e.target.value))} aria-label="Hogares en el bloque" />
+                  <p>{num.format((homes * r.monthly.exported) / 1000)} MWh al mes y {money.format(homes * r.exportCredit)} en excedentes. Un bloque negocia mejor que una casa sola.</p>
+                  <button type="button" className="app-cta" aria-pressed={joined} onClick={() => setJoined(!joined)}>{joined ? "Estás en el bloque ✓" : "Unirme al bloque"}</button>
+                </section>
                 <div className="app-fab" role="group" aria-label="Destino del excedente">
                   <button type="button" aria-pressed={scenarioId === "solar"} onClick={() => setScenarioId("solar")}>Vender a la red</button>
                   <button type="button" aria-pressed={scenarioId === "battery"} onClick={() => setScenarioId("battery")}>Guardar en batería</button>
                 </div>
+              </div>
+            )}
+
+            {tab === "carro" && (
+              <div className="app-pane">
+                <section className="g-card app-hero">
+                  <p className="app-kicker">Cargar el carro cuesta</p>
+                  <p className="app-big">{money.format(evCostDay)}<small> hoy</small></p>
+                  <p className="app-sub">{num.format(EV_DAY)} kWh · unos 33 km · {Math.round((evSun / EV_DAY) * 100)} % con sol del techo</p>
+                  {!scenario.solar && <p className="app-empty">Sin paneles todo se compra a la red. <button type="button" className="app-cta" onClick={() => setScenarioId("solar")}>Ver con paneles</button></p>}
+                </section>
+                <div className="g-card app-bars" role="group" aria-label="Hora de inicio de la carga. Toca una barra.">
+                  {r.hours.map((h) => (
+                    <button key={h.hour} type="button" data-ev={h.hour >= evStart && h.hour < evStart + 2} aria-label={`Empezar a las ${h.hour}:00`} aria-pressed={h.hour === evStart} disabled={h.hour > 22} onClick={() => setEvStart(h.hour)}>
+                      <i className="gen" style={{ height: `${(h.exported / maxKwh) * 100}%` }} />
+                      <i className="dem" style={{ height: `${(h.demand / maxKwh) * 100}%` }} />
+                    </button>
+                  ))}
+                </div>
+                <p className="app-legend"><i className="gen" /> Sol que sobra <i className="dem" /> Consumo · carga {evStart}:00–{evStart + 2}:00</p>
+                <div className="app-seg" role="group" aria-label="Cuándo cargar">
+                  <button type="button" aria-pressed={evStart === 19} onClick={() => setEvStart(19)}>Al llegar (19 h)</button>
+                  <button type="button" aria-pressed={evStart === bestStart} onClick={() => setEvStart(bestStart)}>Mejor hora ({bestStart} h)</button>
+                </div>
+                <dl className="app-flow">
+                  <div className="g-card"><dt>Con sol</dt><dd className="app-up">{num.format(evSun)} kWh</dd></div>
+                  <div className="g-card"><dt>De la red</dt><dd>{num.format(EV_DAY - evSun)} kWh</dd></div>
+                  <div className="g-card"><dt>Ahorro al mes</dt><dd className="app-up">{money.format(evSaveMonth)}</dd></div>
+                  <div className="g-card"><dt>Si cargas de noche</dt><dd>{money.format(evNightCostDay)}</dd></div>
+                </dl>
+                <p className="app-tip">{evSun > 0 ? "Cargar con sol usa el excedente que de otra forma se vendería barato." : "A esta hora no sobra sol: toda la carga se compra a la red."}</p>
+              </div>
+            )}
+
+            {tab === "ayudas" && (
+              <div className="app-pane">
+                <section className="g-card app-hero">
+                  <p className="app-kicker">Tu inversión queda en</p>
+                  <p className="app-big">{money.format(taxBase - taxSaving)}</p>
+                  <p className="app-sub">{renta ? `Ahorras ${money.format(taxSaving)} con la deducción de renta` : "Sin renta no hay deducción; sí IVA y aranceles"}</p>
+                </section>
+                <div className="g-card app-alert">
+                  <div className="app-row"><b>Declaro renta</b>
+                    <button type="button" className="app-switch" role="switch" aria-checked={renta} aria-label="Declaro renta" onClick={() => setRenta(!renta)}><i /></button>
+                  </div>
+                  <div className="app-row"><b>Lo hago con otras familias</b>
+                    <button type="button" className="app-switch" role="switch" aria-checked={grupo} aria-label="Trámite en grupo" onClick={() => setGrupo(!grupo)}><i /></button>
+                  </div>
+                </div>
+                <ul className="app-list app-checks">
+                  <li className="g-card" data-on={renta}><span>Deducción de renta del 50 %</span><b>{renta ? "Aplica" : "No aplica"}</b></li>
+                  <li className="g-card" data-on={renta}><span>Depreciación acelerada</span><b>{renta ? "Aplica" : "No aplica"}</b></li>
+                  <li className="g-card" data-on="true"><span>IVA excluido</span><b>Con certificado</b></li>
+                  <li className="g-card" data-on="true"><span>Aranceles exentos</span><b>Con certificado</b></li>
+                  <li className="g-card" data-on={grupo}><span>Trámite del certificado</span><b>{grupo ? "Una sola solicitud" : "Individual"}</b></li>
+                </ul>
+                <section className="g-card app-steps">
+                  <div className="app-row"><b>Tu ruta</b><span>{stepsDone} de {steps.length}</span></div>
+                  <i aria-hidden="true"><u style={{ width: `${(stepsDone / steps.length) * 100}%` }} /></i>
+                  {steps.map((t, i) => (
+                    <button key={t} type="button" role="checkbox" aria-checked={done[i]} onClick={() => setDone(done.map((v, j) => (j === i ? !v : v)))}><em aria-hidden="true">{done[i] ? "✓" : i + 1}</em>{t}</button>
+                  ))}
+                </section>
+                <p className="app-tip">Ejemplo con tarifa de renta de 35 %. La deducción se usa en varios años y depende de tu renta.</p>
               </div>
             )}
           </div>
@@ -201,7 +312,7 @@ export function HomePhoneDemo() {
             ))}
           </nav>
         </div>
-        <p className="phone-caption">Maqueta interactiva: mueve la hora, toca los aparatos y cambia de pestaña.</p>
+        <p className="phone-caption">Maqueta interactiva: mueve la hora, carga el carro, revisa tus ayudas y únete a un bloque.</p>
       </div>
 
       <div className="phone-side">
@@ -211,6 +322,9 @@ export function HomePhoneDemo() {
           <li><i aria-hidden="true">01</i><b>Ver</b><span>Un gemelo digital de la casa muestra qué aparato gasta y cuándo, hora por hora.</span></li>
           <li><i aria-hidden="true">02</i><b>Vender</b><span>La familia ve cuánto excedente entrega y cuánto le pagan, como un precio de mercado.</span></li>
           <li><i aria-hidden="true">03</i><b>Decidir</b><span>Mover el aire a las horas de sol o guardar energía cambia la factura, y la app lo muestra al instante.</span></li>
+          <li><i aria-hidden="true">04</i><b>Cargar</b><span>Programa la carga del carro eléctrico en las horas de sol y muestra el ahorro frente a cargar de noche.</span></li>
+          <li><i aria-hidden="true">05</i><b>Tramitar</b><span>Dice qué incentivos le tocan a la familia, si va sola o en grupo, y guía el certificado paso a paso.</span></li>
+          <li><i aria-hidden="true">06</i><b>Unirse</b><span>Alertas de precio, meta de factura y venta en bloque con vecinos.</span></li>
         </ul>
 
         <fieldset className="home-scenarios">

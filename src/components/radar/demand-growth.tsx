@@ -102,6 +102,19 @@ export function DemandGrowth() {
         </p>
       </div>
 
+      <div className="dem-concepts">
+        <article>
+          <p className="mono-label">Micro · Bienes complementarios</p>
+          <h4>El carro eléctrico y el panel se potencian</h4>
+          <p>Cuanto más se usa uno, más valor tiene el otro: un carro que se carga con sol evita comprar energía cara. Además, la demanda de electricidad se desplaza a la derecha, y con una oferta firme limitada el precio sube.</p>
+        </article>
+        <article>
+          <p className="mono-label">Macro · Crecimiento y electrificación</p>
+          <h4>Más ingreso y más aparatos eléctricos, más energía</h4>
+          <p>Cuando la economía crece y se electrifican el transporte y el consumo digital, la demanda total sube. Por eso la UPME proyecta un crecimiento base de 2,52 % anual y suma la movilidad eléctrica aparte.</p>
+        </article>
+      </div>
+
       <div className="dem-hub">
         <p><b>Para ser honestos:</b> los {int.format(39784)} carros nuevos de este año suman unos {int.format((39784 * CAR_KWH) / 1_000_000)} GWh al mes, cerca de 0,1 % de la demanda nacional (cálculo propio). Hoy pesan poco en el sistema, pero pesan mucho en cada casa y se triplicaron frente a 2025.</p>
         <p><b>Para el Hub:</b> la app puede programar la carga del carro en las horas de sol y mostrar cuánto se ahorra la familia. No encontramos una cifra verificada de internet satelital en Colombia, por eso no la usamos.</p>

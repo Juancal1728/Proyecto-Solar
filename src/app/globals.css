@@ -735,3 +735,66 @@ html { --header-height: 78px; }
 @media (max-width: 1000px) { .dem-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dem-drivers { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .dem-stats { grid-template-columns: 1fr; } .dem-out { grid-template-columns: 1fr; } .dem-bars div { grid-template-columns: 1fr 80px; } .dem-bars i { grid-column: 1 / -1; order: 3; } }
 .dem-eq .mono-label { color: #ffffffa6; }
+
+/* Funciones nuevas de la app */
+.app-tabs { grid-template-columns: repeat(5, 1fr); left: 14px; right: 14px; }
+.app-tabs button { padding: 7px 2px 6px; font-size: 9.5px; }
+.app-goal, .app-alert, .app-steps { display: grid; gap: 8px; padding: 12px 14px; }
+.app-goal > div, .app-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; }
+.app-goal span, .app-row span { color: var(--color-leaf); font-weight: 760; font-size: 12px; }
+.app-goal input, .app-alert input { width: 100%; accent-color: #deeb93; }
+.app-goal i, .app-steps > i { display: block; height: 7px; border-radius: 99px; background: #ffffff1c; overflow: hidden; }
+.app-goal u, .app-steps u { display: block; height: 100%; border-radius: 99px; background: var(--color-leaf); transition: width .3s ease; }
+.app-goal u[data-over="true"] { background: #ff8a6b; }
+.app-goal p, .app-alert p { font-size: 11.5px; line-height: 1.45; color: #ffffffb3; }
+.app-switch { position: relative; flex: none; width: 42px; height: 24px; border-radius: 99px; background: #ffffff2e; cursor: pointer; transition: background .2s; }
+.app-switch i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.app-switch[aria-checked="true"] { background: #58a700; }
+.app-switch[aria-checked="true"] i { transform: translateX(18px); }
+.app-alert .app-cta { justify-self: start; }
+.app-alert .app-cta[aria-pressed="true"] { background: #fff; color: #111110; }
+.app-bars button[data-ev="true"] { background: #deeb932e; border-radius: 6px; }
+.app-bars button:disabled { opacity: .35; cursor: default; }
+.app-checks li { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.app-checks li[data-on="false"] { opacity: .5; }
+.app-checks b { color: var(--color-leaf); font-size: 11.5px; text-align: right; }
+.app-steps button { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 12px; background: #ffffff0f; color: #ffffffd9; font-size: 12px; text-align: left; cursor: pointer; }
+.app-steps button[aria-checked="true"] { background: #deeb9324; }
+.app-steps em { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #ffffff24; font: 700 10.5px system-ui; font-style: normal; }
+.app-steps button[aria-checked="true"] em { background: var(--color-leaf); color: #111110; }
+.app-big small { font-size: 13px; font-weight: 600; color: #ffffffa6; }
+
+/* Conexión micro y macro */
+.tax-why, .dem-concepts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.tax-why article, .dem-concepts article { padding: 20px; border-radius: 22px; background: var(--color-surface); border: 1px solid var(--color-line); display: grid; gap: 8px; align-content: start; }
+.tax-why h4, .dem-concepts h4 { font: 760 18px/1.2 var(--font-display); letter-spacing: -.02em; }
+.tax-why p:not(.mono-label):not(.tax-hub), .dem-concepts p:not(.mono-label) { font-size: 14px; line-height: 1.55; color: var(--color-muted); }
+.tax-why dl { display: grid; gap: 6px; }
+.tax-why dl div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 12px; background: #f6f5ef; font-size: 13.5px; }
+.tax-why dd { font-weight: 780; font-variant-numeric: tabular-nums; }
+.tax-why .tax-good { color: #3f7f00; }
+.tax-bad { color: #b4472a; }
+.tax-why small { font-size: 12px; color: var(--color-muted); }
+.tax-why .tax-hub { background: #deeb9340; border-color: #58a70040; color: #2f4a0a; }
+.tax-why .tax-hub b { color: #3f7f00; }
+.macro-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.macro-links li { padding: 16px; border-radius: 20px; background: var(--color-surface); border: 1px solid var(--color-line); font-size: 14px; line-height: 1.55; color: var(--color-muted); }
+.macro-links b { display: block; margin-bottom: 4px; color: var(--color-ink, #111110); font: 760 15px var(--font-display); }
+.syn-title { margin-top: 6px; max-width: 24ch; font: 780 clamp(28px, 3.6vw, 46px)/1.06 var(--font-display); letter-spacing: -.045em; }
+.syn-lead { margin-top: 10px; max-width: 62ch; color: var(--color-muted); }
+.syn-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.syn-card { display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 22px; background: var(--color-surface); border: 1px solid var(--color-line); }
+.syn-card h3 { font: 760 17px/1.2 var(--font-display); letter-spacing: -.02em; }
+.syn-card p { font-size: 13.5px; line-height: 1.5; color: var(--color-muted); }
+.syn-card .syn-app { padding: 8px 10px; border-radius: 12px; background: #deeb9340; color: #2f4a0a; }
+.syn-card a { margin-top: 2px; font-size: 13px; font-weight: 700; color: #3f7f00; }
+.syn-kind { justify-self: start; padding: 3px 9px; border-radius: 99px; background: #111110; color: #deeb93; font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.syn-card[data-kind="Macro"] { background: #111110; border-color: #111110; }
+.syn-card[data-kind="Macro"] h3 { color: #fff; }
+.syn-card[data-kind="Macro"] p { color: #ffffffb8; }
+.syn-card[data-kind="Macro"] .syn-app { background: #deeb9326; color: #e9f2b9; }
+.syn-card[data-kind="Macro"] .syn-kind { background: #deeb93; color: #111110; }
+.syn-card[data-kind="Macro"] a { color: #deeb93; }
+@media (max-width: 1100px) { .syn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .macro-links { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .syn-grid, .tax-why, .dem-concepts { grid-template-columns: 1fr; } }
+.app-row span { white-space: nowrap; }
