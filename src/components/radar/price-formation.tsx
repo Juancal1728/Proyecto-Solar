@@ -1,0 +1,91 @@
+"use client";
+
+import { useState } from "react";
+import { SectionHeading } from "@/components/ui/section-heading";
+
+const num = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
+
+const mix = [
+  { label: "Hidráulica", value: 54.8, tone: "#3f7f00" },
+  { label: "Térmica", value: 36.1, tone: "#111110" },
+  { label: "Solar", value: 7.7, tone: "#deeb93" },
+  { label: "Biomasa", value: 1.3, tone: "#8fd14f" },
+  { label: "Eólica", value: 0.2, tone: "#b9b9ad" },
+];
+
+const years = {
+  "2025": { bolsa: 176.3, contratos: 310, sub: "Octubre de 2025" },
+  "2026": { bolsa: 615.5, contratos: 335.6, sub: "Octubre de 2026" },
+} as const;
+
+const concepts = [
+  { tag: "Oferta y demanda", title: "El precio nace en una subasta diaria", body: "La bolsa sale de las ofertas diarias de los generadores y cambia con el agua, los combustibles y el consumo (XM). Con 36,1 % de térmica, octubre costó $615,5/kWh." },
+  { tag: "Cobertura del riesgo", title: "Los contratos amortiguan", body: "Los comercializadores estuvieron expuestos a la bolsa en 14,4 % de su energía, y esa parte costó $640.472 millones. El resto estaba cubierto por contratos." },
+  { tag: "Seguro por disponibilidad", title: "Se paga por estar listo", body: "El Cargo por Confiabilidad remunera a quien se compromete a entregar cuando falta energía. En octubre se activó el 16,6 % de esas obligaciones y trasladó $64,5/kWh a la tarifa." },
+];
+
+export function PriceFormation() {
+  const [year, setYear] = useState<keyof typeof years>("2026");
+  const y = years[year];
+  const max = 700;
+  const gap = 249.2; // variación publicada por XM
+  const gapC = ((years["2026"].contratos / years["2025"].contratos - 1) * 100);
+
+  return (
+    <section className="shell section chapter" id="precio" tabIndex={-1}>
+      <SectionHeading chapterId="precio" label="Cómo se forma el precio" title="La bolsa se disparó, los contratos casi no">
+        La energía se negocia en una subasta diaria, pero casi toda se vende por contrato. Esa diferencia explica quién pierde con un precio volátil y por qué un excedente solar se debe vender a precio de contrato.
+      </SectionHeading>
+
+      <div className="grid gap-5 md:grid-cols-2">
+        <article className="price-card">
+          <p className="mono-label">De dónde viene la energía · oct. 2026</p>
+          <div className="mix-bar" role="img" aria-label="Generación de octubre de 2026: hidráulica 54,8 %, térmica 36,1 %, solar 7,7 %, biomasa 1,3 %, eólica 0,2 %">
+            {mix.map(({ label, value, tone }) => <i key={label} style={{ width: `${value}%`, background: tone }} />)}
+          </div>
+          <ul className="mix-legend">
+            {mix.map(({ label, value, tone }) => <li key={label}><i style={{ background: tone }} />{label}<b>{num.format(value)} %</b></li>)}
+          </ul>
+          <p className="price-note">La solar aportó 7,7 % de la energía, con 11,7 % de la capacidad: solo produce de día. De noche el sistema depende del agua y las térmicas.</p>
+        </article>
+
+        <article className="price-card price-card-dark">
+          <p className="mono-label">Bolsa frente a contratos</p>
+          <div className="app-seg price-seg" role="group" aria-label="Año de comparación">
+            {(Object.keys(years) as (keyof typeof years)[]).map((k) => (
+              <button key={k} type="button" aria-pressed={year === k} onClick={() => setYear(k)}>{years[k].sub}</button>
+            ))}
+          </div>
+          <ul className="price-bars">
+            <li><span>Precio de bolsa</span><i style={{ width: `${(y.bolsa / max) * 100}%` }} /><b>${num.format(y.bolsa)}</b></li>
+            <li><span>Contratos, mercado regulado</span><i data-c="true" style={{ width: `${(y.contratos / max) * 100}%` }} /><b>${num.format(y.contratos)}</b></li>
+          </ul>
+          <p className="price-note">En un año la bolsa subió {num.format(gap)} % y los contratos {num.format(gapC)} %. Quien compró por contrato casi no sintió el salto.</p>
+        </article>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3 price-concepts">
+        {concepts.map(({ tag, title, body }) => (
+          <article key={tag} className="nudge-card">
+            <p className="concept-tag">{tag}</p>
+            <h4>{title}</h4>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+
+      <aside className="auction">
+        <div>
+          <p className="mono-label">Subasta de energía limpia · julio de 2026</p>
+          <h3>El país ya compra solar y baterías a largo plazo</h3>
+          <p>Contratos a 15 años que cubren cerca del 3 % de la demanda regulada. Los agentes dijeron que contratarían más de 15.400 MWh/día en baterías: el cuello de botella es almacenar.</p>
+        </div>
+        <dl>
+          <div><dt>Solar adjudicada</dt><dd>995 MW</dd></div>
+          <div><dt>Baterías</dt><dd>~100 MW</dd></div>
+          <div><dt>Interés en baterías</dt><dd>15.400 MWh/día</dd></div>
+        </dl>
+      </aside>
+    </section>
+  );
+}

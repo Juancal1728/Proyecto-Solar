@@ -29,6 +29,7 @@ const sources = {
   enphase: "https://support.enphase.com/s/article/how-to-monitor-energy-data-in-the-enphase-app",
   teslaEnergy: "https://www.tesla.com/support/energy/powerwall/mobile-app/energy-data",
   residentialDemand: "https://www1.upme.gov.co/DemandayEficiencia/Documents/Informe_de_proyeccion_de_demanda_de_energia_electrica_y_potencia_maxima_Rev_dic2024.pdf#page=6",
+  marketOct25: "https://www.xm.com.co/noticias/8442-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-octubre-de-2025",
   marketAug: "https://www.xm.com.co/noticias/9612-informe-de-xm-sobre-las-variables-del-mercado-de-energia-en-agosto-de-2026",
   gym: "https://www.aeaweb.org/articles?id=10.1257/aer.96.3.694",
   endowment: "https://www.journals.uchicago.edu/doi/10.1086/261737",
@@ -83,6 +84,7 @@ export const macro = {
 export const navigation = [
   { id: "panorama", label: "Panorama" },
   { id: "mercado", label: "Mercado y datos" },
+  { id: "precio", label: "Precio de la energía" },
   { id: "inversion", label: "Intertemporal" },
   { id: "riesgo", label: "Información y riesgo" },
   { id: "macro", label: "Entorno macro" },
@@ -185,7 +187,8 @@ export const referenceGroups = [
     title: "Precios de contratos",
     note: "El precio de referencia de $336/kWh y la volatilidad de la bolsa que sustentan la propuesta de venta en bloque.",
     items: [
-      { href: sources.market, name: "XM · informe de octubre de 2026: contratos regulado 335,6 y no regulado 338,7 COP/kWh" },
+      { href: sources.market, name: "XM · informe de octubre de 2026: mezcla de generación, contratos de 335,6 y Cargo por Confiabilidad" },
+      { href: sources.marketOct25, name: "XM · informe de octubre de 2025: bolsa de 176,3 y contratos de 310 COP/kWh" },
       { href: sources.marketAug, name: "XM · informe de agosto de 2026: bolsa de 946,6 y contratos de 331,7 COP/kWh" },
     ],
   },
